@@ -1,11 +1,11 @@
 ---
-title: "MSSC 6250 - Statistical Machine Learning (Spring 2025)"
+title: "MSSC 6250 - Statistical Machine Learning (Spring 2027)"
 tbl-colwidths: [5,8,20,6,6,6,6]
 format:
   html
 ---
 
--   **Homework 4 released, and due Friday, 5/2, 11:59 PM**.
+- **Homework 4 released, and due Friday, 5/2, 11:59 PM**.
 
 *This schedule will be updated as the semester progresses, with all changes documented here.*
 

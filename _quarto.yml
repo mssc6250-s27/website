@@ -3,11 +3,11 @@ project:
 
 website:
   page-navigation: true
-  title: "MSSC 6250 - Spring 2025"
-  description: "Homepage for MSSC 6250 - Statistical Machine Learning at Marquette University, Spring 2024."
-  site-url: "https://mssc6250-s25.github.io/website/"
+  title: "MSSC 6250 - Spring 2027"
+  description: "Homepage for MSSC 6250 - Statistical Machine Learning at Marquette University, Spring 2027."
+  site-url: "https://mssc6250-s27.github.io/website/"
 
-  repo-url: https://github.com/mssc6250-s25/website
+  repo-url: https://github.com/mssc6250-s27/website
   repo-actions: [edit, issue]
 
   open-graph: true
@@ -18,7 +18,7 @@ website:
 
   page-footer:
     right: "This page is built with ❤️ and [Quarto](https://quarto.org/)."
-    left: "&copy; Copyright 2025, Cheng-Han Yu"
+    left: "&copy; Copyright 2027, Cheng-Han Yu"
     background: "#fab9a2"
 
   sidebar:
@@ -28,7 +28,7 @@ website:
     align: center
     tools:
       - icon: github
-        href: https://github.com/mssc6250-s25/website
+        href: https://github.com/mssc6250-s27/website
         text: "GitHub organization"
       # - icon: code-square
       #   href: https://cmgr.oit.duke.edu/containers

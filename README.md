@@ -1,6 +1,6 @@
-# Website for MSSC 6250 at Marquette University (Spring 2025)
+# Website for MSSC 6250 at Marquette University (Spring 2027)
 
-🔗 <https://mssc6250-s25.github.io/website/>
+🔗 <https://mssc6250-s27.github.io/website/>
 
 <hr>
 
