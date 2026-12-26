@@ -4,77 +4,49 @@
     "href": "present-work-2.html",
     "title": "Midterm Project II Proposal and Presentation",
     "section": "",
-    "text": "The presentation order is determined by the time you sent me your member info (c(\"John\", \"Jeremy\", \"Praful\") is the first to let me know, followed by c(\"Sajjad\", \"Tanjina\", \"Dewan\"), etc) and random sampling as follows.\n\nteam_lst &lt;- list(c(\"John\", \"Jeremy\", \"Praful\"), \n                 c(\"Sajjad\", \"Tanjina\", \"Dewan\"),\n                 c(\"Ethan\", \"Navid\", \"Sylvester\"), \n                 c(\"Violet\", \"Vanessa\", \"Michele\"), \n                 c(\"Rakesh\", \"Daniel\", \"Jeremy\"), \n                 c(\"Sai\", \"Rohith\", \"Shristi\"))\nset.seed(2025)\nteam_lst[sample(1:6, 6)]\n\n[[1]]\n[1] \"Rakesh\" \"Daniel\" \"Jeremy\"\n\n[[2]]\n[1] \"Violet\"  \"Vanessa\" \"Michele\"\n\n[[3]]\n[1] \"Sai\"     \"Rohith\"  \"Shristi\"\n\n[[4]]\n[1] \"Sajjad\"  \"Tanjina\" \"Dewan\"  \n\n[[5]]\n[1] \"John\"   \"Jeremy\" \"Praful\"\n\n[[6]]\n[1] \"Ethan\"     \"Navid\"     \"Sylvester\"",
-    "crumbs": [
-      "Midterm Project II",
-      "Topics and Works"
-    ]
+    "text": "The presentation order is determined by the time you sent me your member info (c(\"John\", \"Jeremy\", \"Praful\") is the first to let me know, followed by c(\"Sajjad\", \"Tanjina\", \"Dewan\"), etc) and random sampling as follows.\n\nteam_lst &lt;- list(c(\"John\", \"Jeremy\", \"Praful\"), \n                 c(\"Sajjad\", \"Tanjina\", \"Dewan\"),\n                 c(\"Ethan\", \"Navid\", \"Sylvester\"), \n                 c(\"Violet\", \"Vanessa\", \"Michele\"), \n                 c(\"Rakesh\", \"Daniel\", \"Jeremy\"), \n                 c(\"Sai\", \"Rohith\", \"Shristi\"))\nset.seed(2025)\nteam_lst[sample(1:6, 6)]\n\n[[1]]\n[1] \"Rakesh\" \"Daniel\" \"Jeremy\"\n\n[[2]]\n[1] \"Violet\"  \"Vanessa\" \"Michele\"\n\n[[3]]\n[1] \"Sai\"     \"Rohith\"  \"Shristi\"\n\n[[4]]\n[1] \"Sajjad\"  \"Tanjina\" \"Dewan\"  \n\n[[5]]\n[1] \"John\"   \"Jeremy\" \"Praful\"\n\n[[6]]\n[1] \"Ethan\"     \"Navid\"     \"Sylvester\""
   },
   {
     "objectID": "present-work-2.html#presentation-order",
     "href": "present-work-2.html#presentation-order",
     "title": "Midterm Project II Proposal and Presentation",
     "section": "",
-    "text": "The presentation order is determined by the time you sent me your member info (c(\"John\", \"Jeremy\", \"Praful\") is the first to let me know, followed by c(\"Sajjad\", \"Tanjina\", \"Dewan\"), etc) and random sampling as follows.\n\nteam_lst &lt;- list(c(\"John\", \"Jeremy\", \"Praful\"), \n                 c(\"Sajjad\", \"Tanjina\", \"Dewan\"),\n                 c(\"Ethan\", \"Navid\", \"Sylvester\"), \n                 c(\"Violet\", \"Vanessa\", \"Michele\"), \n                 c(\"Rakesh\", \"Daniel\", \"Jeremy\"), \n                 c(\"Sai\", \"Rohith\", \"Shristi\"))\nset.seed(2025)\nteam_lst[sample(1:6, 6)]\n\n[[1]]\n[1] \"Rakesh\" \"Daniel\" \"Jeremy\"\n\n[[2]]\n[1] \"Violet\"  \"Vanessa\" \"Michele\"\n\n[[3]]\n[1] \"Sai\"     \"Rohith\"  \"Shristi\"\n\n[[4]]\n[1] \"Sajjad\"  \"Tanjina\" \"Dewan\"  \n\n[[5]]\n[1] \"John\"   \"Jeremy\" \"Praful\"\n\n[[6]]\n[1] \"Ethan\"     \"Navid\"     \"Sylvester\"",
-    "crumbs": [
-      "Midterm Project II",
-      "Topics and Works"
-    ]
+    "text": "The presentation order is determined by the time you sent me your member info (c(\"John\", \"Jeremy\", \"Praful\") is the first to let me know, followed by c(\"Sajjad\", \"Tanjina\", \"Dewan\"), etc) and random sampling as follows.\n\nteam_lst &lt;- list(c(\"John\", \"Jeremy\", \"Praful\"), \n                 c(\"Sajjad\", \"Tanjina\", \"Dewan\"),\n                 c(\"Ethan\", \"Navid\", \"Sylvester\"), \n                 c(\"Violet\", \"Vanessa\", \"Michele\"), \n                 c(\"Rakesh\", \"Daniel\", \"Jeremy\"), \n                 c(\"Sai\", \"Rohith\", \"Shristi\"))\nset.seed(2025)\nteam_lst[sample(1:6, 6)]\n\n[[1]]\n[1] \"Rakesh\" \"Daniel\" \"Jeremy\"\n\n[[2]]\n[1] \"Violet\"  \"Vanessa\" \"Michele\"\n\n[[3]]\n[1] \"Sai\"     \"Rohith\"  \"Shristi\"\n\n[[4]]\n[1] \"Sajjad\"  \"Tanjina\" \"Dewan\"  \n\n[[5]]\n[1] \"John\"   \"Jeremy\" \"Praful\"\n\n[[6]]\n[1] \"Ethan\"     \"Navid\"     \"Sylvester\""
   },
   {
     "objectID": "present-work-2.html#project-materials",
     "href": "present-work-2.html#project-materials",
     "title": "Midterm Project II Proposal and Presentation",
     "section": "Project Materials",
-    "text": "Project Materials\n\nGroup 1 (Rakesh, Daniel, Jeremy): proposal\nGroup 2 (Violet, Vanessa, Michele): proposal\nGroup 3 (Sai, Rohith, Shristi) : proposal\nGroup 4 (Sajjad, Tanjina, Dewan): proposal\nGroup 5 (John, Jeremy, Praful): proposal\nGroup 6 (Ethan, Navid, Sylvester): proposal",
-    "crumbs": [
-      "Midterm Project II",
-      "Topics and Works"
-    ]
+    "text": "Project Materials\n\nGroup 1 (Rakesh, Daniel, Jeremy): proposal\nGroup 2 (Violet, Vanessa, Michele): proposal\nGroup 3 (Sai, Rohith, Shristi) : proposal\nGroup 4 (Sajjad, Tanjina, Dewan): proposal\nGroup 5 (John, Jeremy, Praful): proposal\nGroup 6 (Ethan, Navid, Sylvester): proposal"
   },
   {
     "objectID": "project-description.html",
     "href": "project-description.html",
-    "title": "Final Project Report Guidelines",
+    "title": "Final Project Guidelines",
     "section": "",
-    "text": "Please send me your entire work (written report, code, data, etc) by May 8, 2025 10 AM.\nYou receive 0 point if you miss the deadline.",
-    "crumbs": [
-      "Final Project",
-      "Guideline and Policy"
-    ]
+    "text": "Please send me your entire work (written report, code, data, etc) by May 8, 2025 10 AM.\nYou receive 0 point if you miss the deadline."
   },
   {
     "objectID": "project-description.html#deadline",
     "href": "project-description.html#deadline",
-    "title": "Final Project Report Guidelines",
+    "title": "Final Project Guidelines",
     "section": "",
-    "text": "Please send me your entire work (written report, code, data, etc) by May 8, 2025 10 AM.\nYou receive 0 point if you miss the deadline.",
-    "crumbs": [
-      "Final Project",
-      "Guideline and Policy"
-    ]
+    "text": "Please send me your entire work (written report, code, data, etc) by May 8, 2025 10 AM.\nYou receive 0 point if you miss the deadline."
   },
   {
     "objectID": "project-description.html#project-writing",
     "href": "project-description.html#project-writing",
-    "title": "Final Project Report Guidelines",
+    "title": "Final Project Guidelines",
     "section": "Project Writing",
-    "text": "Project Writing\nYour project can be in either of the following categories:\n\nData Analysis (DA) using one or more machine learning methods learned in class.\nIntroduce a new machine learning model/method/algorithm (ML) and compare it with the model/method/algorithms learned in class.\n\n\nStructure\nIf you choose to do DA, your paper should include the following sections:\n\nIntroduction: State why you think the questions you would like to answer are important or interesting, and why you think the method(s) you consider is an appropriate one to answer your questions.\nData: Describe the selected data set. Perform a thorough exploratory data analysis.\nAnalysis:\n\nExplain the chosen model/method.\nShow why the chosen model(s) is appropriate and better than others.\nAnswer your research questions by the analysis result.\n\nConclusion: Restate your research question, and summarize how you learn from data to answer your questions. What is the contribution of this project? Discuss any limitation of your model/method, and how it could be improved for better inference or prediction results.\nReferences/Bibliography: Include a detailed list of references, including papers, books, websites, code, and any idea/work that is not produced by yourself.\n\nIf you choose to do ML, your paper should include the following sections:\n\nIntroduction: State why you choose to learn this new method. Provide an overview and little history of the method. Describe the intuition and idea of the method. What are the pros and cons of the method?\nModel/Method: Provide the mathematical expression of the model. Explain the model and its properties, and how we do the supervised or unsupervised learning with the model.\nSimulation: Do a simulation study, and compare the chosen method with other methods learned in class. Determine which method performs better under what conditions.\nDiscussion: Based on the simulation results, discuss the advantages and disadvantages of the chosen method. Discuss any variants of the chosen method.\nReferences/Bibliography: Include a detailed list of references, including papers, books, websites, code, and any idea/work that is not produced by yourself.\n\n\n\nFormat and Layout\n\nYour project paper is saved as one PDF.\nYour paper should have your project title and your name on the first page. Date, Abstract, Keywords are optional.\nExcept the first title page, the margins should be no larger than one inch.\nExcept the project title and section title, the font size is 12 pt.\nPlease use 1.5 or double line spacing.\nYour report, including everything, should be at least 12 pages long, but no more than 15 pages.\nYour code should NOT be printed in the paper.\n\n\n\nCode\n\nYour code should be able to reproduce all the numerical results, outputs, tables, and figures shown in the report, including the source of the raw data (where you find and load the data) if the project is about data analysis.",
-    "crumbs": [
-      "Final Project",
-      "Guideline and Policy"
-    ]
+    "text": "Project Writing\nYour project can be in either of the following categories:\n\nData Analysis (DA) using one or more machine learning methods learned in class.\nIntroduce a new machine learning model/method/algorithm (ML) and compare it with the model/method/algorithms learned in class.\n\n\nStructure\nIf you choose to do DA, your paper should include the following sections:\n\nIntroduction: State why you think the questions you would like to answer are important or interesting, and why you think the method(s) you consider is an appropriate one to answer your questions.\nData: Describe the selected data set. Perform a thorough exploratory data analysis.\nAnalysis:\n\nExplain the chosen model/method.\nShow why the chosen model(s) is appropriate and better than others.\nAnswer your research questions by the analysis result.\n\nConclusion: Restate your research question, and summarize how you learn from data to answer your questions. What is the contribution of this project? Discuss any limitation of your model/method, and how it could be improved for better inference or prediction results.\nReferences/Bibliography: Include a detailed list of references, including papers, books, websites, code, and any idea/work that is not produced by yourself.\n\nIf you choose to do ML, your paper should include the following sections:\n\nIntroduction: State why you choose to learn this new method. Provide an overview and little history of the method. Describe the intuition and idea of the method. What are the pros and cons of the method?\nModel/Method: Provide the mathematical expression of the model. Explain the model and its properties, and how we do the supervised or unsupervised learning with the model.\nSimulation: Do a simulation study, and compare the chosen method with other methods learned in class. Determine which method performs better under what conditions.\nDiscussion: Based on the simulation results, discuss the advantages and disadvantages of the chosen method. Discuss any variants of the chosen method.\nReferences/Bibliography: Include a detailed list of references, including papers, books, websites, code, and any idea/work that is not produced by yourself.\n\n\n\nFormat and Layout\n\nYour project paper is saved as one PDF.\nYour paper should have your project title and your name on the first page. Date, Abstract, Keywords are optional.\nExcept the first title page, the margins should be no larger than one inch.\nExcept the project title and section title, the font size is 12 pt.\nPlease use 1.5 or double line spacing.\nYour report, including everything, should be at least 12 pages long, but no more than 15 pages.\nYour code should NOT be printed in the paper.\n\n\n\nCode\n\nYour code should be able to reproduce all the numerical results, outputs, tables, and figures shown in the report, including the source of the raw data (where you find and load the data) if the project is about data analysis."
   },
   {
     "objectID": "project-description.html#project-evaluation",
     "href": "project-description.html#project-evaluation",
-    "title": "Final Project Report Guidelines",
+    "title": "Final Project Guidelines",
     "section": "Project Evaluation",
-    "text": "Project Evaluation\nYour project will be evaluated soley by Dr. Yu based on\n\nContent:\n\nThe quality of research question and relevancy of data to those questions? For example, the relationship between human height and weight is a BAD question. An elementary-school height and weight data set is a BAD data set.\nThe quality of the chosen model. For example, one-way ANOVA is a BAD model.\n\nCorrectness, Completeness and Complexity:\n\nAre machine learning methods carried out and explained correctly?\nDoes project include rigorous analysis and models? Simple linear regression model lacks complexity.\n\nWriting: What is the quality of the machine learning model/method presentation, visualization, writing, and explanations.\nFormat: Does the report follow the required format?\nCreativity and Critical Thought: Is the project carefully thought out? Are the limitations carefully considered? Does it appear that time and effort went into the planning and implementation of the project?\nReproducibility: Can your code reproduce what you show in the paper?\nReference: Do you cite others work properly?",
-    "crumbs": [
-      "Final Project",
-      "Guideline and Policy"
-    ]
+    "text": "Project Evaluation\nYour project will be evaluated soley by Dr. Yu based on\n\nContent:\n\nThe quality of research question and relevancy of data to those questions? For example, the relationship between human height and weight is a BAD question. An elementary-school height and weight data set is a BAD data set.\nThe quality of the chosen model. For example, one-way ANOVA is a BAD model.\n\nCorrectness, Completeness and Complexity:\n\nAre machine learning methods carried out and explained correctly?\nDoes project include rigorous analysis and models? Simple linear regression model lacks complexity.\n\nWriting: What is the quality of the machine learning model/method presentation, visualization, writing, and explanations.\nFormat: Does the report follow the required format?\nCreativity and Critical Thought: Is the project carefully thought out? Are the limitations carefully considered? Does it appear that time and effort went into the planning and implementation of the project?\nReproducibility: Can your code reproduce what you show in the paper?\nReference: Do you cite others work properly?"
   },
   {
     "objectID": "documents/project_slides/group5_Stats ML Project 1 Visualization.html",
@@ -2174,7 +2146,7 @@
     "href": "index.html",
     "title": "MSSC 6250 - Statistical Machine Learning (Spring 2027)",
     "section": "",
-    "text": "Homework 4 released, and due Friday, 5/2, 11:59 PM.\n\nThis schedule will be updated as the semester progresses, with all changes documented here.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWeek\nDate\nTopic\nTo Do\nSlides\nCode\nHomework\nProject\n\n\n\n\n1\nTue, Jan 14\nSyllabus/Overview of Statistical Learning\n📖\n🖥️🖥️\n\n\n\n\n\n\nThu, Jan 16\nBias-variance tradeoff\n\n🖥️\n\n\n\n\n\n2\nTue, Jan 21\nNO CLASS: Cold Weather\n📖\n🖥️\n\n\n\n\n\n\nThu, Jan 23\nLinear Regression\n\n\n\n\n\n\n\n3\nTue, Jan 28\nNumerical Optimization\n📖\n\n\n✍️ HW1\n\n\n\n\nThu, Jan 30\nStochastic Gradient Descen; Ridge Regression\n\n🖥️\n\n\n\n\n\n4\nTue, Feb 4\nCross-Validation; Feature Selection\n📖\n🖥️\n\n\n\n\n\n\nThu, Feb 6\nLASSO\n\n\n\n\n\n\n\n5\nTue, Feb 11\nRegression Splines\n📖\n🖥️\n\n\n\n\n\n\nThu, Feb 13\nSmoothing Splines and Generalized Additive Models\n\n\n\nHW 1 Due\n\n\n\n6\nTue, Feb 18\nBayesian Inference and Linear Regression\n📖\n🖥️\n\n✍️ HW2\n\n\n\n\nThu, Feb 20\nBayesian Linear Regression\n\n\n\n\n✅ Team up Due\n\n\n7\nTue, Feb 25\nBinary Logistic Regression\n📖\n🖥️\n\n\n\n\n\n\nThu, Feb 27\nMultinomial Logistic Regression\n\n\n\nHW 2 Due\n✅ Proposal Due\n\n\n8\nTue, Mar 4\nDiscriminant Analysis\n📖\n🖥️\n\n\n\n\n\n\nThu, Mar 6\nMidterm Presentation I\n\n\n\n✍️ HW3\n✅ Materials Due\n\n\n9\nTue, Mar 11\nNO CLASS: Spring break\n\n\n\n\n\n\n\n\nThu, Mar 13\nNO CLASS: Spring break Deep Learning Workshop (Fri, Mar 14)\n\n\n\n\n\n\n\n10\nTue, Mar 18\nNaive Bayes\n📖\n\n\n\n\n\n\n\nThu, Mar 20\nK-Nearest Neighbors\n\n🖥️\n\n\n\n\n\n11\nTue, Mar 25\nGaussian Process Regression\n📖\n🖥️\n\n\n\n\n\n\nThu, Mar 27\nGaussian Process Classification\n\n\n\n\n\n\n\n12\nTue, Apr 1\nSupport Vector Machine\n📖\n🖥️\n\n\n\n\n\n\nThu, Apr 3\nSupport Vector Machine\n\n\n\nHW 3 Due\n\n\n\n13\nTue, Apr 8\nCART and Bagging\n📖\n🖥️\n\n\nProposal-2 Due\n\n\n\nThu, Apr 10\nRandom Forests and Boosting\n\n\n\n✍️ HW4\n\n\n\n14\nTue, Apr 15\nMidterm Presentation II\n📖\n\n\n\n✅ Project-2 Guideline\n\n\n\nThu, Apr 17\nNO CLASS: Easter break\n\n\n\n\n\n\n\n15\nTue, Apr 22\nPrincipal Component Analysis\n📖\n🖥️\n\n\n\n\n\n\nThu, Apr 24\nPrincipal Component Analysis\n\n\n\n\n\n\n\n16\nTue, Apr 29\nClustering\n📖\n🖥️\n\n\n\n\n\n\nThu, May 1\nNeural Networks\n\n\n\nHW 4 Due\n\n\n\n17\nThu, May 8\nFinal Project Submission\n\n\n\n\n✅ Final project guideline\n\n\n\n\nI reserve the right to make changes to the schedule.",
+    "text": "This schedule will be updated as the semester progresses, with all changes documented here.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWeek\nDate\nTopic\nMaterials\nCode\nHomework\nQuiz\nProject\n\n\n\n\n1\nTue, Jan 19\nSyllabus/Overview of Statistical Learning\n🖥️\n\n\n\n\n\n\n\nThu, Jan 21\nBias-Variance Tradeoff\n🖥️\n\n\n\n\n\n\n2\nTue, Jan 26\nNumerical Optimization in Regression\n\n\n\n\n\n\n\n\nThu, Jan 28\nStochastic Gradient Descent\n\n\n✍️ HW 1\n\n\n\n\n3\nTue, Feb 2\nRidge regression and Cross Validation\n\n\n\n\n\n\n\n\nThu, Feb 4\nLasso and Variable Selection\n\n\n\n\n\n\n\n4\nTue, Feb 9\nRegression Splines\n\n\n\n\n\n\n\n\nThu, Feb 11\nSmoothing Splines and Generalized Additive Models\n\n\n✍️ HW 2\n✅ Quiz 1\n\n\n\n5\nTue, Feb 16\nBayesian Inference\n\n\n\n\n\n\n\n\nThu, Feb 18\nBayesian Linear Regression\n\n\n\n\n\n\n\n6\nTue, Feb 23\nGaussian Process Regression\n\n\n\n\n\n\n\n\nThu, Feb 25\nConformal Prediction and Uncertainty\n\n\n\n✅ Quiz 2\n\n\n\n7\nTue, Mar 2\nLogistic Regression and Softmax\n\n\n\n\n\n\n\n\nThu, Mar 4\nDiscriminant Analysis\n\n\n✍️ HW 3\n\n\n\n\n8\nTue, Mar 9\nSupport vector machines\n\n\n\n\n\n\n\n\nThu, Mar 11\nRegression and Classification Trees\n\n\n\n✅ Quiz 3\n\n\n\n9\nTue, Mar 16\nBagging and Random Forests\n\n\n\n\n\n\n\n\nThu, Mar 18\nNO CLASS: Spring/Easter break\n\n\n\n\n\n\n\n10\nTue, Mar 23\nNO CLASS: Spring/Easter break\n\n\n\n\n\n\n\n\nThu, Mar 25\nNO CLASS: Spring/Easter break\n\n\n\n\n\n\n\n11\nTue, Mar 30\nBoosting\n\n\n\n\n\n\n\n\nThu, Apr 1\nCalibration and decisions\n\n\n✍️ HW 4\n✅ Quiz 4\n\n\n\n12\nTue, Apr 6\nNeural Network Regression\n\n\n\n\n\n\n\n\nThu, Apr 8\nBackpropagation\n\n\n\n\n\n\n\n13\nTue, Apr 13\nRegularization and Dropout\n\n\n\n\n\n\n\n\nThu, Apr 15\nNeural Network Classification\n\n\n\n✅ Quiz 5\n\n\n\n14\nTue, Apr 20\nConvolutional Neural Networks\n\n\n\n\n\n\n\n\nThu, Apr 22\nPrincipal component analysis\n\n\n\n\n\n\n\n15\nTue, Apr 27\nAutoencoders\n\n\n\n\n\n\n\n\nThu, Apr 29\nK-means Clustering\n\n\n\n✅ Quiz 6\n\n\n\n16\nTue, May 4\nGaussian Mixture Clustering\n\n\n\n\n\n\n\n\nThu, May 6\nTo Be Determined\n\n\n\n\n\n\n\n\n\nI reserve the right to make changes to the schedule.",
     "crumbs": [
       "Course Information",
       "Schedule"
@@ -2346,361 +2318,184 @@
     "href": "weeks/week-12.html",
     "title": "Week 12",
     "section": "",
-    "text": "Important",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 12"
-    ]
+    "text": "Important"
   },
   {
     "objectID": "weeks/week-12.html#participate",
     "href": "weeks/week-12.html#participate",
     "title": "Week 12",
     "section": "Participate",
-    "text": "Participate\n🖥️ Slides - Support Vector Machines",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 12"
-    ]
+    "text": "Participate\n🖥️ Slides - Support Vector Machines"
   },
   {
     "objectID": "weeks/week-12.html#reading",
     "href": "weeks/week-12.html#reading",
     "title": "Week 12",
     "section": "Reading",
-    "text": "Reading\n📖 ISL Ch 9",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 12"
-    ]
+    "text": "Reading\n📖 ISL Ch 9"
   },
   {
     "objectID": "weeks/week-12.html#exercise",
     "href": "weeks/week-12.html#exercise",
     "title": "Week 12",
     "section": "Exercise",
-    "text": "Exercise\n\n\n\nBack to course schedule ⏎",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 12"
-    ]
+    "text": "Exercise\n\n\n\nBack to course schedule ⏎"
   },
   {
     "objectID": "weeks/week-11.html",
     "href": "weeks/week-11.html",
     "title": "Week 11",
     "section": "",
-    "text": "Important",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 11"
-    ]
+    "text": "Important"
   },
   {
     "objectID": "weeks/week-11.html#participate",
     "href": "weeks/week-11.html#participate",
     "title": "Week 11",
     "section": "Participate",
-    "text": "Participate\n🖥️ Slides - Gaussian Processes",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 11"
-    ]
+    "text": "Participate\n🖥️ Slides - Gaussian Processes"
   },
   {
     "objectID": "weeks/week-11.html#reading",
     "href": "weeks/week-11.html#reading",
     "title": "Week 11",
     "section": "Reading",
-    "text": "Reading\n📖 Gaussian Processes for Machine Learning (GPML) Ch 2\n📖 Surrogates Ch 5\n📖 PMLI Ch 17.2",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 11"
-    ]
+    "text": "Reading\n📖 Gaussian Processes for Machine Learning (GPML) Ch 2\n📖 Surrogates Ch 5\n📖 PMLI Ch 17.2"
   },
   {
     "objectID": "weeks/week-11.html#exercise",
     "href": "weeks/week-11.html#exercise",
     "title": "Week 11",
     "section": "Exercise",
-    "text": "Exercise\n\n\n\nBack to course schedule ⏎",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 11"
-    ]
+    "text": "Exercise\n\n\n\nBack to course schedule ⏎"
   },
   {
     "objectID": "weeks/week-2.html",
     "href": "weeks/week-2.html",
     "title": "Week 2",
     "section": "",
-    "text": "Important\n\n\n\nHomework 1 released.",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 2"
-    ]
+    "text": "Important\n\n\n\nHomework 1 released."
   },
   {
     "objectID": "weeks/week-2.html#participate",
     "href": "weeks/week-2.html#participate",
     "title": "Week 2",
     "section": "Participate",
-    "text": "Participate\n🖥️ Slides - Linear Regression\nr fontawesome::fa(\"table\") Data Set - Advertising.csv",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 2"
-    ]
+    "text": "Participate\n🖥️ Slides - Linear Regression\nr fontawesome::fa(\"table\") Data Set - Advertising.csv"
   },
   {
     "objectID": "weeks/week-2.html#reading-and-resources",
     "href": "weeks/week-2.html#reading-and-resources",
     "title": "Week 2",
     "section": "Reading and Resources",
-    "text": "Reading and Resources\n📖 ISL Ch 3.1 - 3.4\n📖 Dr. Yu MSSC 5780 Regression Analysis Week 1 to 6\n📖 MML Ch 7.1, 8.1, 8.2.1, 8.2.2",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 2"
-    ]
+    "text": "Reading and Resources\n📖 ISL Ch 3.1 - 3.4\n📖 Dr. Yu MSSC 5780 Regression Analysis Week 1 to 6\n📖 MML Ch 7.1, 8.1, 8.2.1, 8.2.2"
   },
   {
     "objectID": "weeks/week-2.html#perform",
     "href": "weeks/week-2.html#perform",
     "title": "Week 2",
     "section": "Perform",
-    "text": "Perform\n📋 Homework 1\n\n\n\n\n\nBack to course schedule ⏎",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 2"
-    ]
+    "text": "Perform\n📋 Homework 1\n\n\n\n\n\nBack to course schedule ⏎"
   },
   {
     "objectID": "weeks/week-1.html",
     "href": "weeks/week-1.html",
     "title": "Week 1",
     "section": "",
-    "text": "📖 Read the syllabus.\n📖 Get your laptop and computing environment ready!\n📖 Refresh your probability/statistics and linear algebra.",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 1"
-    ]
+    "text": "📖 Read the syllabus.\n📖 Get your laptop and computing environment ready!\n📖 Refresh your probability/statistics and linear algebra."
   },
   {
     "objectID": "weeks/week-1.html#prepare",
     "href": "weeks/week-1.html#prepare",
     "title": "Week 1",
     "section": "",
-    "text": "📖 Read the syllabus.\n📖 Get your laptop and computing environment ready!\n📖 Refresh your probability/statistics and linear algebra.",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 1"
-    ]
+    "text": "📖 Read the syllabus.\n📖 Get your laptop and computing environment ready!\n📖 Refresh your probability/statistics and linear algebra."
   },
   {
     "objectID": "weeks/week-1.html#participate",
     "href": "weeks/week-1.html#participate",
     "title": "Week 1",
     "section": "Participate",
-    "text": "Participate\n🖥️ Slides - Welcome to MSSC 6250\n🖥️ Slides - Overview of Machine Learning\n🖥️ Slides - Bias-variance Tradeoff",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 1"
-    ]
+    "text": "Participate\n🖥️ Slides - Welcome to MSSC 6250\n🖥️ Slides - Overview of Machine Learning\n🖥️ Slides - Bias-variance Tradeoff"
   },
   {
     "objectID": "weeks/week-1.html#reading-and-resources",
     "href": "weeks/week-1.html#reading-and-resources",
     "title": "Week 1",
     "section": "Reading and Resources",
-    "text": "Reading and Resources\n📖 ISL Ch 1, 2\n📖 Dr. Yu MSSC 5780 Probability and Statistics Review\n📖 Dr. Yu MSSC 5780 Linear Algebra Review\n📖 Check any math you need from MML Ch 2 - 6",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 1"
-    ]
+    "text": "Reading and Resources\n📖 ISL Ch 1, 2\n📖 Dr. Yu MSSC 5780 Probability and Statistics Review\n📖 Dr. Yu MSSC 5780 Linear Algebra Review\n📖 Check any math you need from MML Ch 2 - 6"
   },
   {
     "objectID": "weeks/week-1.html#perform",
     "href": "weeks/week-1.html#perform",
     "title": "Week 1",
     "section": "Perform",
-    "text": "Perform\n📋 Decide whether this is the right course for you by the drop deadline 1/21.\n\n\n\n\nBack to course schedule ⏎",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 1"
-    ]
+    "text": "Perform\n📋 Decide whether this is the right course for you by the drop deadline 1/21.\n\n\n\n\nBack to course schedule ⏎"
   },
   {
     "objectID": "weeks/week-5.html",
     "href": "weeks/week-5.html",
     "title": "Week 5",
     "section": "",
-    "text": "Important",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 5"
-    ]
+    "text": "Important"
   },
   {
     "objectID": "weeks/week-5.html#participate",
     "href": "weeks/week-5.html#participate",
     "title": "Week 5",
     "section": "Participate",
-    "text": "Participate\n🖥️ Slides - Splines and Generalized Additive Models\nr fontawesome::fa(\"table\") Data set - birthrates",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 5"
-    ]
+    "text": "Participate\n🖥️ Slides - Splines and Generalized Additive Models\nr fontawesome::fa(\"table\") Data set - birthrates"
   },
   {
     "objectID": "weeks/week-5.html#reading-and-resources",
     "href": "weeks/week-5.html#reading-and-resources",
     "title": "Week 5",
     "section": "Reading and Resources",
-    "text": "Reading and Resources\n📖 ISL Ch 7",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 5"
-    ]
+    "text": "Reading and Resources\n📖 ISL Ch 7"
   },
   {
     "objectID": "weeks/week-5.html#exercise",
     "href": "weeks/week-5.html#exercise",
     "title": "Week 5",
     "section": "Exercise",
-    "text": "Exercise\n\n\n\n\n\n\nBack to course schedule ⏎",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 5"
-    ]
+    "text": "Exercise\n\n\n\n\n\n\nBack to course schedule ⏎"
   },
   {
     "objectID": "weeks/week-6.html",
     "href": "weeks/week-6.html",
     "title": "Week 6",
     "section": "",
-    "text": "Important",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 6"
-    ]
+    "text": "Important"
   },
   {
     "objectID": "weeks/week-6.html#participate",
     "href": "weeks/week-6.html#participate",
     "title": "Week 6",
     "section": "Participate",
-    "text": "Participate\n🖥️ Slides - Bayesian Linear Regression\nr fontawesome::fa(\"table\") bayesrules::bikes",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 6"
-    ]
+    "text": "Participate\n🖥️ Slides - Bayesian Linear Regression\nr fontawesome::fa(\"table\") bayesrules::bikes"
   },
   {
     "objectID": "weeks/week-6.html#reading-and-resources",
     "href": "weeks/week-6.html#reading-and-resources",
     "title": "Week 6",
     "section": "Reading and Resources",
-    "text": "Reading and Resources\n📖 Bayes Rules! An Introduction to Applied Bayesian Modeling\n📖 Statistical Rethinking\n📖 A Student’s Guide to Bayesian Statistics\n📖 Bayesian Data Analysis",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 6"
-    ]
+    "text": "Reading and Resources\n📖 Bayes Rules! An Introduction to Applied Bayesian Modeling\n📖 Statistical Rethinking\n📖 A Student’s Guide to Bayesian Statistics\n📖 Bayesian Data Analysis"
   },
   {
     "objectID": "weeks/week-6.html#exercise",
     "href": "weeks/week-6.html#exercise",
     "title": "Week 6",
     "section": "Exercise",
-    "text": "Exercise\n\n\n\n\nBack to course schedule ⏎",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 6"
-    ]
+    "text": "Exercise\n\n\n\n\nBack to course schedule ⏎"
   },
   {
     "objectID": "present-description.html",
     "href": "present-description.html",
-    "title": "Midterm Presentation I - Regression",
+    "title": "Mini Presentations",
     "section": "",
-    "text": "Team up! You will be working as a group of 3. One of you, please email me your team member list by Friday, 2/21 11:59 PM\nProposal. Please send me a one-page PDF describing what you are going to do for your project (no word limit) with your project title by Friday, 2/28 11:59 PM.\nPresentation. You will be presenting your project on Thursday, 3/6 in class.\nMaterials. Please share your entire work (slides, code, data, etc) by Friday, 3/7 11:59 PM.",
+    "text": "Timeline and Things to Do",
     "crumbs": [
-      "Midterm Project I",
-      "Guideline and Policy"
-    ]
-  },
-  {
-    "objectID": "present-description.html#team-up",
-    "href": "present-description.html#team-up",
-    "title": "Midterm Presentation I - Regression",
-    "section": "Team up!",
-    "text": "Team up!\n\nEach one of you loses 5 points of your project grade if you don’t meet the requirement or miss the deadline.\nYou will be randomly assigned to a group if you do not belong to any group before the deadline.",
-    "crumbs": [
-      "Midterm Project I",
-      "Guideline and Policy"
-    ]
-  },
-  {
-    "objectID": "present-description.html#proposal",
-    "href": "present-description.html#proposal",
-    "title": "Midterm Presentation I - Regression",
-    "section": "Proposal",
-    "text": "Proposal\n\nEach one of you loses 5 points of your project grade if you don’t meet the requirement or miss the deadline.\nYour proposal (in PDF) should include three parts:\n\nProject title\nThe goal of your project. For example, what is the research question you’d like to answer? What machine learning method/model/algorithm you’d like to introduce? What data you’d like to use for analysis or demonstration? etc.\n\nAlthough it is risky, you can change your project topic after you submit your proposal if you decide to do something else.",
-    "crumbs": [
-      "Midterm Project I",
-      "Guideline and Policy"
-    ]
-  },
-  {
-    "objectID": "present-description.html#presentation",
-    "href": "present-description.html#presentation",
-    "title": "Midterm Presentation I - Regression",
-    "section": "Presentation",
-    "text": "Presentation\n\nEach group presentation should be between 10 and 11 minute long, followed by 1 to 2 minute Q&A. If your presentation is too short or too long, every one of you loses 5 points of your project grade.\nEvery group member has to present some part of the group work. The one who does not present receives no point.\nQuestions are encouraged during Q&A. Everyone is welcome to ask any questions about the projects.",
-    "crumbs": [
-      "Midterm Project I",
-      "Guideline and Policy"
-    ]
-  },
-  {
-    "objectID": "present-description.html#materials",
-    "href": "present-description.html#materials",
-    "title": "Midterm Presentation I - Regression",
-    "section": "Materials",
-    "text": "Materials\n\nEach one of you loses 5 points of your project grade if you don’t meet the requirement or miss the deadline.\nYou need to share your entire work, including slides, code, and data if applicable.\nYour code should be able to reproduce all the numerical results, outputs, tables, and figures shown in the slides, including the source of the raw data (where you find and load the data) if the project is about data analysis.",
-    "crumbs": [
-      "Midterm Project I",
-      "Guideline and Policy"
-    ]
-  },
-  {
-    "objectID": "present-description.html#data-analytics",
-    "href": "present-description.html#data-analytics",
-    "title": "Midterm Presentation I - Regression",
-    "section": "Data Analytics",
-    "text": "Data Analytics\nFor your DA project, you need to\n\nDescribe the selected data set.\nExplain and show why the chosen model(s) is appropriate for answering your research questions and better than others.\nInterpret your analysis result.\n\nBelow are some data repositories you can start with, but you are encouraged to explore more and find your favorite one.\n\nTidyTuesday\nKaggle\nAwesome Public Datasets\nHarvard Dataverse\nUCI Machine Learning Repository\nFiveThirtyEight",
-    "crumbs": [
-      "Midterm Project I",
-      "Guideline and Policy"
-    ]
-  },
-  {
-    "objectID": "present-description.html#modelalgorithm",
-    "href": "present-description.html#modelalgorithm",
-    "title": "Midterm Presentation I - Regression",
-    "section": "Model/Algorithm",
-    "text": "Model/Algorithm\nFor your MA project, you need to\n\nDescribe the intuition and idea of the method. What are the pros and cons of the method?\nProvide the mathematical expression of the model/algorithm. Explain the model and its properties, and how we do supervised learning with the model/algorithm.\nCompare the chosen method with other methods learned in class. Determine which method performs better under what conditions.\nDemo how to implement the method using a programming language for supervised learning.",
-    "crumbs": [
-      "Midterm Project I",
-      "Guideline and Policy"
-    ]
-  },
-  {
-    "objectID": "present-description.html#group-performance-evaluation",
-    "href": "present-description.html#group-performance-evaluation",
-    "title": "Midterm Presentation I - Regression",
-    "section": "Group Performance Evaluation",
-    "text": "Group Performance Evaluation\n\nYou will need to evaluate all group projects except the one you work on.\nYou evaluate group performance based on the rubric attached. Four evaluation criteria are considered:\n\nProject Content and Organization (8 pts)\nPresentation Material (Slides) Quality (4 pts)\nOral Presentation Skill and Delivery (4 pts)\nInteractions and Q&A (4 pts)\n\nThe total points of a project presentation is 20 points.\nEvaluation sheets will be provided on the presentation day.\n\nHow do you get the full points for each category? Check the rubric below. \n\nContent and Organization (DA)\n\nBeautiful visualization helps find out relationship of variables and specification of models\nAll questions are answered accurately by the models\nDiscuss how and why the models are chosen\nApply sophisticated models and detailed analysis\nAll ideas are presented in logical order\n\nContent and Organization (MA)\n\nExplain the method clearly and accuratly\nShow the pros and cons of the method, and compare with the methods learned in class.\nShow how the method can be implemednted for supervised learning.\nAll ideas are presented in logical order\n\nPresentation Material Quality\n\nPresentation material show code and output beautifully\nPresentation material clearly aid the speaker in telling a coherent story\nAll tables and graphics are informative and related to the topic and make it easier to understand\nAttractive design, layout, and neatness.\n\nOral Presentation Skill\n\nGood volume and energy\nProper pace and diction\nAvoidance of distracting gestures\n\nInteractions and Q&A\n\nGood eye contact with audience\nExcellent listening skills\nAnswers audience questions with authority and accuracy\n\nAfter you evaluate all group project presentations, you rank them from 1st to last based on their earned points.\nNo two groups receive the same ranking. If you give two or more groups some points, you still need to give them a different ranking, deciding which team deserves a higher ranking according to your preference.",
-    "crumbs": [
-      "Midterm Project I",
+      "Mini Presentations",
       "Guideline and Policy"
     ]
   },
@@ -2712,35 +2507,13 @@
     "text": "Creative Commons Attribution-ShareAlike 4.0 International Public License\nBy exercising the Licensed Rights (defined below), You accept and agree to be bound by the terms and conditions of this Creative Commons Attribution-ShareAlike 4.0 International Public License (“Public License”). To the extent this Public License may be interpreted as a contract, You are granted the Licensed Rights in consideration of Your acceptance of these terms and conditions, and the Licensor grants You such rights in consideration of benefits the Licensor receives from making the Licensed Material available under these terms and conditions.\n\nSection 1 – Definitions.\n\nAdapted Material means material subject to Copyright and Similar Rights that is derived from or based upon the Licensed Material and in which the Licensed Material is translated, altered, arranged, transformed, or otherwise modified in a manner requiring permission under the Copyright and Similar Rights held by the Licensor. For purposes of this Public License, where the Licensed Material is a musical work, performance, or sound recording, Adapted Material is always produced where the Licensed Material is synched in timed relation with a moving image.\nAdapter’s License means the license You apply to Your Copyright and Similar Rights in Your contributions to Adapted Material in accordance with the terms and conditions of this Public License.\nBY-SA Compatible License means a license listed at creativecommons.org/compatiblelicenses, approved by Creative Commons as essentially the equivalent of this Public License.\nCopyright and Similar Rights means copyright and/or similar rights closely related to copyright including, without limitation, performance, broadcast, sound recording, and Sui Generis Database Rights, without regard to how the rights are labeled or categorized. For purposes of this Public License, the rights specified in Section 2(b)(1)-(2) are not Copyright and Similar Rights.\nEffective Technological Measures means those measures that, in the absence of proper authority, may not be circumvented under laws fulfilling obligations under Article 11 of the WIPO Copyright Treaty adopted on December 20, 1996, and/or similar international agreements.\nExceptions and Limitations means fair use, fair dealing, and/or any other exception or limitation to Copyright and Similar Rights that applies to Your use of the Licensed Material.\nLicense Elements means the license attributes listed in the name of a Creative Commons Public License. The License Elements of this Public License are Attribution and ShareAlike.\nLicensed Material means the artistic or literary work, database, or other material to which the Licensor applied this Public License.\nLicensed Rights means the rights granted to You subject to the terms and conditions of this Public License, which are limited to all Copyright and Similar Rights that apply to Your use of the Licensed Material and that the Licensor has authority to license.\nLicensor means the individual(s) or entity(ies) granting rights under this Public License.\nShare means to provide material to the public by any means or process that requires permission under the Licensed Rights, such as reproduction, public display, public performance, distribution, dissemination, communication, or importation, and to make material available to the public including in ways that members of the public may access the material from a place and at a time individually chosen by them.\nSui Generis Database Rights means rights other than copyright resulting from Directive 96/9/EC of the European Parliament and of the Council of 11 March 1996 on the legal protection of databases, as amended and/or succeeded, as well as other essentially equivalent rights anywhere in the world.\nYou means the individual or entity exercising the Licensed Rights under this Public License. Your has a corresponding meaning.\n\n\n\nSection 2 – Scope.\n\nLicense grant.\n\nSubject to the terms and conditions of this Public License, the Licensor hereby grants You a worldwide, royalty-free, non-sublicensable, non-exclusive, irrevocable license to exercise the Licensed Rights in the Licensed Material to:\nA. reproduce and Share the Licensed Material, in whole or in part; and\nB. produce, reproduce, and Share Adapted Material.\nExceptions and Limitations. For the avoidance of doubt, where Exceptions and Limitations apply to Your use, this Public License does not apply, and You do not need to comply with its terms and conditions.\nTerm. The term of this Public License is specified in Section 6(a).\nMedia and formats; technical modifications allowed. The Licensor authorizes You to exercise the Licensed Rights in all media and formats whether now known or hereafter created, and to make technical modifications necessary to do so. The Licensor waives and/or agrees not to assert any right or authority to forbid You from making technical modifications necessary to exercise the Licensed Rights, including technical modifications necessary to circumvent Effective Technological Measures. For purposes of this Public License, simply making modifications authorized by this Section 2(a)(4) never produces Adapted Material.\nDownstream recipients.\nA. Offer from the Licensor – Licensed Material. Every recipient of the Licensed Material automatically receives an offer from the Licensor to exercise the Licensed Rights under the terms and conditions of this Public License.\nB. Additional offer from the Licensor – Adapted Material. Every recipient of Adapted Material from You automatically receives an offer from the Licensor to exercise the Licensed Rights in the Adapted Material under the conditions of the Adapter’s License You apply.\nC. No downstream restrictions. You may not offer or impose any additional or different terms or conditions on, or apply any Effective Technological Measures to, the Licensed Material if doing so restricts exercise of the Licensed Rights by any recipient of the Licensed Material.\nNo endorsement. Nothing in this Public License constitutes or may be construed as permission to assert or imply that You are, or that Your use of the Licensed Material is, connected with, or sponsored, endorsed, or granted official status by, the Licensor or others designated to receive attribution as provided in Section 3(a)(1)(A)(i).\n\nOther rights.\n\nMoral rights, such as the right of integrity, are not licensed under this Public License, nor are publicity, privacy, and/or other similar personality rights; however, to the extent possible, the Licensor waives and/or agrees not to assert any such rights held by the Licensor to the limited extent necessary to allow You to exercise the Licensed Rights, but not otherwise.\nPatent and trademark rights are not licensed under this Public License.\nTo the extent possible, the Licensor waives any right to collect royalties from You for the exercise of the Licensed Rights, whether directly or through a collecting society under any voluntary or waivable statutory or compulsory licensing scheme. In all other cases the Licensor expressly reserves any right to collect such royalties.\n\n\n\n\nSection 3 – License Conditions.\nYour exercise of the Licensed Rights is expressly made subject to the following conditions.\n\nAttribution.\n\nIf You Share the Licensed Material (including in modified form), You must:\nA. retain the following if it is supplied by the Licensor with the Licensed Material:\n\nidentification of the creator(s) of the Licensed Material and any others designated to receive attribution, in any reasonable manner requested by the Licensor (including by pseudonym if designated);\na copyright notice;\na notice that refers to this Public License;\na notice that refers to the disclaimer of warranties;\na URI or hyperlink to the Licensed Material to the extent reasonably practicable;\n\nB. indicate if You modified the Licensed Material and retain an indication of any previous modifications; and\nC. indicate the Licensed Material is licensed under this Public License, and include the text of, or the URI or hyperlink to, this Public License.\nYou may satisfy the conditions in Section 3(a)(1) in any reasonable manner based on the medium, means, and context in which You Share the Licensed Material. For example, it may be reasonable to satisfy the conditions by providing a URI or hyperlink to a resource that includes the required information.\nIf requested by the Licensor, You must remove any of the information required by Section 3(a)(1)(A) to the extent reasonably practicable.\n\nShareAlike.\n\nIn addition to the conditions in Section 3(a), if You Share Adapted Material You produce, the following conditions also apply.\n\nThe Adapter’s License You apply must be a Creative Commons license with the same License Elements, this version or later, or a BY-SA Compatible License.\nYou must include the text of, or the URI or hyperlink to, the Adapter’s License You apply. You may satisfy this condition in any reasonable manner based on the medium, means, and context in which You Share Adapted Material.\nYou may not offer or impose any additional or different terms or conditions on, or apply any Effective Technological Measures to, Adapted Material that restrict exercise of the rights granted under the Adapter’s License You apply.\n\n\n\nSection 4 – Sui Generis Database Rights.\nWhere the Licensed Rights include Sui Generis Database Rights that apply to Your use of the Licensed Material:\n\nfor the avoidance of doubt, Section 2(a)(1) grants You the right to extract, reuse, reproduce, and Share all or a substantial portion of the contents of the database;\nif You include all or a substantial portion of the database contents in a database in which You have Sui Generis Database Rights, then the database in which You have Sui Generis Database Rights (but not its individual contents) is Adapted Material, including for purposes of Section 3(b); and\nYou must comply with the conditions in Section 3(a) if You Share all or a substantial portion of the contents of the database.\n\nFor the avoidance of doubt, this Section 4 supplements and does not replace Your obligations under this Public License where the Licensed Rights include other Copyright and Similar Rights.\n\n\nSection 5 – Disclaimer of Warranties and Limitation of Liability.\n\nUnless otherwise separately undertaken by the Licensor, to the extent possible, the Licensor offers the Licensed Material as-is and as-available, and makes no representations or warranties of any kind concerning the Licensed Material, whether express, implied, statutory, or other. This includes, without limitation, warranties of title, merchantability, fitness for a particular purpose, non-infringement, absence of latent or other defects, accuracy, or the presence or absence of errors, whether or not known or discoverable. Where disclaimers of warranties are not allowed in full or in part, this disclaimer may not apply to You.\nTo the extent possible, in no event will the Licensor be liable to You on any legal theory (including, without limitation, negligence) or otherwise for any direct, special, indirect, incidental, consequential, punitive, exemplary, or other losses, costs, expenses, or damages arising out of this Public License or use of the Licensed Material, even if the Licensor has been advised of the possibility of such losses, costs, expenses, or damages. Where a limitation of liability is not allowed in full or in part, this limitation may not apply to You.\nThe disclaimer of warranties and limitation of liability provided above shall be interpreted in a manner that, to the extent possible, most closely approximates an absolute disclaimer and waiver of all liability.\n\n\n\nSection 6 – Term and Termination.\n\nThis Public License applies for the term of the Copyright and Similar Rights licensed here. However, if You fail to comply with this Public License, then Your rights under this Public License terminate automatically.\nWhere Your right to use the Licensed Material has terminated under Section 6(a), it reinstates:\n\nautomatically as of the date the violation is cured, provided it is cured within 30 days of Your discovery of the violation; or\nupon express reinstatement by the Licensor.\n\nFor the avoidance of doubt, this Section 6(b) does not affect any right the Licensor may have to seek remedies for Your violations of this Public License.\nFor the avoidance of doubt, the Licensor may also offer the Licensed Material under separate terms or conditions or stop distributing the Licensed Material at any time; however, doing so will not terminate this Public License.\nSections 1, 5, 6, 7, and 8 survive termination of this Public License.\n\n\n\nSection 7 – Other Terms and Conditions.\n\nThe Licensor shall not be bound by any additional or different terms or conditions communicated by You unless expressly agreed.\nAny arrangements, understandings, or agreements regarding the Licensed Material not stated herein are separate from and independent of the terms and conditions of this Public License.\n\n\n\nSection 8 – Interpretation.\n\nFor the avoidance of doubt, this Public License does not, and shall not be interpreted to, reduce, limit, restrict, or impose conditions on any use of the Licensed Material that could lawfully be made without permission under this Public License.\nTo the extent possible, if any provision of this Public License is deemed unenforceable, it shall be automatically reformed to the minimum extent necessary to make it enforceable. If the provision cannot be reformed, it shall be severed from this Public License without affecting the enforceability of the remaining terms and conditions.\nNo term or condition of this Public License will be waived and no failure to comply consented to unless expressly agreed to by the Licensor.\nNothing in this Public License constitutes or may be interpreted as a limitation upon, or waiver of, any privileges and immunities that apply to the Licensor or You, including from the legal processes of any jurisdiction or authority.\n\n\nCreative Commons is not a party to its public licenses. Notwithstanding, Creative Commons may elect to apply one of its public licenses to material it publishes and in those instances will be considered the “Licensor.” The text of the Creative Commons public licenses is dedicated to the public domain under the CC0 Public Domain Dedication. Except for the limited purpose of indicating that material is shared under a Creative Commons public license or as otherwise permitted by the Creative Commons policies published at creativecommons.org/policies, Creative Commons does not authorize the use of the trademark “Creative Commons” or any other trademark or logo of Creative Commons without its prior written consent including, without limitation, in connection with any unauthorized modifications to any of its public licenses or any other arrangements, understandings, or agreements concerning use of licensed material. For the avoidance of doubt, this paragraph does not form part of the public licenses.\nCreative Commons may be contacted at creativecommons.org."
   },
   {
-    "objectID": "present-work.html",
-    "href": "present-work.html",
-    "title": "Midterm Project I Proposal and Presentation",
-    "section": "",
-    "text": "The presentation order is determined by the time you sent me your member info (c(\"John\", \"Jeremy\", \"Praful\") is the first to let me know, followed by c(\"Sajjad\", \"Tanjina\", \"Dewan\"), etc) and random sampling as follows.\n\nteam_lst &lt;- list(c(\"John\", \"Jeremy\", \"Praful\"), \n                 c(\"Sajjad\", \"Tanjina\", \"Dewan\"),\n                 c(\"Ethan\", \"Navid\", \"Sylvester\"), \n                 c(\"Violet\", \"Vanessa\", \"Michele\"), \n                 c(\"Rakesh\", \"Daniel\", \"Jeremy\"), \n                 c(\"Sai\", \"Rohith\", \"Shristi\"))\nset.seed(6250)\nteam_lst[sample(1:6, 6)]\n\n[[1]]\n[1] \"Sajjad\"  \"Tanjina\" \"Dewan\"  \n\n[[2]]\n[1] \"John\"   \"Jeremy\" \"Praful\"\n\n[[3]]\n[1] \"Violet\"  \"Vanessa\" \"Michele\"\n\n[[4]]\n[1] \"Rakesh\" \"Daniel\" \"Jeremy\"\n\n[[5]]\n[1] \"Sai\"     \"Rohith\"  \"Shristi\"\n\n[[6]]\n[1] \"Ethan\"     \"Navid\"     \"Sylvester\"",
-    "crumbs": [
-      "Midterm Project I",
-      "Topics and Works"
-    ]
-  },
-  {
-    "objectID": "present-work.html#presentation-order",
-    "href": "present-work.html#presentation-order",
-    "title": "Midterm Project I Proposal and Presentation",
-    "section": "",
-    "text": "The presentation order is determined by the time you sent me your member info (c(\"John\", \"Jeremy\", \"Praful\") is the first to let me know, followed by c(\"Sajjad\", \"Tanjina\", \"Dewan\"), etc) and random sampling as follows.\n\nteam_lst &lt;- list(c(\"John\", \"Jeremy\", \"Praful\"), \n                 c(\"Sajjad\", \"Tanjina\", \"Dewan\"),\n                 c(\"Ethan\", \"Navid\", \"Sylvester\"), \n                 c(\"Violet\", \"Vanessa\", \"Michele\"), \n                 c(\"Rakesh\", \"Daniel\", \"Jeremy\"), \n                 c(\"Sai\", \"Rohith\", \"Shristi\"))\nset.seed(6250)\nteam_lst[sample(1:6, 6)]\n\n[[1]]\n[1] \"Sajjad\"  \"Tanjina\" \"Dewan\"  \n\n[[2]]\n[1] \"John\"   \"Jeremy\" \"Praful\"\n\n[[3]]\n[1] \"Violet\"  \"Vanessa\" \"Michele\"\n\n[[4]]\n[1] \"Rakesh\" \"Daniel\" \"Jeremy\"\n\n[[5]]\n[1] \"Sai\"     \"Rohith\"  \"Shristi\"\n\n[[6]]\n[1] \"Ethan\"     \"Navid\"     \"Sylvester\"",
-    "crumbs": [
-      "Midterm Project I",
-      "Topics and Works"
-    ]
-  },
-  {
     "objectID": "present-work.html#project-materials",
     "href": "present-work.html#project-materials",
-    "title": "Midterm Project I Proposal and Presentation",
+    "title": "Mini Presentation Topics",
     "section": "Project Materials",
-    "text": "Project Materials\n\nGroup 1 (Sajjad, Tanjina, Dewan) Predicting Life Expectancy: proposal\nGroup 2 (John, Jeremy, Praful) Poisson Regression: proposal\nGroup 3 (Violet, Vanessa, Michele) Is Ridge Regression or LASSO a better model to predict the price of houses in Ames, Iowa: proposal\nGroup 4 (Rakesh, Daniel, Jeremy) Predicting Abalone Age Using Regression Models: proposal\nGroup 5 (Sai, Rohith, Shristi) Analyzing the Impact of Housing Features on Sale Prices: A Regression-Based Study on the Ames Housing Dataset : proposal\nGroup 6 (Ethan, Navid, Sylvester) Predicting Car Sticker Price Regression: proposal",
+    "text": "Project Materials",
     "crumbs": [
-      "Midterm Project I",
+      "Mini Presentations",
       "Topics and Works"
     ]
   },
@@ -2749,264 +2522,168 @@
     "href": "weeks/week-7.html",
     "title": "Week 7",
     "section": "",
-    "text": "Important\n\n\n\nHomework 2 due Friday, Feb 28, 11:59 PM.",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 7"
-    ]
+    "text": "Important\n\n\n\nHomework 2 due Friday, Feb 28, 11:59 PM."
   },
   {
     "objectID": "weeks/week-7.html#participate",
     "href": "weeks/week-7.html#participate",
     "title": "Week 7",
     "section": "Participate",
-    "text": "Participate\n🖥️ Slides - Logistic Regression\nr fontawesome::fa(\"table\") ISLR2::Default\nr fontawesome::fa(\"table\") multinomial data hsbdemo.csv",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 7"
-    ]
+    "text": "Participate\n🖥️ Slides - Logistic Regression\nr fontawesome::fa(\"table\") ISLR2::Default\nr fontawesome::fa(\"table\") multinomial data hsbdemo.csv"
   },
   {
     "objectID": "weeks/week-7.html#reading-and-resources",
     "href": "weeks/week-7.html#reading-and-resources",
     "title": "Week 7",
     "section": "Reading and Resources",
-    "text": "Reading and Resources\n📖 ISL Ch 4.1 - 4.3, 4.6",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 7"
-    ]
+    "text": "Reading and Resources\n📖 ISL Ch 4.1 - 4.3, 4.6"
   },
   {
     "objectID": "weeks/week-7.html#exercise",
     "href": "weeks/week-7.html#exercise",
     "title": "Week 7",
     "section": "Exercise",
-    "text": "Exercise\n\n\n\n\n\nBack to course schedule ⏎",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 7"
-    ]
+    "text": "Exercise\n\n\n\n\n\nBack to course schedule ⏎"
   },
   {
     "objectID": "weeks/week-4.html",
     "href": "weeks/week-4.html",
     "title": "Week 4",
     "section": "",
-    "text": "Important\n\n\n\nHomework 1 due Friday, Feb 9, 11:59 PM",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 4"
-    ]
+    "text": "Important\n\n\n\nHomework 1 due Friday, Feb 9, 11:59 PM"
   },
   {
     "objectID": "weeks/week-4.html#participate",
     "href": "weeks/week-4.html#participate",
     "title": "Week 4",
     "section": "Participate",
-    "text": "Participate\n🖥️ Slides - Lasso\n\nr fontawesome::fa(\"table\") Data Set - Prostate.csv",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 4"
-    ]
+    "text": "Participate\n🖥️ Slides - Lasso\n\nr fontawesome::fa(\"table\") Data Set - Prostate.csv"
   },
   {
     "objectID": "weeks/week-4.html#reading-and-resources",
     "href": "weeks/week-4.html#reading-and-resources",
     "title": "Week 4",
     "section": "Reading and Resources",
-    "text": "Reading and Resources\n📖 ISL Ch 6.1, 6.2",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 4"
-    ]
+    "text": "Reading and Resources\n📖 ISL Ch 6.1, 6.2"
   },
   {
     "objectID": "weeks/week-4.html#perform",
     "href": "weeks/week-4.html#perform",
     "title": "Week 4",
     "section": "Perform",
-    "text": "Perform\n\n\n\n\nBack to course schedule ⏎",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 4"
-    ]
+    "text": "Perform\n\n\n\n\nBack to course schedule ⏎"
   },
   {
     "objectID": "weeks/week-3.html",
     "href": "weeks/week-3.html",
     "title": "Week 3",
     "section": "",
-    "text": "Important\n\n\n\nHomework 1 due Friday, Feb 14, 11:59 PM",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 3"
-    ]
+    "text": "Important\n\n\n\nHomework 1 due Friday, Feb 14, 11:59 PM"
   },
   {
     "objectID": "weeks/week-3.html#participate",
     "href": "weeks/week-3.html#participate",
     "title": "Week 3",
     "section": "Participate",
-    "text": "Participate\n🖥️ Slides - Ridge Regression and Cross Validation\nr fontawesome::fa(\"table\") Data Set - mtcars.csv",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 3"
-    ]
+    "text": "Participate\n🖥️ Slides - Ridge Regression and Cross Validation\nr fontawesome::fa(\"table\") Data Set - mtcars.csv"
   },
   {
     "objectID": "weeks/week-3.html#reading-and-resources",
     "href": "weeks/week-3.html#reading-and-resources",
     "title": "Week 3",
     "section": "Reading and Resources",
-    "text": "Reading and Resources\n📖 ISL Ch 5.1, 6.2.1\n📖 MML Ch 8.2.3 - 8.2.4",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 3"
-    ]
+    "text": "Reading and Resources\n📖 ISL Ch 5.1, 6.2.1\n📖 MML Ch 8.2.3 - 8.2.4"
   },
   {
     "objectID": "weeks/week-3.html#exercise",
     "href": "weeks/week-3.html#exercise",
     "title": "Week 3",
     "section": "Exercise",
-    "text": "Exercise\n\n\n\n\n\nBack to course schedule ⏎",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 3"
-    ]
+    "text": "Exercise\n\n\n\n\n\nBack to course schedule ⏎"
   },
   {
     "objectID": "weeks/week-10.html",
     "href": "weeks/week-10.html",
     "title": "Week 10",
     "section": "",
-    "text": "Important",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 10"
-    ]
+    "text": "Important"
   },
   {
     "objectID": "weeks/week-10.html#participate",
     "href": "weeks/week-10.html#participate",
     "title": "Week 10",
     "section": "Participate",
-    "text": "Participate\n🖥️ Slides - K-Nearest Neighbors\nr fontawesome::fa(\"table\") Mixture Simulation Data\nr fontawesome::fa(\"table\") ZIP code Training and Test data",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 10"
-    ]
+    "text": "Participate\n🖥️ Slides - K-Nearest Neighbors\nr fontawesome::fa(\"table\") Mixture Simulation Data\nr fontawesome::fa(\"table\") ZIP code Training and Test data"
   },
   {
     "objectID": "weeks/week-10.html#reading-and-resources",
     "href": "weeks/week-10.html#reading-and-resources",
     "title": "Week 10",
     "section": "Reading and Resources",
-    "text": "Reading and Resources\n📖 PMLI Ch 16.1",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 10"
-    ]
+    "text": "Reading and Resources\n📖 PMLI Ch 16.1"
   },
   {
     "objectID": "weeks/week-10.html#exercise",
     "href": "weeks/week-10.html#exercise",
     "title": "Week 10",
     "section": "Exercise",
-    "text": "Exercise\n\n\n\nBack to course schedule ⏎",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 10"
-    ]
+    "text": "Exercise\n\n\n\nBack to course schedule ⏎"
   },
   {
     "objectID": "weeks/week-13.html",
     "href": "weeks/week-13.html",
     "title": "Week 13",
     "section": "",
-    "text": "Important",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 13"
-    ]
+    "text": "Important"
   },
   {
     "objectID": "weeks/week-13.html#participate",
     "href": "weeks/week-13.html#participate",
     "title": "Week 13",
     "section": "Participate",
-    "text": "Participate\n🖥️ Slides - Tree-based Methods",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 13"
-    ]
+    "text": "Participate\n🖥️ Slides - Tree-based Methods"
   },
   {
     "objectID": "weeks/week-13.html#reading",
     "href": "weeks/week-13.html#reading",
     "title": "Week 13",
     "section": "Reading",
-    "text": "Reading\n📖 ISL Ch 8",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 13"
-    ]
+    "text": "Reading\n📖 ISL Ch 8"
   },
   {
     "objectID": "weeks/week-13.html#exercise",
     "href": "weeks/week-13.html#exercise",
     "title": "Week 13",
     "section": "Exercise",
-    "text": "Exercise\n\nr fontawesome::fa(\"table\") iris\n\n\nBack to course schedule ⏎",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 13"
-    ]
+    "text": "Exercise\n\nr fontawesome::fa(\"table\") iris\n\n\nBack to course schedule ⏎"
   },
   {
     "objectID": "weeks/week-8.html",
     "href": "weeks/week-8.html",
     "title": "Week 8",
     "section": "",
-    "text": "Important",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 8"
-    ]
+    "text": "Important"
   },
   {
     "objectID": "weeks/week-8.html#participate",
     "href": "weeks/week-8.html#participate",
     "title": "Week 8",
     "section": "Participate",
-    "text": "Participate\n🖥️ Slides - Generative Models",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 8"
-    ]
+    "text": "Participate\n🖥️ Slides - Generative Models"
   },
   {
     "objectID": "weeks/week-8.html#reading-and-resources",
     "href": "weeks/week-8.html#reading-and-resources",
     "title": "Week 8",
     "section": "Reading and Resources",
-    "text": "Reading and Resources\n📖 ISL Ch 3.5, 4.5",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 8"
-    ]
+    "text": "Reading and Resources\n📖 ISL Ch 3.5, 4.5"
   },
   {
     "objectID": "weeks/week-8.html#exercise",
     "href": "weeks/week-8.html#exercise",
     "title": "Week 8",
     "section": "Exercise",
-    "text": "Exercise\n\n\n\n\nBack to course schedule ⏎",
-    "crumbs": [
-      "Weekly Materials",
-      "Week 8"
-    ]
+    "text": "Exercise\n\n\n\n\nBack to course schedule ⏎"
   },
   {
     "objectID": "hw/hw-3.html#homework-questions",
@@ -3027,77 +2704,49 @@
     "href": "present-description-2.html",
     "title": "Midterm Presentation II - Classification",
     "section": "",
-    "text": "Proposal. Please send me a one-page PDF describing what you are going to do for your project (no word limit) with your project title by Tuesday, 4/8 11:59 PM.\nPresentation. You will be presenting your project on Tuesday, 4/15 in class.\nMaterials. Please share your entire work (slides, code, data, etc) by Friday, 4/18 11:59 PM.",
-    "crumbs": [
-      "Midterm Project II",
-      "Guideline and Policy"
-    ]
+    "text": "Proposal. Please send me a one-page PDF describing what you are going to do for your project (no word limit) with your project title by Tuesday, 4/8 11:59 PM.\nPresentation. You will be presenting your project on Tuesday, 4/15 in class.\nMaterials. Please share your entire work (slides, code, data, etc) by Friday, 4/18 11:59 PM."
   },
   {
     "objectID": "present-description-2.html#proposal",
     "href": "present-description-2.html#proposal",
     "title": "Midterm Presentation II - Classification",
     "section": "Proposal",
-    "text": "Proposal\n\nEach one of you loses 5 points of your project grade if you don’t meet the requirement or miss the deadline.\nYour proposal (in PDF) should include three parts:\n\nProject title\nThe goal of your project. For example, what is the research question you’d like to answer? What machine learning method/model/algorithm you’d like to introduce? What data you’d like to use for analysis or demonstration? etc.\n\nAlthough it is risky, you can change your project topic after you submit your proposal if you decide to do something else.",
-    "crumbs": [
-      "Midterm Project II",
-      "Guideline and Policy"
-    ]
+    "text": "Proposal\n\nEach one of you loses 5 points of your project grade if you don’t meet the requirement or miss the deadline.\nYour proposal (in PDF) should include three parts:\n\nProject title\nThe goal of your project. For example, what is the research question you’d like to answer? What machine learning method/model/algorithm you’d like to introduce? What data you’d like to use for analysis or demonstration? etc.\n\nAlthough it is risky, you can change your project topic after you submit your proposal if you decide to do something else."
   },
   {
     "objectID": "present-description-2.html#presentation",
     "href": "present-description-2.html#presentation",
     "title": "Midterm Presentation II - Classification",
     "section": "Presentation",
-    "text": "Presentation\n\nEach group presentation should be between 10 and 11 minute long, followed by 1 to 2 minute Q&A. If your presentation is too short or too long, every one of you loses 5 points of your project grade.\nEvery group member has to present some part of the group work. The one who does not present receives no point.\nQuestions are REQUIRED during Q&A. Each group is required to ask as least one question. More questions are welcome. If you, as a group, don’t ask a question when you should, every one of you loses 5 points of your project grade.\n\n\n\n\n\nTeam Presenting\nTeam Asking Questions\n\n\n\n\nTeam 1\nTeam 6\n\n\nTeam 2\nTeam 1\n\n\nTeam 3\nTeam 2\n\n\nTeam 4\nTeam 3\n\n\nTeam 5\nTeam 4\n\n\nTeam 6\nTeam 5",
-    "crumbs": [
-      "Midterm Project II",
-      "Guideline and Policy"
-    ]
+    "text": "Presentation\n\nEach group presentation should be between 10 and 11 minute long, followed by 1 to 2 minute Q&A. If your presentation is too short or too long, every one of you loses 5 points of your project grade.\nEvery group member has to present some part of the group work. The one who does not present receives no point.\nQuestions are REQUIRED during Q&A. Each group is required to ask as least one question. More questions are welcome. If you, as a group, don’t ask a question when you should, every one of you loses 5 points of your project grade.\n\n\n\n\n\nTeam Presenting\nTeam Asking Questions\n\n\n\n\nTeam 1\nTeam 6\n\n\nTeam 2\nTeam 1\n\n\nTeam 3\nTeam 2\n\n\nTeam 4\nTeam 3\n\n\nTeam 5\nTeam 4\n\n\nTeam 6\nTeam 5"
   },
   {
     "objectID": "present-description-2.html#materials",
     "href": "present-description-2.html#materials",
     "title": "Midterm Presentation II - Classification",
     "section": "Materials",
-    "text": "Materials\n\nEach one of you loses 5 points of your project grade if you don’t meet the requirement or miss the deadline.\nYou need to share your entire work, including slides, code, and data if applicable.\nYour code should be able to reproduce all the numerical results, outputs, tables, and figures shown in the slides, including the source of the raw data (where you find and load the data) if the project is about data analysis.",
-    "crumbs": [
-      "Midterm Project II",
-      "Guideline and Policy"
-    ]
+    "text": "Materials\n\nEach one of you loses 5 points of your project grade if you don’t meet the requirement or miss the deadline.\nYou need to share your entire work, including slides, code, and data if applicable.\nYour code should be able to reproduce all the numerical results, outputs, tables, and figures shown in the slides, including the source of the raw data (where you find and load the data) if the project is about data analysis."
   },
   {
     "objectID": "present-description-2.html#data-analytics",
     "href": "present-description-2.html#data-analytics",
     "title": "Midterm Presentation II - Classification",
     "section": "Data Analytics",
-    "text": "Data Analytics\nFor your DA project, you need to\n\nDescribe the selected data set.\nExplain and show why the chosen model(s) is appropriate for answering your research questions and better than others.\nInterpret your analysis result.\n\nBelow are some data repositories you can start with, but you are encouraged to explore more and find your favorite one.\n\nTidyTuesday\nKaggle\nAwesome Public Datasets\nHarvard Dataverse\nUCI Machine Learning Repository\nFiveThirtyEight",
-    "crumbs": [
-      "Midterm Project II",
-      "Guideline and Policy"
-    ]
+    "text": "Data Analytics\nFor your DA project, you need to\n\nDescribe the selected data set.\nExplain and show why the chosen model(s) is appropriate for answering your research questions and better than others.\nInterpret your analysis result.\n\nBelow are some data repositories you can start with, but you are encouraged to explore more and find your favorite one.\n\nTidyTuesday\nKaggle\nAwesome Public Datasets\nHarvard Dataverse\nUCI Machine Learning Repository\nFiveThirtyEight"
   },
   {
     "objectID": "present-description-2.html#modelalgorithm",
     "href": "present-description-2.html#modelalgorithm",
     "title": "Midterm Presentation II - Classification",
     "section": "Model/Algorithm",
-    "text": "Model/Algorithm\nFor your MA project, you need to\n\nDescribe the intuition and idea of the method. What are the pros and cons of the method?\nProvide the mathematical expression of the model/algorithm. Explain the model and its properties, and how we do supervised learning with the model/algorithm.\nCompare the chosen method with other methods learned in class. Determine which method performs better under what conditions.\nDemo how to implement the method using a programming language for supervised learning.",
-    "crumbs": [
-      "Midterm Project II",
-      "Guideline and Policy"
-    ]
+    "text": "Model/Algorithm\nFor your MA project, you need to\n\nDescribe the intuition and idea of the method. What are the pros and cons of the method?\nProvide the mathematical expression of the model/algorithm. Explain the model and its properties, and how we do supervised learning with the model/algorithm.\nCompare the chosen method with other methods learned in class. Determine which method performs better under what conditions.\nDemo how to implement the method using a programming language for supervised learning."
   },
   {
     "objectID": "present-description-2.html#group-performance-evaluation",
     "href": "present-description-2.html#group-performance-evaluation",
     "title": "Midterm Presentation II - Classification",
     "section": "Group Performance Evaluation",
-    "text": "Group Performance Evaluation\n\nYou will need to evaluate all group projects except the one you work on.\nYou evaluate group performance based on the rubric attached. Four evaluation criteria are considered:\n\nProject Content and Organization (8 pts)\nPresentation Material (Slides) Quality (4 pts)\nOral Presentation Skill and Delivery (4 pts)\nInteractions and Q&A (4 pts)\n\nThe total points of a project presentation is 20 points.\nEvaluation sheets will be provided on the presentation day.\n\nHow do you get the full points for each category? Check the rubric below. \n\nContent and Organization (DA)\n\nBeautiful visualization helps find out relationship of variables and specification of models\nAll questions are answered accurately by the models\nDiscuss how and why the models are chosen\nApply sophisticated models and detailed analysis\nAll ideas are presented in logical order\n\nContent and Organization (MA)\n\nExplain the method clearly and accuratly\nShow the pros and cons of the method, and compare with the methods learned in class.\nShow how the method can be implemednted for supervised learning.\nAll ideas are presented in logical order\n\nPresentation Material Quality\n\nPresentation material show code and output beautifully\nPresentation material clearly aid the speaker in telling a coherent story\nAll tables and graphics are informative and related to the topic and make it easier to understand\nAttractive design, layout, and neatness.\n\nOral Presentation Skill\n\nGood volume and energy\nProper pace and diction\nAvoidance of distracting gestures\n\nInteractions and Q&A\n\nGood eye contact with audience\nExcellent listening skills\nAnswers audience questions with authority and accuracy\n\nAfter you evaluate all group project presentations, you rank them from 1st to last based on their earned points.\nNo two groups receive the same ranking. If you give two or more groups some points, you still need to give them a different ranking, deciding which team deserves a higher ranking according to your preference.",
-    "crumbs": [
-      "Midterm Project II",
-      "Guideline and Policy"
-    ]
+    "text": "Group Performance Evaluation\n\nYou will need to evaluate all group projects except the one you work on.\nYou evaluate group performance based on the rubric attached. Four evaluation criteria are considered:\n\nProject Content and Organization (8 pts)\nPresentation Material (Slides) Quality (4 pts)\nOral Presentation Skill and Delivery (4 pts)\nInteractions and Q&A (4 pts)\n\nThe total points of a project presentation is 20 points.\nEvaluation sheets will be provided on the presentation day.\n\nHow do you get the full points for each category? Check the rubric below. \n\nContent and Organization (DA)\n\nBeautiful visualization helps find out relationship of variables and specification of models\nAll questions are answered accurately by the models\nDiscuss how and why the models are chosen\nApply sophisticated models and detailed analysis\nAll ideas are presented in logical order\n\nContent and Organization (MA)\n\nExplain the method clearly and accuratly\nShow the pros and cons of the method, and compare with the methods learned in class.\nShow how the method can be implemednted for supervised learning.\nAll ideas are presented in logical order\n\nPresentation Material Quality\n\nPresentation material show code and output beautifully\nPresentation material clearly aid the speaker in telling a coherent story\nAll tables and graphics are informative and related to the topic and make it easier to understand\nAttractive design, layout, and neatness.\n\nOral Presentation Skill\n\nGood volume and energy\nProper pace and diction\nAvoidance of distracting gestures\n\nInteractions and Q&A\n\nGood eye contact with audience\nExcellent listening skills\nAnswers audience questions with authority and accuracy\n\nAfter you evaluate all group project presentations, you rank them from 1st to last based on their earned points.\nNo two groups receive the same ranking. If you give two or more groups some points, you still need to give them a different ranking, deciding which team deserves a higher ranking according to your preference."
   },
   {
     "objectID": "code/09-class-glm-code.html",
@@ -3270,7 +2919,7 @@
   {
     "objectID": "course-overview.html",
     "href": "course-overview.html",
-    "title": "MSSC 6250 - Statistical Machine Learning (Spring 2025)",
+    "title": "MSSC 6250 - Statistical Machine Learning (Spring 2027)",
     "section": "",
     "text": "The course discuss machine learning from statistical and modeling points of view, covering supervised learning and unsupervised learning models and algorithms. Supervised learning methods include various regression and classification methods, and unsupervised learning methods involves dimension reduction and clustering techniques. Topics include Bayesian linear regression, shrinkage and regularization, regression splines, Gaussian processes, logistic regression, discriminant analysis, nearest neighbors, tree-based methods, principal components, K-means, Gaussian mixture clustering, neural networks, etc.",
     "crumbs": [
@@ -3283,22 +2932,14 @@
     "href": "course-news.html",
     "title": "News/Announcements",
     "section": "",
-    "text": "Any announcement will be posted in this page. The latest news will also be put on top of the main page.",
-    "crumbs": [
-      "Course Information",
-      "News/Annoucements"
-    ]
+    "text": "Any announcement will be posted in this page. The latest news will also be put on top of the main page."
   },
   {
     "objectID": "course-news.html#jan-14-2025",
     "href": "course-news.html#jan-14-2025",
     "title": "News/Announcements",
     "section": "Jan 14, 2025",
-    "text": "Jan 14, 2025\n\nNo office hours first week.",
-    "crumbs": [
-      "Course Information",
-      "News/Annoucements"
-    ]
+    "text": "Jan 14, 2025\n\nNo office hours first week."
   },
   {
     "objectID": "slides/06-lasso-vs.html#when-ols-doesnt-work-well",
@@ -4730,7 +4371,7 @@
     "href": "course-syllabus.html#time-and-location",
     "title": "Syllabus",
     "section": "Time and location",
-    "text": "Time and location\n\n\n\n\nDay\nTime\nLocation\n\n\n\n\nLectures\nTu & Th\n3:30 - 4:45 PM\nCuday Hall 120\n\n\nLab\nNone\nNone\nNone",
+    "text": "Time and location\n\n\n\n\nDay\nTime\nLocation\n\n\n\n\nLectures\nTu & Th\n3:30 - 4:45 PM\nCudahy Hall 131\n\n\nLab\nNone\nNone\nNone",
     "crumbs": [
       "Course Information",
       "Syllabus"
@@ -4741,18 +4382,7 @@
     "href": "course-syllabus.html#office-hours",
     "title": "Syllabus",
     "section": "Office Hours",
-    "text": "Office Hours\n\nMy in-person office hours are TuTh 4:50 - 5:50 PM, and Wed 12 - 1 PM in Cudahy Hall room 353.\nYou are welcome to schedule an online meeting via Microsoft Teams if you need/prefer.",
-    "crumbs": [
-      "Course Information",
-      "Syllabus"
-    ]
-  },
-  {
-    "objectID": "course-syllabus.html#prerequisites",
-    "href": "course-syllabus.html#prerequisites",
-    "title": "Syllabus",
-    "section": "Prerequisites",
-    "text": "Prerequisites\n\nMATH 4720 (Intro to Statistics), MATH 3100 (Linear Algebra) and MATH 4780 (Regression Analysis)\nHaving taken MATH 4700 (Probability) and MATH 4710 (Statistical Inference) or more advanced ones is strongly recommended.\nThis course is supposed to be taken in the last semester for the applied statistics (APST) master students. Talk to me if you are not sure whether or not this is the right course for you.",
+    "text": "Office Hours\n\nMy in-person office hours are TuTh 4:50 - 5:50 PM, and Wed 12 - 1 PM in Cudahy Hall room 353.\nAll times in this syllabus are Milwaukee time.\nOffice hours are also available by appointment. Email me to arrange a meeting at another time or via Microsoft Teams.",
     "crumbs": [
       "Course Information",
       "Syllabus"
@@ -4763,7 +4393,7 @@
     "href": "course-syllabus.html#e-mail-policy",
     "title": "Syllabus",
     "section": "E-mail Policy",
-    "text": "E-mail Policy\n\nI will attempt to reply your email quickly, at least within 24 hours.\nExpect a reply on Monday if you send a question during weekends. If you do not receive a response from me within two days, re-send your question/comment in case there was a “mix-up” with email communication (Hope this won’t happen!).\nPlease start your subject line with [mssc6250] followed by a clear description of your question. See an example below.\n\n\n\n\nEmail Subject Line Example\n\n\n\nEmail etiquette is important. Please read this article to learn more about email etiquette.\nI am more than happy to answer your questions about this course or data science/statistics in general. However, with tons of email messgaes everyday, I may choose NOT to respond to students’ e-mail if\n\nThe student could answer his/her own inquiry by reading the syllabus or information on the course website or D2L.\nThe student is asking for an extra credit opportunity. The answer is “no”.\nThe student is requesting an extension on homework. The answer is “no”.\nThe student is asking for a grade to be raised for no legitimate reason. The answer is “no”.\nThe student is sending an email with no etiquette.",
+    "text": "E-mail Policy\n\nI will attempt to reply your email quickly, at least within 24 hours.\nExpect a reply on Monday if you send a question during weekends. If you do not receive a response from me within two days, re-send your question/comment in case there was a “mix-up” with email communication (Hope this won’t happen!).\nPlease start your subject line with [mssc6250] followed by a clear description of your question. See an example below.\n\n\n\n\nEmail Subject Line Example\n\n\n\nEmail etiquette is important. Please read this article to learn more about email etiquette.\nI am more than happy to answer your questions about this course or data science/statistics in general. However, with tons of email messages everyday, I may choose NOT to respond to students’ e-mail if\n\nThe student could answer his/her own inquiry by reading the syllabus or information on the course website or D2L.\nThe student is asking for an extra credit opportunity. The answer is “no”.\nThe student is requesting an extension on homework. The answer is “no”.\nThe student is asking for a grade to be raised for no legitimate reason. The answer is “no”.\nThe student is sending an email with no etiquette.",
     "crumbs": [
       "Course Information",
       "Syllabus"
@@ -4785,7 +4415,7 @@
     "href": "course-syllabus.html#optional-references",
     "title": "Syllabus",
     "section": "Optional References",
-    "text": "Optional References\n\n(MML) Mathematics for Machine Learning, by Marc Peter Deisenroth, A. Aldo Faisal, and Cheng Soon Ong. Publisher: Cambridge University Press. (College level mathematics for machine learning)\n(PML) Probabilistic Machine Learning: An Introduction, by Kevin Murphy. Publisher: MIT Press. (Master to PhD level, lots of mathematics foundations, Python code)\n(PMLA) Probabilistic Machine Learning: Advanced Topics, by Kevin Murphy. Publisher: MIT Press. (PhD level, more probabilistic-based or Bayesian)\n(ESL) The Elements of Statistical Learning, 2nd edition, by Hastie et. al. Publisher: Springer. (PhD level, more frequentist-based)",
+    "text": "Optional References\n\n(MML) Mathematics for Machine Learning, by Marc Peter Deisenroth, A. Aldo Faisal, and Cheng Soon Ong. Publisher: Cambridge University Press. (College level mathematics for machine learning)\n(PML) Probabilistic Machine Learning: An Introduction, by Kevin Murphy. Publisher: MIT Press. (Master to PhD level, lots of mathematics foundations, Python code)\n(PMLA) Probabilistic Machine Learning: Advanced Topics, by Kevin Murphy. Publisher: MIT Press. (PhD level, probabilistic-based or Bayesian)\n(ESL) The Elements of Statistical Learning, 2nd edition, by Hastie et. al. Publisher: Springer. (PhD level, frequentist-based)",
     "crumbs": [
       "Course Information",
       "Syllabus"
@@ -4796,18 +4426,29 @@
     "href": "course-syllabus.html#grading-policy",
     "title": "Syllabus",
     "section": "Grading Policy",
-    "text": "Grading Policy\n\nYour final grade is earned out of 1000 total points distributed as follows:\n\nHomework: 500 pts\nMidterm project presentation: 300 pts\nFinal project: 200 pts\n\n\nYou will NOT be allowed any extra credit projects/homework/exam to compensate for a poor average. Everyone must be given the same opportunity to do well in this class. Individual exam will NOT be curved. \nThe final grade is based on your percentage of points earned out of 1000 points and the grade-percentage conversion Table. \\([x, y)\\) means greater than or equal to \\(x\\) and less than \\(y\\). For example, 94.1 is in \\([93, 100]\\) and the grade is A and 92.8 is in \\([90, 94)\\) and the grade is A-.\n\n\n\n\nGrade-Percentage Conversion\n\n\nGrade\nPercentage\n\n\n\n\nA\n[94, 100]\n\n\nA-\n[90, 94)\n\n\nB+\n[87, 90)\n\n\nB\n[83, 87)\n\n\nB-\n[80, 83)\n\n\nC+\n[77, 80)\n\n\nC\n[70, 77)\n\n\nF\n[0, 70)\n\n\n\n\n\n\n\nYou may use your preferred programming language to do your homework and/or your project.\n\n\nHomework\n\n\nHomework will be assigned through the course website in weekly modules.\nTo submit your homework, please go to D2L &gt; Assessments &gt; Dropbox and upload your homework in PDF format.\nNo late or make-up homework for any reason.",
+    "text": "Grading Policy\nYour course percentage is the weighted average of your scores in the five categories below. No extra credit or grading curve applies.\n\n\n\n\n\nAssessment\nWeight\n\n\n\n\nHomework (4 × 2.5%)\n10%\n\n\nQuizzes (6 × 5%)\n30%\n\n\nMini presentations\n30%\n\n\nFinal project presentation\n15%\n\n\nFinal project report\n15%\n\n\nTotal\n100%\n\n\n\n\n\n\n\n\nGrade\nCourse percentage\n\n\n\n\nA\n94 ≤ p ≤ 100\n\n\nA−\n90 ≤ p &lt; 94\n\n\nB+\n87 ≤ p &lt; 90\n\n\nB\n83 ≤ p &lt; 87\n\n\nB−\n80 ≤ p &lt; 83\n\n\nC+\n77 ≤ p &lt; 80\n\n\nC\n70 ≤ p &lt; 77\n\n\nF\np &lt; 70\n\n\n\n\n\nFor example, a course percentage p of 94.1% earns an A, and 92.8% earns an A−.\n\nYou may use your preferred programming language to do your homework and/or your project.\n\n\nHomework\n\nI will post four individual assignments on the course website. Each is worth 2.5% of your course grade. A complete submission earns full credit, and an incomplete submission earns no credit. Submit your own work and address every part of the assignment.\nUpload a PDF to D2L by 11:59 PM on the Friday specified for each assignment.\nLate or make-up homework is accepted only as provided by the attendance policy or an approved accommodation.\nYou may use any programming language for homework and projects. Follow the GenAI and code citation rules.",
     "crumbs": [
       "Course Information",
       "Syllabus"
     ]
   },
   {
-    "objectID": "course-syllabus.html#midterm-project-presentation",
-    "href": "course-syllabus.html#midterm-project-presentation",
+    "objectID": "course-syllabus.html#quizzes",
+    "href": "course-syllabus.html#quizzes",
     "title": "Syllabus",
-    "section": "Midterm Project Presentation",
-    "text": "Midterm Project Presentation\n\nThere will be 2 in-class mini project presentations\nStudents will learn from each other by presenting and discussing the assigned topics.\nMore details about the mini project presentation will be released later.",
+    "section": "Quizzes",
+    "text": "Quizzes\nThere are six individual, closed-book quizzes, each worth 5%. A calculator is the only permitted electronic device. You may not use notes, cheat sheets, online resources, or generative AI.\nThe course schedule lists the tentative quiz dates. All six quizzes take place in class on Thursdays.\nMissed quizzes. Contact me before the quiz if you anticipate an absence. In an emergency, contact me as soon as possible.\n\nMake-up quizzes are available only as provided by the Graduate School Attendance Policy or an approved accommodation. Your make-up score replaces the missed quiz score.\nIf I approve an absence and excuse you from taking a make-up, the other five quizzes will each count for 6% of your course grade. This adjustment applies to one quiz only.\nI will address additional approved absences individually under university policy. An unapproved absence earns a zero for that quiz.",
+    "crumbs": [
+      "Course Information",
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "course-syllabus.html#mini-presentations",
+    "href": "course-syllabus.html#mini-presentations",
+    "title": "Syllabus",
+    "section": "Mini Presentations",
+    "text": "Mini Presentations\nMini presentations together count for 30% of your course grade. You will present assigned topics and discuss your classmates’ presentations. I will announce the number of presentations, dates, individual weights, and grading criteria separately.",
     "crumbs": [
       "Course Information",
       "Syllabus"
@@ -4818,18 +4459,18 @@
     "href": "course-syllabus.html#final-project",
     "title": "Syllabus",
     "section": "Final Project",
-    "text": "Final Project\n\nThe final project is submitted as a paper and some relevant work.\nThe project submission deadline is Thursday, 5/8, 10 AM.\nMore details about the final project will be released in April.",
+    "text": "Final Project\nThe project has two required components. Each counts for 15% of your course grade.\n\nOral presentation. I will announce the presentation date and time separately.\nWritten report. Submit your report and the supporting files specified in the project instructions by Thursday, May 13, at 10:00 AM.\n\nI will provide the project instructions, grading criteria, and submission details in April.",
     "crumbs": [
       "Course Information",
       "Syllabus"
     ]
   },
   {
-    "objectID": "course-syllabus.html#generative-ai-and-sharingreusing-code-policy",
-    "href": "course-syllabus.html#generative-ai-and-sharingreusing-code-policy",
+    "objectID": "course-syllabus.html#generative-ai-and-code-reuse",
+    "href": "course-syllabus.html#generative-ai-and-code-reuse",
     "title": "Syllabus",
-    "section": "Generative AI and Sharing/Reusing Code Policy",
-    "text": "Generative AI and Sharing/Reusing Code Policy\n\nGenerative AI \n\nYou are responsible for the content of all work submitted for this course. You may use generative AI tools such as ChatGPT or DALL-E to generate a first draft of text for your assignments, provided that this use is appropriately documented and cited.\nRead the articles (MLA and APA) to learn how to cite and document the use of AI in your work. Learn more citing chatbots at https://libguides.marquette.edu/generative_technologies/citing\n\n\n\nSharing/Reusing Code\n\nUnless explicitly stated otherwise, you may make use of any online resources, but you must explicitly cite where you obtained any code you directly use or use as inspiration in your solutions.\nAny recycled code that is discovered and is not explicitly cited will be treated as plagiarism, regardless of source.",
+    "section": "Generative AI and Code Reuse",
+    "text": "Generative AI and Code Reuse\n\nGenerative AI\nYou may use generative AI (GenAI) tools such as ChatGPT to draft homework and other take-home work. GenAI is prohibited during quizzes. You are responsible for checking all submitted text, code, results, and sources.\nFor each assignment on which you use GenAI, cite the tool or provide screenshots of the full exchange for that assignment. Keep unrelated conversations and private information out of your submission. See the APA and Purdue University Libraries citation guides.\nInclude these three items whenever you use GenAI. Here is an example.\n\nHow I used AI. State the tool and your prompt or question.\nI asked ChatGPT to “generate a histogram using R.”\nGenerated output. Include a screenshot or paste the relevant excerpt.\n\nHow I used the output. Explain what you used, checked, or changed.\nI reviewed the code, reformatted it, and changed the breaks argument from 30 to 50.\n\n\n\nSharing and Reusing Code\nUnless an assignment says otherwise, you may consult online resources for take-home work. Cite any code you use, adapt, or draw on for ideas. Reusing code without attribution is plagiarism. Individual work must remain your own.",
     "crumbs": [
       "Course Information",
       "Syllabus"
@@ -4840,18 +4481,40 @@
     "href": "course-syllabus.html#academic-integrity",
     "title": "Syllabus",
     "section": "Academic Integrity",
-    "text": "Academic Integrity\n\nThis course expects all students to follow University and College statements on academic integrity.\nHonor Pledge and Honor Code: I recognize the importance of personal integrity in all aspects of life and work. I commit myself to truthfulness, honor, and responsibility, by which I earn the respect of others. I support the development of good character, and commit myself to uphold the highest standards of academic integrity as an important aspect of personal integrity. My commitment obliges me to conduct myself according to the Marquette University Honor Code.",
+    "text": "Academic Integrity\nFollow Marquette’s Academic Integrity Policy and Honor Code.\nI recognize the importance of personal integrity in all aspects of life and work. I commit myself to truthfulness, honor, and responsibility, by which I earn the respect of others. I support the development of good character, and commit myself to uphold the highest standards of academic integrity as an important aspect of personal integrity. My commitment obliges me to conduct myself according to the Marquette University Honor Code.",
     "crumbs": [
       "Course Information",
       "Syllabus"
     ]
   },
   {
-    "objectID": "course-syllabus.html#accommodation",
-    "href": "course-syllabus.html#accommodation",
+    "objectID": "course-syllabus.html#sec-attendance",
+    "href": "course-syllabus.html#sec-attendance",
     "title": "Syllabus",
-    "section": "Accommodation",
-    "text": "Accommodation\nIf you need to request accommodations, or modify existing accommodations that address disability-related needs, please contact Disability Service.",
+    "section": "Attendance",
+    "text": "Attendance\nAttend all scheduled classes. You are responsible for material covered during an absence. If you expect to miss a class or graded activity, email me in advance to request arrangements. In an emergency, contact me as soon as possible.\nThe Graduate School Attendance Policy provides for make-up opportunities when you request them in advance for legal obligations, legally required accommodations, religious observances, Division I athletics, or other university-sponsored events.",
+    "crumbs": [
+      "Course Information",
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "course-syllabus.html#accommodations",
+    "href": "course-syllabus.html#accommodations",
+    "title": "Syllabus",
+    "section": "Accommodations",
+    "text": "Accommodations\nContact the Office of Disability Services to request or modify accommodations. If you have approved accommodations, please notify me through AccessODS early in the semester so we can discuss how to implement them.",
+    "crumbs": [
+      "Course Information",
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "course-syllabus.html#weather-and-emergencies",
+    "href": "course-syllabus.html#weather-and-emergencies",
+    "title": "Syllabus",
+    "section": "Weather and Emergencies",
+    "text": "Weather and Emergencies\nCheck your university email and Marquette’s website for closures. If travel is unsafe, contact me when it is safe to do so. Review the emergency plans posted in Cudahy Hall and identify the nearest exits, evacuation routes, and designated shelter areas.",
     "crumbs": [
       "Course Information",
       "Syllabus"
@@ -4862,7 +4525,7 @@
     "href": "course-syllabus.html#important-dates",
     "title": "Syllabus",
     "section": "Important dates",
-    "text": "Important dates\n\nJan 21: Last day to add/swap/drop\nMar 10-16: Spring break\nMar 11: Midterm grade submission\nApr 11: Withdrawal deadline\nApr 17 - Apr 20: Easter break\nMay 3: Last day of class\nMay 8: Final project submission\nMay 13: Final grade submission\n\nClick here for the full Marquette academic calendar.",
+    "text": "Important dates\n\nJan 27: Last day to add/swap/drop\nMar 16: Midterm grade submission\nMar 18-28: Spring/Easter break\nApr 16: Withdrawal deadline\nMay 6: Last day of class\nMay 13: Final project submission\nMay 18: Final grade submission\n\nClick here for the full Marquette academic calendar.",
     "crumbs": [
       "Course Information",
       "Syllabus"
