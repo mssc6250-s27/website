@@ -1,6 +1,6 @@
 ---
-title: "Final Project Report Guidelines"
-subtitle: "MSSC 6250 Machine Learning, Spring 2025"
+title: "Final Project Guidelines"
+subtitle: "MSSC 6250 Machine Learning, Spring 2027"
 author: 'Dr. Cheng-Han Yu'
 date-modified: today
 ---
@@ -11,16 +11,13 @@ date-modified: today
 
 - *You receive 0 point if you miss the deadline.*
 
-
 ## Project Writing
 
 Your project can be in either of the following categories:
 
-1. **Data Analysis (DA)** using one or more machine learning methods learned in class.
+1.  **Data Analysis (DA)** using one or more machine learning methods learned in class.
 
-2. **Introduce a new machine learning model/method/algorithm (ML)** and compare it with the model/method/algorithms learned in class.
-
-
+2.  **Introduce a new machine learning model/method/algorithm (ML)** and compare it with the model/method/algorithms learned in class.
 
 ### Structure
 
@@ -31,14 +28,14 @@ If you choose to do **DA**, your paper should include the following sections:
 - **Data**: Describe the selected data set. Perform a thorough exploratory data analysis.
 
 - **Analysis**:
-  + Explain the chosen model/method.
-  + Show why the chosen model(s) is appropriate and better than others.
-  + Answer your research questions by the analysis result.
+
+  - Explain the chosen model/method.
+  - Show why the chosen model(s) is appropriate and better than others.
+  - Answer your research questions by the analysis result.
 
 - **Conclusion**: Restate your research question, and summarize how you learn from data to answer your questions. What is the contribution of this project? Discuss any limitation of your model/method, and how it could be improved for better inference or prediction results.
-  
-- **References/Bibliography**: Include a detailed list of references, including papers, books, websites, code, and any idea/work that is not produced by yourself.
 
+- **References/Bibliography**: Include a detailed list of references, including papers, books, websites, code, and any idea/work that is not produced by yourself.
 
 If you choose to do **ML**, your paper should include the following sections:
 
@@ -52,10 +49,9 @@ If you choose to do **ML**, your paper should include the following sections:
 
 - **References/Bibliography**: Include a detailed list of references, including papers, books, websites, code, and any idea/work that is not produced by yourself.
 
-
 ### Format and Layout
 
--  Your project paper is saved as [**one PDF**]{.red}.
+- Your project paper is saved as [**one PDF**]{.red}.
 
 - Your paper should have your **project title** and **your name** on the first page. Date, Abstract, Keywords are optional.
 
@@ -69,25 +65,23 @@ If you choose to do **ML**, your paper should include the following sections:
 
 - Your code should *NOT* be printed in the paper.
 
-
-
 ### Code
 
 - Your code should be able to **reproduce all the numerical results, outputs, tables, and figures shown in the report**, including the source of the raw data (where you find and load the data) if the project is about data analysis.
-
-
 
 ## Project Evaluation
 
 Your project will be evaluated [**soley by Dr. Yu**]{.red} based on
 
-- **Content**: 
-  + The quality of research question and relevancy of data to those questions? For example, the relationship between human height and weight is a BAD question. An elementary-school height and weight data set is a BAD data set.
-  + The quality of the chosen model. For example, one-way ANOVA is a BAD model.
+- **Content**:
 
-- **Correctness, Completeness and Complexity**: 
-  + Are machine learning methods carried out and explained correctly? 
-  + Does project include rigorous analysis and models? Simple linear regression model lacks complexity.
+  - The quality of research question and relevancy of data to those questions? For example, the relationship between human height and weight is a BAD question. An elementary-school height and weight data set is a BAD data set.
+  - The quality of the chosen model. For example, one-way ANOVA is a BAD model.
+
+- **Correctness, Completeness and Complexity**:
+
+  - Are machine learning methods carried out and explained correctly?
+  - Does project include rigorous analysis and models? Simple linear regression model lacks complexity.
 
 - **Writing**: What is the quality of the machine learning model/method presentation, visualization, writing, and explanations.
 
