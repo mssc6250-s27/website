@@ -1,0 +1,53 @@
+subtitle: "MSSC 6250 Statistical Machine Learning"
+author: "Dr. Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <br> Marquette University"
+date-format: long
+resources:
+  - "vendor/mathjax/**"
+filters:
+  - webr
+format:
+  live-revealjs:
+    footer: "[🔗 mssc6250-s27.github.io/website](https://mssc6250-s27.github.io/website/)"
+    theme: slides.scss
+    html-math-method: mathjax
+    # Keep Pandoc TeX delimiters. Load MathJax 3 directly so Reveal does not call the legacy v2 Hub API.
+    variables:
+      mathjax: false
+    include-in-header:
+      text: |
+        <script>
+          window.MathJax = {tex: {macros: {var: "\\mathrm{Var}"}}};
+        </script>
+        <script defer src="vendor/mathjax/tex-mml-chtml.js"></script>
+    code-block-bg: true
+    self-contained: false
+    multiplex: false
+    slide-number: c/t
+    incremental: false
+    width: 1800
+    height: 1000
+    margin: 0.05
+    code-link: true
+    fig-cap-location: bottom
+    chalkboard: true
+    fig-align: center
+    transition: none ## fade slide convex concave zoom
+    code-line-numbers: false
+    title-slide-attributes:
+      data-background-color: "#c0cfb2"
+    logo: "images/Marquette_Golden_Eagles_logo.svg"
+    toc: false
+    webr:
+      cell-options:
+        autorun: false
+engine: knitr
+execute:
+  echo: false
+  warning: true
+knitr:
+  opts_chunk:
+    fig-align: center
+    fig-retina: 10
+    fig-asp: 0.618
+    R.options:
+      width: 80

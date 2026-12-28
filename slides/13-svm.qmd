@@ -1,42 +1,10 @@
 ---
 title: 'Support Vector Machines `r fontawesome::fa("percent")`'
-subtitle: "MSSC 6250 Statistical Machine Learning"
-author: "Dr. Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <br> Marquette University"
-# date: "`r format(Sys.time(), '%B %d %Y')`"
-# macros: _macros.tex # import a list of TeX/LaTeX definitions
-format: 
-  revealjs:
-    html-math-method:
-      method: mathjax
-      url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
-    # include-in-header:
-    #     - "macros.tex"
-    highlight-style: github
-    code-block-bg: true
-    self-contained: false
-    slide-number: c/t
-    incremental: false
-    width: 1800
-    height: 1000
-    margin: 0.05
-    logo: "https://upload.wikimedia.org/wikipedia/commons/e/e8/Marquette_Golden_Eagles_logo.svg"
-    footer: "[mssc6250-s25.github.io/website](https://mssc6250-s25.github.io/website/)"
-    theme: ["simple", "styles.scss"]
-    echo: false
-    multiplex: true
-    code-link: true
-    fig-cap-location: bottom
-    fig-align: center
-    transition: none ## fade slide convex concave zoom
-    code-line-numbers: false
-    title-slide-attributes:
-      data-background-color: "#447099"
-      # data-background-image: images/paper-texture.jpg
-      # data-background-size: cover
-      # data-background-color: "#698ED5"
-editor: source
-execute:
-  freeze: true
+title-slide-attributes:
+  data-background-image: ../images/bg.png
+format:
+  live-revealjs:
+    output-file: 13-svm-slides.html
 ---
 
 

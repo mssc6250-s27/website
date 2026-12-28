@@ -26,8 +26,8 @@ format:
 
 ::: {.column-screen-inset-right .weekly-schedule}
 | Week | Date | Topic | Materials | Code | Homework | Quiz | Project |
-|:--:|----|----|:--:|:--:|:--:|----|:--:|
-| 1 | Tue, Jan 19 | Syllabus/Overview of Statistical Learning | 🖥️ | `r fontawesome::fa("file-code")` |  |  |  |
+|:-------:|---------|---------|:-------:|:-------:|:-------:|---------|:-------:|
+| 1 | Tue, Jan 19 | Syllabus/Overview of Statistical Learning | [🖥️](slides/02-overview-slides.html) | `r fontawesome::fa("file-code")` |  |  |  |
 |  | Thu, Jan 21 | Bias-Variance Tradeoff | 🖥️ |  |  |  |  |
 | 2 | Tue, Jan 26 | Numerical Optimization in Regression |  |  |  |  |  |
 |  | Thu, Jan 28 | Stochastic Gradient Descent |  |  | ✍️ HW 1 |  |  |
@@ -68,7 +68,7 @@ knitr::knit_exit()
 ```
 
 |   |   |   | Prepare | Slides | AE | Labs | HW | Exam | Project |
-|----|----|----|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+|--------|--------|--------|:------:|:------:|:------:|:------:|:------:|:------:|:------:|
 | Week | Date | Topic | 📖 | 🖥️ | 📋 | [💻](https://sakai.duke.edu/samigo-app/servlet/Login?id=6fa7ebf3-01af-42a6-91ba-3e813d3901221641094171786) | ✍️ | ✅ | 📂 |
 
 ```{=html}

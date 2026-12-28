@@ -39,7 +39,7 @@ website:
 
     style: "docked"
     search: true
-    collapse-level: 2
+    collapse-level: 1
     contents:
       - section: "Course Information"
         contents:
@@ -129,10 +129,13 @@ format:
       light: [cosmo, theme.scss]
       dark: [cosmo, theme-dark.scss]
     mainfont: "Atkinson Hyperlegible"
-    code-copy: true
+    code-copy: hover
+    code-link: true
     code-overflow: wrap
     toc: true
+    highlight-style: a11y-light
 
-freeze: auto
+execute:
+  freeze: auto
 
-editor: visual
+editor: source
