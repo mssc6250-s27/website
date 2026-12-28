@@ -1,221 +1,518 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-html/tabby.min.js"></script>
-<script src="../site_libs/quarto-html/popper.min.js"></script>
-<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.18">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="author" content="Dr.&nbsp;Cheng-Han Yu   Department of Mathematical and Statistical Sciences   Marquette University">
-<title>MSSC 6250 - Spring 2027 – Logistic Regression  </title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
-<link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
-<link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+<title>Logistic Regression   – MSSC 6250 - Spring 2027</title>
 <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
-    span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    ul.task-list{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
-      vertical-align: middle;
-    }
-    /* CSS for syntax highlighting */
-    html { -webkit-text-size-adjust: 100%; }
-    pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-    pre > code.sourceCode > span:empty { height: 1.2em; }
-    .sourceCode { overflow: visible; }
-    code.sourceCode > span { color: inherit; text-decoration: inherit; }
-    div.sourceCode { margin: 1em 0; }
-    pre.sourceCode { margin: 0; }
-    @media screen {
-    div.sourceCode { overflow: auto; }
-    }
-    @media print {
-    pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-    }
-    pre.numberSource code
-      { counter-reset: source-line 0; }
-    pre.numberSource code > span
-      { position: relative; left: -4em; counter-increment: source-line; }
-    pre.numberSource code > span > a:first-child::before
-      { content: counter(source-line);
-        position: relative; left: -1em; text-align: right; vertical-align: baseline;
-        border: none; display: inline-block;
-        -webkit-touch-callout: none; -webkit-user-select: none;
-        -khtml-user-select: none; -moz-user-select: none;
-        -ms-user-select: none; user-select: none;
-        padding: 0 4px; width: 4em;
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3419ea62b3ca2d77d3d547f86109e84e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3419ea62b3ca2d77d3d547f86109e84e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3419ea62b3ca2d77d3d547f86109e84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fc512f13dea36b6c47305ba4bdc5ff2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-fea01ddba8ca299097b76b7c7a4d0d6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-fc512f13dea36b6c47305ba4bdc5ff2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
       }
-    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-    div.sourceCode
-      { color: #24292e;  }
-    @media screen {
-    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
     }
-    code span { color: #24292e; } /* Normal */
-    code span.al { color: #ff5555; font-weight: bold; } /* Alert */
-    code span.an { color: #6a737d; } /* Annotation */
-    code span.at { color: #d73a49; } /* Attribute */
-    code span.bn { color: #005cc5; } /* BaseN */
-    code span.bu { color: #d73a49; } /* BuiltIn */
-    code span.cf { color: #d73a49; } /* ControlFlow */
-    code span.ch { color: #032f62; } /* Char */
-    code span.cn { color: #005cc5; } /* Constant */
-    code span.co { color: #6a737d; } /* Comment */
-    code span.cv { color: #6a737d; } /* CommentVar */
-    code span.do { color: #6a737d; } /* Documentation */
-    code span.dt { color: #d73a49; } /* DataType */
-    code span.dv { color: #005cc5; } /* DecVal */
-    code span.er { color: #ff5555; text-decoration: underline; } /* Error */
-    code span.ex { color: #d73a49; font-weight: bold; } /* Extension */
-    code span.fl { color: #005cc5; } /* Float */
-    code span.fu { color: #6f42c1; } /* Function */
-    code span.im { color: #032f62; } /* Import */
-    code span.in { color: #6a737d; } /* Information */
-    code span.kw { color: #d73a49; } /* Keyword */
-    code span.op { color: #24292e; } /* Operator */
-    code span.ot { color: #6f42c1; } /* Other */
-    code span.pp { color: #d73a49; } /* Preprocessor */
-    code span.re { color: #6a737d; } /* RegionMarker */
-    code span.sc { color: #005cc5; } /* SpecialChar */
-    code span.ss { color: #032f62; } /* SpecialString */
-    code span.st { color: #032f62; } /* String */
-    code span.va { color: #e36209; } /* Variable */
-    code span.vs { color: #032f62; } /* VerbatimString */
-    code span.wa { color: #ff5555; } /* Warning */
-  </style>
-<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-28acc98377d8f00eae8df9dfaaeb3752.css">
-<link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-<link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-<link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-<link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-<style type="text/css">
-    .reveal div.sourceCode {
-      margin: 0;
-      overflow: auto;
-    }
-    .reveal div.hanging-indent {
-      margin-left: 1em;
-      text-indent: -1em;
-    }
-    .reveal .slide:not(.center) {
-      height: 100%;
-    }
-    .reveal .slide.scrollable {
-      overflow-y: auto;
-    }
-    .reveal .footnotes {
-      height: 100%;
-      overflow-y: auto;
-    }
-    .reveal .slide .absolute {
-      position: absolute;
-      display: block;
-    }
-    .reveal .footnotes ol {
-      counter-reset: ol;
-      list-style-type: none; 
-      margin-left: 0;
-    }
-    .reveal .footnotes ol li:before {
-      counter-increment: ol;
-      content: counter(ol) ". "; 
-    }
-    .reveal .footnotes ol li > p:first-child {
-      display: inline-block;
-    }
-    .reveal .slide ul,
-    .reveal .slide ol {
-      margin-bottom: 0.5em;
-    }
-    .reveal .slide ul li,
-    .reveal .slide ol li {
-      margin-top: 0.4em;
-      margin-bottom: 0.2em;
-    }
-    .reveal .slide ul[role="tablist"] li {
-      margin-bottom: 0;
-    }
-    .reveal .slide ul li > *:first-child,
-    .reveal .slide ol li > *:first-child {
-      margin-block-start: 0;
-    }
-    .reveal .slide ul li > *:last-child,
-    .reveal .slide ol li > *:last-child {
-      margin-block-end: 0;
-    }
-    .reveal .slide .columns:nth-child(3) {
-      margin-block-start: 0.8em;
-    }
-    .reveal blockquote {
-      box-shadow: none;
-    }
-    .reveal .tippy-content>* {
-      margin-top: 0.2em;
-      margin-bottom: 0.7em;
-    }
-    .reveal .tippy-content>*:last-child {
-      margin-bottom: 0.2em;
-    }
-    .reveal .slide > img.stretch.quarto-figure-center,
-    .reveal .slide > img.r-stretch.quarto-figure-center {
-      display: block;
-      margin-left: auto;
-      margin-right: auto; 
-    }
-    .reveal .slide > img.stretch.quarto-figure-left,
-    .reveal .slide > img.r-stretch.quarto-figure-left  {
-      display: block;
-      margin-left: 0;
-      margin-right: auto; 
-    }
-    .reveal .slide > img.stretch.quarto-figure-right,
-    .reveal .slide > img.r-stretch.quarto-figure-right  {
-      display: block;
-      margin-left: auto;
-      margin-right: 0; 
-    }
-  </style>
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 <meta property="og:title" content="Logistic Regression r fontawesome::fa(&quot;0&quot;) r fontawesome::fa(&quot;1&quot;) – MSSC 6250 - Spring 2027">
 <meta property="og:description" content="MSSC 6250 Statistical Machine Learning">
+<meta property="og:image" content="https://mssc6250-s27.github.io/website/slides/images/09-class-glm/covid_lung.jpeg">
 <meta property="og:site_name" content="MSSC 6250 - Spring 2027">
 </head>
-<body class="quarto-light">
-  <div class="reveal">
-    <div class="slides">
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
-<section id="title-slide" data-background-color="#447099" class="quarto-title-block center"><h1 class="title">Logistic Regression <svg aria-hidden="true" role="img" viewbox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M0 192C0 103.6 71.6 32 160 32s160 71.6 160 160V320c0 88.4-71.6 160-160 160S0 408.4 0 320V192zM160 96c-53 0-96 43-96 96V320c0 53 43 96 96 96s96-43 96-96V192c0-53-43-96-96-96z"></path></svg><svg aria-hidden="true" role="img" viewbox="0 0 256 512" style="height:1em;width:0.5em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M160 64c0-11.8-6.5-22.6-16.9-28.2s-23-5-32.8 1.6l-96 64C-.5 111.2-4.4 131 5.4 145.8s29.7 18.7 44.4 8.9L96 123.8V416H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h96 96c17.7 0 32-14.3 32-32s-14.3-32-32-32H160V64z"></path></svg>
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Logistic Regression <svg aria-hidden="true" role="img" viewbox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M0 192C0 103.6 71.6 32 160 32s160 71.6 160 160V320c0 88.4-71.6 160-160 160S0 408.4 0 320V192zM160 96c-53 0-96 43-96 96V320c0 53 43 96 96 96s96-43 96-96V192c0-53-43-96-96-96z"></path></svg><svg aria-hidden="true" role="img" viewbox="0 0 256 512" style="height:1em;width:0.5em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M160 64c0-11.8-6.5-22.6-16.9-28.2s-23-5-32.8 1.6l-96 64C-.5 111.2-4.4 131 5.4 145.8s29.7 18.7 44.4 8.9L96 123.8V416H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h96 96c17.7 0 32-14.3 32-32s-14.3-32-32-32H160V64z"></path></svg>
+</li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="pt-lg-2 mt-2 text-center sidebar-header">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../images/logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="../images/logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
+      <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/mssc6250-s27/website" title="GitHub organization" class="quarto-navigation-tool px-1" aria-label="GitHub organization"><i class="bi bi-github"></i></a>
+    <a href="https://d2l.mu.edu/d2l/home/589421" title="D2L" class="quarto-navigation-tool px-1" aria-label="D2L"><i class="bi bi-person-fill"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Course Information</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schedule</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course-syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Syllabus</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Mini Presentations</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../present-description.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guideline and Policy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../present-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Topics and Works</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Final Project</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project-description1.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guideline and Policy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project-work.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Topics and Works</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+   
+  <ul>
+<li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section"></a></li>
+  <li>
+<a href="#binary-logistic-regression" id="toc-binary-logistic-regression" class="nav-link" data-scroll-target="#binary-logistic-regression">Binary Logistic Regression</a>
+  <ul class="collapse">
+<li><a href="#non-gaussian-and-non-continuous-response" id="toc-non-gaussian-and-non-continuous-response" class="nav-link" data-scroll-target="#non-gaussian-and-non-continuous-response">Non-Gaussian and Non-continuous Response</a></li>
+  <li><a href="#classification" id="toc-classification" class="nav-link" data-scroll-target="#classification">Classification</a></li>
+  <li><a href="#regression-function-fx-vs.-classifier-cx" id="toc-regression-function-fx-vs.-classifier-cx" class="nav-link" data-scroll-target="#regression-function-fx-vs.-classifier-cx">Regression Function <span class="math inline">\(f(x)\)</span> vs.&nbsp;Classifier <span class="math inline">\(C(x)\)</span></a></li>
+  <li><a href="#soft-and-hard-classifiers" id="toc-soft-and-hard-classifiers" class="nav-link" data-scroll-target="#soft-and-hard-classifiers">Soft and Hard Classifiers</a></li>
+  <li><a href="#classification-example" id="toc-classification-example" class="nav-link" data-scroll-target="#classification-example">Classification Example</a></li>
+  <li><a href="#why-not-linear-regression" id="toc-why-not-linear-regression" class="nav-link" data-scroll-target="#why-not-linear-regression">Why Not Linear Regression</a></li>
+  <li><a href="#why-not-linear-regression-1" id="toc-why-not-linear-regression-1" class="nav-link" data-scroll-target="#why-not-linear-regression-1">Why Not Linear Regression?</a></li>
+  <li><a href="#why-not-linear-regression-2" id="toc-why-not-linear-regression-2" class="nav-link" data-scroll-target="#why-not-linear-regression-2">Why Not Linear Regression?</a></li>
+  <li><a href="#binary-logistic-regression-1" id="toc-binary-logistic-regression-1" class="nav-link" data-scroll-target="#binary-logistic-regression-1">Binary Logistic Regression</a></li>
+  <li><a href="#framing-the-problem-binary-responses" id="toc-framing-the-problem-binary-responses" class="nav-link" data-scroll-target="#framing-the-problem-binary-responses">Framing the Problem: Binary Responses</a></li>
+  <li><a href="#bernoulli-variables" id="toc-bernoulli-variables" class="nav-link" data-scroll-target="#bernoulli-variables">Bernoulli Variables</a></li>
+  <li><a href="#logistic-function" id="toc-logistic-function" class="nav-link" data-scroll-target="#logistic-function">Logistic Function</a></li>
+  <li><a href="#logit-function-eta-textlogitpi-lnleftfracpi1-piright" id="toc-logit-function-eta-textlogitpi-lnleftfracpi1-piright" class="nav-link" data-scroll-target="#logit-function-eta-textlogitpi-lnleftfracpi1-piright">Logit function <span class="math inline">\(\eta = \text{logit}(\pi) = \ln\left(\frac{\pi}{1-\pi}\right)\)</span></a></li>
+  <li><a href="#logistic-function-1" id="toc-logistic-function-1" class="nav-link" data-scroll-target="#logistic-function-1">Logistic Function</a></li>
+  <li><a href="#logistic-sigmoid-function-pi-textlogisticeta-frac11exp-eta" id="toc-logistic-sigmoid-function-pi-textlogisticeta-frac11exp-eta" class="nav-link" data-scroll-target="#logistic-sigmoid-function-pi-textlogisticeta-frac11exp-eta">Logistic (Sigmoid) Function <span class="math inline">\(\pi = \text{logistic}(\eta) = \frac{1}{1+\exp(-\eta)}\)</span></a></li>
+  <li><a href="#logistic-regression-model" id="toc-logistic-regression-model" class="nav-link" data-scroll-target="#logistic-regression-model">Logistic Regression Model</a></li>
+  <li><a href="#default-data-in-islr2" id="toc-default-data-in-islr2" class="nav-link" data-scroll-target="#default-data-in-islr2"><code>Default</code> Data in <code>ISLR2</code></a></li>
+  <li><a href="#fitting-1" id="toc-fitting-1" class="nav-link" data-scroll-target="#fitting-1">Fitting </a></li>
+  <li><a href="#interpretation-of-coefficients" id="toc-interpretation-of-coefficients" class="nav-link" data-scroll-target="#interpretation-of-coefficients">Interpretation of Coefficients</a></li>
+  <li><a href="#interpretation-of-coefficients-1" id="toc-interpretation-of-coefficients-1" class="nav-link" data-scroll-target="#interpretation-of-coefficients-1">Interpretation of Coefficients</a></li>
+  <li><a href="#prdefault-when-balance-is-2000" id="toc-prdefault-when-balance-is-2000" class="nav-link" data-scroll-target="#prdefault-when-balance-is-2000">Pr(default) When Balance is 2000</a></li>
+  <li><a href="#probability-curve" id="toc-probability-curve" class="nav-link" data-scroll-target="#probability-curve">Probability Curve</a></li>
+  <li><a href="#maximum-likelihood-estimation" id="toc-maximum-likelihood-estimation" class="nav-link" data-scroll-target="#maximum-likelihood-estimation">Maximum Likelihood Estimation</a></li>
+  <li><a href="#maximum-likelihood-estimation-1" id="toc-maximum-likelihood-estimation-1" class="nav-link" data-scroll-target="#maximum-likelihood-estimation-1">Maximum Likelihood Estimation</a></li>
+  <li><a href="#evaluation" id="toc-evaluation" class="nav-link" data-scroll-target="#evaluation">Evaluation</a></li>
+  <li><a href="#confusion-matrix-2" id="toc-confusion-matrix-2" class="nav-link" data-scroll-target="#confusion-matrix-2">Confusion Matrix </a></li>
+  <li><a href="#receiver-operating-characteristic-roc-curve" id="toc-receiver-operating-characteristic-roc-curve" class="nav-link" data-scroll-target="#receiver-operating-characteristic-roc-curve">Receiver Operating Characteristic (ROC) Curve</a></li>
+  <li><a href="#area-under-curve-auc" id="toc-area-under-curve-auc" class="nav-link" data-scroll-target="#area-under-curve-auc">Area Under Curve (AUC)</a></li>
+  <li><a href="#threshold-0.5-issue" id="toc-threshold-0.5-issue" class="nav-link" data-scroll-target="#threshold-0.5-issue">Threshold 0.5 Issue</a></li>
+  <li><a href="#optimal-threshold" id="toc-optimal-threshold" class="nav-link" data-scroll-target="#optimal-threshold">Optimal Threshold</a></li>
+  <li><a href="#optimal-threshold-1" id="toc-optimal-threshold-1" class="nav-link" data-scroll-target="#optimal-threshold-1">Optimal Threshold</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#multinomial-logistic-regression" id="toc-multinomial-logistic-regression" class="nav-link" data-scroll-target="#multinomial-logistic-regression">Multinomial Logistic Regression</a>
+  <ul class="collapse">
+<li><a href="#multinomial-logistic-regression-1" id="toc-multinomial-logistic-regression-1" class="nav-link" data-scroll-target="#multinomial-logistic-regression-1">Multinomial Logistic Regression</a></li>
+  <li><a href="#multinomial-link" id="toc-multinomial-link" class="nav-link" data-scroll-target="#multinomial-link">Multinomial Link</a></li>
+  <li><a href="#multinomial-link-1" id="toc-multinomial-link-1" class="nav-link" data-scroll-target="#multinomial-link-1">Multinomial Link</a></li>
+  <li><a href="#multinomial-data" id="toc-multinomial-data" class="nav-link" data-scroll-target="#multinomial-data">Multinomial Data</a></li>
+  <li><a href="#multinomial-logit---variable-association" id="toc-multinomial-logit---variable-association" class="nav-link" data-scroll-target="#multinomial-logit---variable-association">Multinomial Logit - Variable Association</a></li>
+  <li><a href="#multinomial-logit---setting-baseline" id="toc-multinomial-logit---setting-baseline" class="nav-link" data-scroll-target="#multinomial-logit---setting-baseline">Multinomial Logit - Setting Baseline</a></li>
+  <li><a href="#multinomial-logit---nnetmultinom" id="toc-multinomial-logit---nnetmultinom" class="nav-link" data-scroll-target="#multinomial-logit---nnetmultinom">Multinomial Logit - <code>nnet::multinom()</code></a></li>
+  <li><a href="#multinomial-logit---odds-relative-risk" id="toc-multinomial-logit---odds-relative-risk" class="nav-link" data-scroll-target="#multinomial-logit---odds-relative-risk">Multinomial Logit - Odds (Relative Risk)</a></li>
+  <li><a href="#multinomial-logit---estimated-probability" id="toc-multinomial-logit---estimated-probability" class="nav-link" data-scroll-target="#multinomial-logit---estimated-probability">Multinomial Logit - Estimated Probability</a></li>
+  <li><a href="#multinomial-logit---estimated-probability-1" id="toc-multinomial-logit---estimated-probability-1" class="nav-link" data-scroll-target="#multinomial-logit---estimated-probability-1">Multinomial Logit - Estimated Probability</a></li>
+  <li><a href="#multinomial-logit---probability-curve" id="toc-multinomial-logit---probability-curve" class="nav-link" data-scroll-target="#multinomial-logit---probability-curve">Multinomial Logit - Probability Curve</a></li>
+  <li><a href="#softmax-coding" id="toc-softmax-coding" class="nav-link" data-scroll-target="#softmax-coding">Softmax Coding</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#generalized-linear-models" id="toc-generalized-linear-models" class="nav-link" data-scroll-target="#generalized-linear-models">Generalized Linear Models</a>
+  <ul class="collapse">
+<li><a href="#generalized-linear-models-in-greater-generality" id="toc-generalized-linear-models-in-greater-generality" class="nav-link" data-scroll-target="#generalized-linear-models-in-greater-generality">Generalized Linear Models in Greater Generality</a></li>
+  <li><a href="#link-function" id="toc-link-function" class="nav-link" data-scroll-target="#link-function">Link Function</a></li>
+  <li><a href="#probit-and-complementary-log-log-cloglog-link" id="toc-probit-and-complementary-log-log-cloglog-link" class="nav-link" data-scroll-target="#probit-and-complementary-log-log-cloglog-link">Probit and Complementary log-log (cloglog) Link</a></li>
+  <li><a href="#link-function-summary" id="toc-link-function-summary" class="nav-link" data-scroll-target="#link-function-summary">Link Function Summary</a></li>
+  <li><a href="#link-function-summary-1" id="toc-link-function-summary-1" class="nav-link" data-scroll-target="#link-function-summary-1">Link Function Summary</a></li>
+  <li><a href="#pdf" id="toc-pdf" class="nav-link" data-scroll-target="#pdf">PDF</a></li>
+  <li><a href="#probability-curve-1" id="toc-probability-curve-1" class="nav-link" data-scroll-target="#probability-curve-1">Probability Curve</a></li>
+  <li><a href="#probit-and-complementary-log-log-links" id="toc-probit-and-complementary-log-log-links" class="nav-link" data-scroll-target="#probit-and-complementary-log-log-links">Probit and Complementary log-log Links</a></li>
+  <li><a href="#other-topics" id="toc-other-topics" class="nav-link" data-scroll-target="#other-topics">Other Topics</a></li>
+  </ul>
+</li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/mssc6250-s27/website/edit/main/slides/09-class-glm.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mssc6250-s27/website/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="09-class-glm-slides.html"><i class="bi bi-file-slides"></i>RevealJS (live)</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title">Logistic Regression <svg aria-hidden="true" role="img" viewbox="0 0 320 512" style="height:1em;width:0.62em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M0 192C0 103.6 71.6 32 160 32s160 71.6 160 160V320c0 88.4-71.6 160-160 160S0 408.4 0 320V192zM160 96c-53 0-96 43-96 96V320c0 53 43 96 96 96s96-43 96-96V192c0-53-43-96-96-96z"></path></svg><svg aria-hidden="true" role="img" viewbox="0 0 256 512" style="height:1em;width:0.5em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M160 64c0-11.8-6.5-22.6-16.9-28.2s-23-5-32.8 1.6l-96 64C-.5 111.2-4.4 131 5.4 145.8s29.7 18.7 44.4 8.9L96 123.8V416H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h96 96c17.7 0 32-14.3 32-32s-14.3-32-32-32H160V64z"></path></svg>
 </h1>
-  <p class="subtitle">MSSC 6250 Statistical Machine Learning</p>
-
-<div class="quarto-title-authors">
-<div class="quarto-title-author">
-<div class="quarto-title-author-name">
-Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <br> Marquette University
-</div>
-</div>
+<p class="subtitle lead">MSSC 6250 Statistical Machine Learning</p>
 </div>
 
-</section><section><section id="binary-logistic-regression" class="title-slide slide level1 center"><h1>Binary Logistic Regression</h1>
 
-</section><section id="non-gaussian-and-non-continuous-response" class="slide level2"><h2>Non-Gaussian and Non-continuous Response</h2>
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <br> Marquette University </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="section" class="level1" data-visibility="hidden"><h1 data-visibility="hidden"></h1>
+
+</section><section id="binary-logistic-regression" class="level1"><h1>Binary Logistic Regression</h1>
+<section id="non-gaussian-and-non-continuous-response" class="level2"><h2 class="anchored" data-anchor-id="non-gaussian-and-non-continuous-response">Non-Gaussian and Non-continuous Response</h2>
 <ul>
 <li>
 <p>In many applications, the response or error term are <strong>nonnormal</strong>.</p>
@@ -227,19 +524,17 @@ Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <
 </ul>
 </li>
 </ul>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li><p>Besides normal, the response in a <strong>generalized linear model</strong> (GLM) can be Bernoulli, binomial, Poisson, etc.</p></li>
 <li><p>There is <em>no assumption that <span class="math inline">\(\mathrm{Var}(y_i)\)</span> is homogeneous:</em> <strong>Both <span class="math inline">\(E(y_i)\)</span> and <span class="math inline">\(\mathrm{Var}(y_i)\)</span> may vary with the regressors from data point to data point.</strong></p></li>
 <li><p>Ordinary least squares <em>does not</em> apply when the response is not normal.</p></li>
-</ul>
-</div>
-</section><section id="classification" class="slide level2"><h2>Classification</h2>
+</ul></section><section id="classification" class="level2"><h2 class="anchored" data-anchor-id="classification">Classification</h2>
 <ul>
 <li>Linear regression assumes that the response <span class="math inline">\(Y\)</span> is <em>numerical</em>.</li>
 <li>In many situations, <span class="math inline">\(Y\)</span> is <strong>categorical</strong>.</li>
 </ul>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li>A process of predicting categorical response is known as <strong>classification</strong>.</li>
 </ul>
@@ -249,7 +544,7 @@ Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/09-class-glm/covid_lung.jpeg" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+<figure class="figure"><p><img src="images/09-class-glm/covid_lung.jpeg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
@@ -259,36 +554,35 @@ Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/09-class-glm/fake_news.jpeg" class="quarto-figure quarto-figure-center" style="width:90.0%"></p>
+<figure class="figure"><p><img src="images/09-class-glm/fake_news.jpeg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
 </figure>
 </div>
 </div>
 </div>
-</div></div>
 </div>
-</section><section id="regression-function-fx-vs.-classifier-cx" class="slide level2"><h2>Regression Function <span class="math inline">\(f(x)\)</span> vs.&nbsp;Classifier <span class="math inline">\(C(x)\)</span>
+</div>
+</section><section id="regression-function-fx-vs.-classifier-cx" class="level2"><h2 class="anchored" data-anchor-id="regression-function-fx-vs.-classifier-cx">Regression Function <span class="math inline">\(f(x)\)</span> vs.&nbsp;Classifier <span class="math inline">\(C(x)\)</span>
 </h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/09-class-glm/regression.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+<figure class="figure"><p><img src="images/09-class-glm/regression.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="fragment">
+<p>. . .</p>
 <div class="xsmall">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/09-class-glm/classification.png" style="width:100.0%"></p>
+<figure class="figure"><p><img src="images/09-class-glm/classification.png" class="img-fluid figure-img" style="width:100.0%"></p>
 <figcaption>https://daviddalpiaz.github.io/r4sl/classification-overview.html</figcaption></figure>
 </div>
 </div>
 </div>
 </div>
-</div>
-</section><section id="soft-and-hard-classifiers" class="slide level2"><h2>Soft and Hard Classifiers</h2>
+</section><section id="soft-and-hard-classifiers" class="level2"><h2 class="anchored" data-anchor-id="soft-and-hard-classifiers">Soft and Hard Classifiers</h2>
 <p>Two popular approaches when modeling binary data</p>
 <ul>
 <li>
@@ -300,7 +594,7 @@ Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <
 </ul>
 </li>
 </ul>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li>
 <strong>Hard classifiers</strong>
@@ -309,16 +603,14 @@ Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <
 <li>e.g.&nbsp;support vector machines</li>
 </ul>
 </li>
-</ul>
-</div>
-</section><section id="classification-example" class="slide level2"><h2>Classification Example</h2>
+</ul></section><section id="classification-example" class="level2"><h2 class="anchored" data-anchor-id="classification-example">Classification Example</h2>
 <p>Given the training data <span class="math inline">\(\{(x_i, y_i)\}_{i=1}^n\)</span>, we build a classifier to predict whether people will default on their credit card payment <span class="math inline">\((Y)\)</span> <code>yes</code> or <code>no</code>, based on monthly credit card balance <span class="math inline">\((X)\)</span>.</p>
 <div class="columns">
 <div class="column" style="width:60%;">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/09-class-glm/unnamed-chunk-6-1.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+<figure class="figure"><p><img src="images/09-class-glm/unnamed-chunk-6-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
@@ -327,13 +619,14 @@ Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/09-class-glm/credit_card.jpeg" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+<figure class="figure"><p><img src="images/09-class-glm/credit_card.jpeg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
 </div>
-</div></div>
-</section><section id="why-not-linear-regression" class="slide level2"><h2>Why Not Linear Regression</h2>
+</div>
+</div>
+</section><section id="why-not-linear-regression" class="level2"><h2 class="anchored" data-anchor-id="why-not-linear-regression">Why Not Linear Regression</h2>
 <p><span class="math display">\[Y =\begin{cases}
     0  &amp; \quad \text{if not default}\\
     1  &amp; \quad \text{if default}
@@ -345,24 +638,28 @@ Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <
 <div class="question">
 <p>What are potential issues with this dummy variable approach?</p>
 </div>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li>
 <span class="math inline">\(\hat{Y} = b_0 + b_1X\)</span> estimates <span class="math inline">\(P(Y = 1 \mid X) = P(default = yes \mid balance)\)</span>.</li>
 </ul>
-</div>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li>However,</li>
 </ul>
-<!-- which is equivalent to *linear discriminant analysis (LDA)* discussed later. -->
-</div>
-</section><section id="why-not-linear-regression-1" class="slide level2"><h2>Why Not Linear Regression?</h2>
+<!-- which is equivalent to *linear discriminant analysis (LDA)* discussed later. --></section><section id="why-not-linear-regression-1" class="level2"><h2 class="anchored" data-anchor-id="why-not-linear-regression-1">Why Not Linear Regression?</h2>
 <ul>
 <li><em>Probability estimates can be outside <span class="math inline">\([0, 1]\)</span>.</em></li>
 </ul>
-
-<img data-src="images/09-class-glm/lm-default-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section><section id="why-not-linear-regression-2" class="slide level2"><h2>Why Not Linear Regression?</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="images/09-class-glm/lm-default-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="why-not-linear-regression-2" class="level2"><h2 class="anchored" data-anchor-id="why-not-linear-regression-2">Why Not Linear Regression?</h2>
 <ul>
 <li>Linear regression generally <em>cannot handle more than two categories</em>.</li>
 </ul>
@@ -380,23 +677,29 @@ Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <
 <li>implies that <code>stroke</code> <span class="math inline">\(-\)</span> <code>drug overdose</code> <span class="math inline">\(=\)</span> <code>drug overdose</code> <span class="math inline">\(-\)</span> <code>epileptic seizure</code>.</li>
 </ul>
 </li>
-</ul></section><section id="binary-logistic-regression-1" class="slide level2"><h2>Binary Logistic Regression</h2>
+</ul></section><section id="binary-logistic-regression-1" class="level2"><h2 class="anchored" data-anchor-id="binary-logistic-regression-1">Binary Logistic Regression</h2>
 <ul>
 <li>First predict the <em>probability</em> of each category of <span class="math inline">\(Y\)</span>
 </li>
 <li>Predict probability of <code>default</code> using a <span style="color:blue"><strong>S-shaped</strong> curve</span>.</li>
 </ul>
-
-<img data-src="images/09-class-glm/glm-default-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section><section id="framing-the-problem-binary-responses" class="slide level2"><h2>Framing the Problem: Binary Responses</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="images/09-class-glm/glm-default-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="framing-the-problem-binary-responses" class="level2"><h2 class="anchored" data-anchor-id="framing-the-problem-binary-responses">Framing the Problem: Binary Responses</h2>
 <div class="question">
 <p>We use normal distribution for numerical <span class="math inline">\(y\)</span>. What distribution we can use for binary <span class="math inline">\(y\)</span> that takes value 0 or 1?</p>
 </div>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li>Each outcome <code>default</code> <span class="math inline">\((y = 1)\)</span> and <code>not default</code> <span class="math inline">\((y = 0)\)</span> is a Bernoulli variable. But,</li>
 </ul>
-</div>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li>The probability of “success” <span class="math inline">\(\pi\)</span> is not constant but <em>varies with predictor values!</em>
 </li>
@@ -414,49 +717,63 @@ Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/09-class-glm/unnamed-chunk-10-1.png" class="quarto-figure quarto-figure-center" style="width:85.0%"></p>
+<figure class="figure"><p><img src="images/09-class-glm/unnamed-chunk-10-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:85.0%"></p>
 </figure>
 </div>
 </div>
 </div>
-</div></div>
-<aside class="notes"><p>In the credit card example, - do we have exactly two outcomes? - do we have constant probability? <span class="math inline">\(P(y_1 = 1) = P(y_2 = 1) = \cdots = P(y_n = 1) = \pi?\)</span> Exactly the same idea as linear regression, where the the mean response is not constant but varies with the value of predictors, <span class="math inline">\(E(y_i) = \beta_0+\beta_1x_i\)</span>.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </div>
-</section><section id="logistic-function" class="slide level2"><h2>Logistic Function</h2>
+</div>
+<div class="notes">
+<p>In the credit card example, - do we have exactly two outcomes? - do we have constant probability? <span class="math inline">\(P(y_1 = 1) = P(y_2 = 1) = \cdots = P(y_n = 1) = \pi?\)</span> Exactly the same idea as linear regression, where the the mean response is not constant but varies with the value of predictors, <span class="math inline">\(E(y_i) = \beta_0+\beta_1x_i\)</span>.</p>
+</div>
+</section><section id="bernoulli-variables" class="level2" data-visibility="hidden"><h2 data-visibility="hidden" class="anchored" data-anchor-id="bernoulli-variables">Bernoulli Variables</h2>
+<ul>
+<li>
+<span class="math inline">\(Y_i \sim \text{Bernoulli}(\pi_i)\)</span> <!-- - $P(Y_i = 1) = \pi_i$ --> <!-- - $P(Y_i = 0) = 1 - \pi_i$ --> <!-- - $E[Y_i] = 1(\pi_i) + 0(1-\pi_i) = \pi_i$ --> <!-- - $\var(Y_i) = E[(Y_i - E(Y_i))^2] = (1 - \pi_i)^2\pi_i + (0 - \pi_i)^2(1 - \pi_i) = \pi_i(1-\pi_i)$ -->
+</li>
+<li><span class="math inline">\(E[Y_i] = \pi_i\)</span></li>
+<li><span class="math inline">\(\mathrm{Var}(Y_i) = \pi_i(1-\pi_i)\)</span></li>
+</ul>
+<p>Even though fitting linear regression <span class="math inline">\(y_i = \mathbf{x}_i'\boldsymbol \beta+ \epsilon_i\)</span> predicts <span class="math inline">\(P(Y = 1 \mid X)\)</span>, it <strong>does not</strong> make sense because</p>
+<div class="alert">
+<ul>
+<li>
+<span class="math inline">\(\epsilon_i\)</span>s only take two values, so they are not Gaussian.</li>
+<li>The variance of <span class="math inline">\(Y_i\)</span> is a function of the mean <span class="math inline">\(\pi_i\)</span> (not constant).</li>
+<li>
+<span class="math inline">\(\hat{y}_i = \hat{\beta}_0 + \hat{\beta}_1x_1+ \cdots + \hat{\beta}_px_p\)</span> could fall outside the <span class="math inline">\((0, 1)\)</span> range.</li>
+</ul>
+</div>
+</section><section id="logistic-function" class="level2"><h2 class="anchored" data-anchor-id="logistic-function">Logistic Function</h2>
 <div class="center">
 <p>Instead of predicting <span class="math inline">\(y_i\)</span> directly, we use the predictors to model its <em>probability</em> of success, <span class="math inline">\(\pi_i\)</span>.</p>
 </div>
 <div class="center">
 <p>But how?</p>
 </div>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li><strong>Transform <span class="math inline">\(\pi \in (0, 1)\)</span> into a variable <span class="math inline">\(\eta \in (-\infty, \infty)\)</span>. Then construct a linear predictor on <span class="math inline">\(\eta\)</span>: <span class="math inline">\(\eta_i = \mathbf{x}_i'\boldsymbol \beta\)</span></strong></li>
 </ul>
-</div>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li>
 <strong>Logit function:</strong> For <span class="math inline">\(0 &lt; \pi &lt; 1\)</span>
 </li>
 </ul>
 <p><span class="math display">\[\eta = \text{logit}(\pi) = \ln\left(\frac{\pi}{1-\pi}\right)\]</span></p>
-</div>
-</section><section id="logit-function-eta-textlogitpi-lnleftfracpi1-piright" class="slide level2"><h2>Logit function <span class="math inline">\(\eta = \text{logit}(\pi) = \ln\left(\frac{\pi}{1-\pi}\right)\)</span>
+</section><section id="logit-function-eta-textlogitpi-lnleftfracpi1-piright" class="level2"><h2 class="anchored" data-anchor-id="logit-function-eta-textlogitpi-lnleftfracpi1-piright">Logit function <span class="math inline">\(\eta = \text{logit}(\pi) = \ln\left(\frac{\pi}{1-\pi}\right)\)</span>
 </h2>
-
-<img data-src="images/09-class-glm/unnamed-chunk-11-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section><section id="logistic-function-1" class="slide level2"><h2>Logistic Function</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="images/09-class-glm/unnamed-chunk-11-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="logistic-function-1" class="level2"><h2 class="anchored" data-anchor-id="logistic-function-1">Logistic Function</h2>
 <ul>
 <li>The <em>logit</em> function <span class="math inline">\(\eta = \text{logit}(\pi) = \ln\left(\frac{\pi}{1-\pi}\right)\)</span> takes a value <span class="math inline">\(\pi \in (0, 1)\)</span> and maps it to a value <span class="math inline">\(\eta \in (-\infty, \infty)\)</span>.</li>
 <li>
@@ -464,35 +781,31 @@ Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <
 </li>
 <li>The <em>logistic (sigmoid)</em> function takes a value <span class="math inline">\(\eta \in (-\infty, \infty)\)</span> and maps it to a value <span class="math inline">\(\pi \in (0, 1)\)</span>.</li>
 </ul>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li>Once <span class="math inline">\(\eta\)</span> is estimated by the linear regression, we use the logistic function to transform <span class="math inline">\(\eta\)</span> back to the probability.</li>
 </ul>
-<aside class="notes"><p><span class="math display">\[\pi = \text{logistic}(\eta) = \frac{\exp(\eta)}{1+\exp(\eta)} = \frac{1}{1+\exp(-\eta)} \in (0, 1)\]</span></p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<div class="notes">
+<p><span class="math display">\[\pi = \text{logistic}(\eta) = \frac{\exp(\eta)}{1+\exp(\eta)} = \frac{1}{1+\exp(-\eta)} \in (0, 1)\]</span></p>
 </div>
-</section><section id="logistic-sigmoid-function-pi-textlogisticeta-frac11exp-eta" class="slide level2"><h2>Logistic (Sigmoid) Function <span class="math inline">\(\pi = \text{logistic}(\eta) = \frac{1}{1+\exp(-\eta)}\)</span>
+</section><section id="logistic-sigmoid-function-pi-textlogisticeta-frac11exp-eta" class="level2"><h2 class="anchored" data-anchor-id="logistic-sigmoid-function-pi-textlogisticeta-frac11exp-eta">Logistic (Sigmoid) Function <span class="math inline">\(\pi = \text{logistic}(\eta) = \frac{1}{1+\exp(-\eta)}\)</span>
 </h2>
-
-<img data-src="images/09-class-glm/unnamed-chunk-12-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section><section id="logistic-regression-model" class="slide level2"><h2>Logistic Regression Model</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="images/09-class-glm/unnamed-chunk-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="logistic-regression-model" class="level2"><h2 class="anchored" data-anchor-id="logistic-regression-model">Logistic Regression Model</h2>
 <p>For <span class="math inline">\(i = 1, \dots, n\)</span> and with <span class="math inline">\(p\)</span> predictors: <span class="math display">\[Y_i \mid \pi_i({\bf x}_i) \stackrel{indep}{\sim} \text{Bernoulli}(\pi_i), \quad {\bf x}_i' = (x_{i1}, \dots, x_{ip})\]</span> <span class="math display">\[\text{logit}(\pi_i) = \ln \left( \frac{\pi_i}{1 - \pi_i} \right) = \eta_i = \beta_0+\beta_1 x_{i1} + \cdots + \beta_p x_{ip} = {\bf x}_i'\boldsymbol \beta\]</span></p>
 <ul>
 <li>The <span class="math inline">\(\eta_i = \text{logit}(\pi_i)\)</span> is a <strong>link function</strong> that <em>links</em> the linear predictor and the mean of <span class="math inline">\(Y_i\)</span>.</li>
 </ul>
-<div class="fragment">
+<p>. . .</p>
 <p><span class="math display">\[\small E(Y_i) = \pi_i = \frac{1}{1 + \exp(-{\bf x}_i'\boldsymbol \beta)}\]</span> <span class="math display">\[\small \hat{\pi}_i = \frac{1}{1 + \exp(-{\bf x}_i'\hat{\boldsymbol \beta} )}\]</span></p>
-</div>
-</section><section id="default-data-in-islr2" class="slide level2"><h2>
+</section><section id="default-data-in-islr2" class="level2"><h2 class="anchored" data-anchor-id="default-data-in-islr2">
 <code>Default</code> Data in <code>ISLR2</code>
 </h2>
 <div class="cell" data-layout-align="center">
@@ -519,12 +832,12 @@ Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <
  $ income : num  44362 12106 31767 35704 38463 ...</code></pre>
 </div>
 </div>
-</section><section id="fitting-1" class="slide level2"><h2>Fitting <sup>1</sup>
+</section><section id="fitting-1" class="level2"><h2 class="anchored" data-anchor-id="fitting-1">Fitting <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
 </h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" data-code-line-numbers="1-3|2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>logit_fit <span class="ot">&lt;-</span> <span class="fu">glm</span>(default <span class="sc">~</span> balance, <span class="at">data =</span> Default, </span>
-<span id="cb5-2"><a aria-label="2"></a>                 <span class="at">family =</span> binomial)</span>
-<span id="cb5-3"><a aria-label="3"></a><span class="fu">coef</span>(<span class="fu">summary</span>(logit_fit))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>logit_fit <span class="ot">&lt;-</span> <span class="fu">glm</span>(default <span class="sc">~</span> balance, <span class="at">data =</span> Default, </span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>                 <span class="at">family =</span> binomial)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a><span class="fu">coef</span>(<span class="fu">summary</span>(logit_fit))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>            Estimate Std. Error z value Pr(&gt;|z|)
 (Intercept) -10.6513    0.36116     -29 3.6e-191
@@ -544,7 +857,7 @@ balance       0.0055    0.00022      25 2.0e-137</code></pre>
 <!-- #| echo: true -->
 <!-- from sklearn.linear_model import LogisticRegression -->
 <!-- ``` -->
-<aside><ol class="aside-footnotes"><li id="fn1"><p>In Python, use <a href="https://www.statsmodels.org/stable/generated/statsmodels.formula.api.logit.html#statsmodels.formula.api.logit">statsmodels.formula.api.logit</a> or <a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html">sklearn.linear_model.LogisticRegression</a></p></li></ol></aside></section><section id="interpretation-of-coefficients" class="slide level2"><h2>Interpretation of Coefficients</h2>
+</section><section id="interpretation-of-coefficients" class="level2"><h2 class="anchored" data-anchor-id="interpretation-of-coefficients">Interpretation of Coefficients</h2>
 <p>The ratio <span class="math inline">\(\frac{\pi}{1-\pi} \in (0, \infty)\)</span> is called the <strong>odds</strong> of some event.</p>
 <ul>
 <li>Example: If 1 in 5 people will default, the odds is 1/4 since <span class="math inline">\(\pi = 0.2\)</span> implies an odds of <span class="math inline">\(0.2/(1−0.2) = 1/4\)</span>.</li>
@@ -568,7 +881,7 @@ balance       0.0055    0.00022      25 2.0e-137</code></pre>
 <span class="math inline">\(\beta_1\)</span> is the change in <em>log odds</em> associated with one-unit increase in <span class="math inline">\(x\)</span>.</li>
 </ul>
 </div>
-</section><section id="interpretation-of-coefficients-1" class="slide level2"><h2>Interpretation of Coefficients</h2>
+</section><section id="interpretation-of-coefficients-1" class="level2"><h2 class="anchored" data-anchor-id="interpretation-of-coefficients-1">Interpretation of Coefficients</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
 <pre><code>            Estimate Std. Error z value Pr(&gt;|z|)
@@ -579,24 +892,21 @@ balance        0.005       0.00      25        0</code></pre>
 <ul>
 <li><span class="math inline">\(\hat{\eta} = \text{logit}(\hat{\pi}) = \ln \left( \frac{\hat{\pi}}{1 - \hat{\pi}}\right) = -10.65 + 0.0055 \times \text{balance}\)</span></li>
 </ul>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li><span class="math inline">\(\hat{\eta}(x) = \hat{\beta}_0 + \hat{\beta}_1x\)</span></li>
 <li><span class="math inline">\(\hat{\eta}(x+1) = \hat{\beta}_0 + \hat{\beta}_1(x+1)\)</span></li>
 <li><span class="math inline">\(\hat{\eta}(x+1) - \hat{\eta}(x) = \hat{\beta}_1 = \ln(\text{odds}_{x+1}) - \ln(\text{odds}_{x})\)</span></li>
 <li>One-unit increase in <code>balance</code> increases the <em>log odds</em> of <code>default</code> by 0.005 units.</li>
 </ul>
-</div>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li>The <strong>odds ratio</strong>, <span class="math inline">\(\widehat{OR} = \frac{\text{odds}_{x+1}}{\text{odds}_{x}} = e^{\hat{\beta}_1} = e^{0.0055} = 1.005515\)</span>.</li>
 <li>The odds of <code>default</code> increases by 0.5% with additional one unit of credit card <code>balance</code>.</li>
-</ul>
-</div>
-</section><section id="prdefault-when-balance-is-2000" class="slide level2"><h2>Pr(default) When Balance is 2000</h2>
+</ul></section><section id="prdefault-when-balance-is-2000" class="level2"><h2 class="anchored" data-anchor-id="prdefault-when-balance-is-2000">Pr(default) When Balance is 2000</h2>
 <p><span class="math display">\[\log\left(\frac{\hat{\pi}}{1-\hat{\pi}}\right) = -10.65+0.0055\times 2000\]</span></p>
 <p><span class="math display">\[ \hat{\pi} = \frac{1}{1+\exp(-(-10.65+0.0055 \times 2000)} = 0.586\]</span></p>
-<div class="fragment">
+<p>. . .</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pi_hat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">logit_fit</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span>
 <span><span class="va">eta_hat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">logit_fit</span>, type <span class="op">=</span> <span class="st">"link"</span><span class="op">)</span>  <span class="co">## default gives us b0 + b1*x</span></span>
@@ -606,8 +916,7 @@ balance        0.005       0.00      25        0</code></pre>
 0.59 </code></pre>
 </div>
 </div>
-</div>
-</section><section id="probability-curve" class="slide level2"><h2>Probability Curve</h2>
+</section><section id="probability-curve" class="level2"><h2 class="anchored" data-anchor-id="probability-curve">Probability Curve</h2>
 <div class="question">
 <p>What is the probability of default when the balance is 500? What about balance 2500?</p>
 </div>
@@ -616,7 +925,7 @@ balance        0.005       0.00      25        0</code></pre>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/09-class-glm/default-predict-viz-1.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+<figure class="figure"><p><img src="images/09-class-glm/default-predict-viz-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
@@ -627,8 +936,9 @@ balance        0.005       0.00      25        0</code></pre>
 <li><span class="yellow">2000 balance: Pr(default) = 0.59</span></li>
 <li><span class="green">2500 balance: Pr(default) = 0.96</span></li>
 </ul>
-</div></div>
-</section><section id="maximum-likelihood-estimation" class="slide level2"><h2>Maximum Likelihood Estimation</h2>
+</div>
+</div>
+</section><section id="maximum-likelihood-estimation" class="level2"><h2 class="anchored" data-anchor-id="maximum-likelihood-estimation">Maximum Likelihood Estimation</h2>
 <ul>
 <li>
 <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> uses maximum likelihood to estimate the parameters <span class="math inline">\(\boldsymbol \beta\)</span>.</li>
@@ -642,12 +952,12 @@ balance        0.005       0.00      25        0</code></pre>
     =&amp; \sum_{i=1}^n y_i \mathbf{x}_i' \boldsymbol \beta- \log [ 1 + \exp(\mathbf{x}_i' \boldsymbol \beta)]
 \end{align}\]</span></p>
 <!-- Since this objective function is relatively simple, we can use Newton's method to update. The key is to derive the gradient and Hessian functions. For details, please see the [SMLR text book](https://teazrq.github.io/SMLR/logistic-regression.html#solving-a-logistic-regression). Instead of solving them ourselves, we can simply utilize the `optim()` function to perform the optimization for us. -->
-</section><section id="maximum-likelihood-estimation-1" class="slide level2"><h2>Maximum Likelihood Estimation</h2>
+</section><section id="maximum-likelihood-estimation-1" class="level2"><h2 class="anchored" data-anchor-id="maximum-likelihood-estimation-1">Maximum Likelihood Estimation</h2>
 <ul>
 <li>We can use <em>Newton’s method</em> that needs the gradient and Hessian matrix.</li>
 </ul>
 <p><span class="math display">\[\boldsymbol \beta^{\text{new}} = \boldsymbol \beta^{\text{old}} - \left[ \frac{\partial ^2 \ell(\boldsymbol \beta)}{\partial \boldsymbol \beta\partial \boldsymbol \beta'}\right] ^{-1}\frac{\partial \ell(\boldsymbol \beta)}{\partial \boldsymbol \beta}\]</span></p>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li>Simply use <code><a href="https://rdrr.io/r/stats/optim.html">optim()</a></code>
 </li>
@@ -664,13 +974,12 @@ balance        0.005       0.00      25        0</code></pre>
 <pre><code>[1] -10.6454   0.0055</code></pre>
 </div>
 </div>
-</div>
-</section><section id="evaluation" class="slide level2"><h2>Evaluation<sup>1</sup>
+</section><section id="evaluation" class="level2"><h2 class="anchored" data-anchor-id="evaluation">Evaluation<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
 </h2>
 <ul>
 <li><strong>Confusion Matrix</strong></li>
 </ul>
-<table class="caption-top">
+<table class="caption-top table">
 <colgroup>
 <col style="width: 27%">
 <col style="width: 36%">
@@ -699,11 +1008,10 @@ balance        0.005       0.00      25        0</code></pre>
 <li><p><strong>Specificity (True Negative Rate)</strong> <span class="math inline">\(= P( \text{predict 0} \mid \text{true 0}) = \frac{TN}{FP+TN}\)</span></p></li>
 <li><p><strong>Accuracy</strong> <span class="math inline">\(= \frac{TP + TN}{TP+FN+FP+TN} = \frac{1}{m}\sum_{j=1}^mI(y_j = \hat{y}_j)\)</span>, where <span class="math inline">\(y_j\)</span>s are true test labels and <span class="math inline">\(\hat{y}_j\)</span>s are their corresponding predicted label.</p></li>
 </ul>
-<div class="fragment">
+<p>. . .</p>
 <p>A <em>good</em> classifier can be the one which the <em>test accuracy rate is highest</em>, or <em>test error rate <span class="math inline">\(\frac{1}{m}\sum_{j=1}^mI(y_j \ne \hat{y}_j)\)</span> is smallest</em>.</p>
 <!-- - **F1 score** $= \frac{2TP}{2TP+FP+FN}$ -->
-</div>
-<aside><ol class="aside-footnotes"><li id="fn2"><p>More on <a href="https://en.wikipedia.org/wiki/Sensitivity_and_specificity">Wiki page</a>.</p></li></ol></aside></section><section id="confusion-matrix-2" class="slide level2"><h2>Confusion Matrix <sup>1</sup>
+</section><section id="confusion-matrix-2" class="level2"><h2 class="anchored" data-anchor-id="confusion-matrix-2">Confusion Matrix <a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>
 </h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pred_prob</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">logit_fit</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span>
@@ -715,7 +1023,8 @@ balance        0.005       0.00      25        0</code></pre>
   TRUE    42  100</code></pre>
 </div>
 </div>
-<aside class="notes"><ul>
+<div class="notes">
+<ul>
 <li>Packages:
 <ul>
 <li>
@@ -730,33 +1039,24 @@ balance        0.005       0.00      25        0</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">caret</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/caret/man/confusionMatrix.html">confusionMatrix</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">yardstick</span><span class="fu">::</span><span class="fu"><a href="https://yardstick.tidymodels.org/reference/conf_mat.html">conf_mat</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside><aside><ol class="aside-footnotes"><li id="fn3"><p>For simplicity we use training set for demo. In real applications, we care about the classification result of the test set.</p></li></ol></aside></section><section id="receiver-operating-characteristic-roc-curve" class="slide level2"><h2>Receiver Operating Characteristic (ROC) Curve</h2>
+</div>
+</section><section id="receiver-operating-characteristic-roc-curve" class="level2"><h2 class="anchored" data-anchor-id="receiver-operating-characteristic-roc-curve">Receiver Operating Characteristic (ROC) Curve</h2>
 <ul>
 <li>The <strong>ROC curve</strong> plots True Positive Rate (Sensitivity) vs.&nbsp;False Positive Rate (1 - Specificity)</li>
 </ul>
-<div class="panel-tabset">
-<ul id="tabset-1" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-1-1">ROC Plot</a></li>
-<li><a href="#tabset-1-2">Code</a></li>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist">
+<li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="" aria-current="page">ROC Plot</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Code</a></li>
 </ul>
 <div class="tab-content">
-<div id="tabset-1-1">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <!-- :::: {.columns} -->
 <!-- ::: {.column width="50%"} -->
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/09-class-glm/roc-1.png" class="quarto-figure quarto-figure-center" style="width:60.0%"></p>
+<figure class="figure"><p><img src="images/09-class-glm/roc-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></p>
 </figure>
 </div>
 </div>
@@ -764,7 +1064,7 @@ balance        0.005       0.00      25        0</code></pre>
 <!-- ::: -->
 <!-- ::: {.column width="50%"} -->
 </div>
-<div id="tabset-1-2">
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ipa-tys.github.io/ROCR/">ROCR</a></span><span class="op">)</span></span>
 <span><span class="co"># create an object of class prediction </span></span>
@@ -781,20 +1081,13 @@ balance        0.005       0.00      25        0</code></pre>
 </div>
 </div>
 </div>
-<aside class="notes"><ul>
+<div class="notes">
+<ul>
 <li>Packages: <a href="http://ipa-tys.github.io/ROCR/">ROCR</a>, <a href="https://web.expasy.org/pROC/">pROC</a>, <a href="https://yardstick.tidymodels.org/reference/roc_curve.html">yardstick::roc_curve()</a>
 </li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section id="area-under-curve-auc" class="slide level2"><h2>Area Under Curve (AUC)</h2>
+</ul>
+</div>
+</section><section id="area-under-curve-auc" class="level2"><h2 class="anchored" data-anchor-id="area-under-curve-auc">Area Under Curve (AUC)</h2>
 <p>Find the area under the curve:</p>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -813,24 +1106,17 @@ balance        0.005       0.00      25        0</code></pre>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/09-class-glm/unnamed-chunk-25-1.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+<figure class="figure"><p><img src="images/09-class-glm/unnamed-chunk-25-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
 </div>
-</div></div>
-<aside class="notes"><p>Precision-recall curve</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section id="threshold-0.5-issue" class="slide level2"><h2>Threshold 0.5 Issue</h2>
+</div>
+</div>
+<div class="notes">
+<p>Precision-recall curve</p>
+</div>
+</section><section id="threshold-0.5-issue" class="level2"><h2 class="anchored" data-anchor-id="threshold-0.5-issue">Threshold 0.5 Issue</h2>
 <ul>
 <li>Threshold 0.5 may be inappropriate if
 <ul>
@@ -839,21 +1125,14 @@ balance        0.005       0.00      25        0</code></pre>
 </ul>
 </li>
 </ul>
-<aside class="notes"><ul>
+<div class="notes">
+<ul>
 <li>0.5 threshold may misclassify too many minority class samples. Using smaller threshold Example: If only 1% of the data is fraud, a model predicting “no fraud” for everything would still achieve 99% accuracy, but it fails at detecting fraud.</li>
 <li>If false positive is more costly (Marking a real email as spam (False Positive) can be frustrating), want to be more conservative, so use larger threshold.</li>
 <li>If false negative is more costly (Medical Diagnosis: Missing cancer (False Negative) is much worse), want to be more aggressive, so use smaller threshold.</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section id="optimal-threshold" class="slide level2"><h2>Optimal Threshold</h2>
+</ul>
+</div>
+</section><section id="optimal-threshold" class="level2"><h2 class="anchored" data-anchor-id="optimal-threshold">Optimal Threshold</h2>
 <p>From the training set, choose the cut-off that maximizes</p>
 <ul>
 <li><p><strong>G-Mean</strong> <span class="math inline">\(= \sqrt{\text{TPR} * \text{TNR}}\)</span> (geometric mean of TPR and TNR)</p></li>
@@ -864,44 +1143,35 @@ balance        0.005       0.00      25        0</code></pre>
 <li>
 <strong>D-optimal Threshold</strong> <span class="math inline">\(= \sqrt{(1 - \text{TPR})^2 + (1 - \text{TNR})^2}\)</span> (<span class="green">the distance to the optimal point</span>)</li>
 </ul>
-<aside class="notes"><p>G-mean used When dealing with imbalanced datasets (rare events).</p>
+<div class="notes">
+<p>G-mean used When dealing with imbalanced datasets (rare events).</p>
 <p>Youden’s J Index used when Equal importance of positives &amp; negatives.</p>
 <p>D-optimal Threshold Does not assume class balance, unlike some other metrics. When minimizing both false positives and false negatives.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section id="optimal-threshold-1" class="slide level2"><h2>Optimal Threshold</h2>
+</div>
+</section><section id="optimal-threshold-1" class="level2"><h2 class="anchored" data-anchor-id="optimal-threshold-1">Optimal Threshold</h2>
 <p>With <em>Youden’s J index</em>, the optimal threshold is <span class="math inline">\(3.18\%\)</span>.</p>
-
-<img data-src="images/09-class-glm/unnamed-chunk-26-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><aside class="notes"><ul>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="images/09-class-glm/unnamed-chunk-26-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="notes">
+<ul>
 <li>The predicted probabilities are not calibrated, e.g.&nbsp;those predicted by an SVM or decision tree.</li>
 <li>The metric used to train the model is different from the metric used to evaluate a final model.</li>
 <li>The class distribution is severely skewed.</li>
 <li>The cost of one type of misclassification is more important than another type of misclassification.</li>
 <li>Learning from Imbalanced Data Sets 1st ed.&nbsp;2018 Edition</li>
 <li>https://machinelearningmastery.com/threshold-moving-for-imbalanced-classification/ The index is represented graphically as the height above the chance line, and it is also equivalent to the area under the curve subtended by a single operating point. https://web.expasy.org/pROC/files/pROC_1.7.2_R_manual.pdf</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section></section><section><section id="multinomial-logistic-regression" class="title-slide slide level1 center"><h1>Multinomial Logistic Regression</h1>
-
-</section><section id="multinomial-logistic-regression-1" class="slide level2"><h2>Multinomial Logistic Regression</h2>
+</ul>
+</div>
+</section></section><section id="multinomial-logistic-regression" class="level1"><h1>Multinomial Logistic Regression</h1>
+<section id="multinomial-logistic-regression-1" class="level2"><h2 class="anchored" data-anchor-id="multinomial-logistic-regression-1">Multinomial Logistic Regression</h2>
 <ul>
-<li><p>When classifying <span class="math inline">\(K &gt; 2\)</span> categories, we can consider <strong>multinomial logistic regression</strong><sup>1</sup>.</p></li>
+<li><p>When classifying <span class="math inline">\(K &gt; 2\)</span> categories, we can consider <strong>multinomial logistic regression</strong><a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>.</p></li>
 <li><p>The response should be <strong>nominal</strong>. If <span class="math inline">\(Y_i\)</span> is <strong>ordinal</strong>, we should consider the <strong>ordinal regression</strong>.</p></li>
 </ul>
 <div class="columns">
@@ -909,7 +1179,7 @@ balance        0.005       0.00      25        0</code></pre>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="./images/09-class-glm/covid_lung.jpeg" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+<figure class="figure"><p><img src="./images/09-class-glm/covid_lung.jpeg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
@@ -918,33 +1188,33 @@ balance        0.005       0.00      25        0</code></pre>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="./images/09-class-glm/car_brand.jpeg" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+<figure class="figure"><p><img src="./images/09-class-glm/car_brand.jpeg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
 </div>
-</div></div>
-<aside><ol class="aside-footnotes"><li id="fn4"><p>Sometimes it is known as <strong>multiclass logistic regression</strong>.</p></li></ol></aside></section><section id="multinomial-link" class="slide level2"><h2>Multinomial Link</h2>
+</div>
+</div>
+</section><section id="multinomial-link" class="level2"><h2 class="anchored" data-anchor-id="multinomial-link">Multinomial Link</h2>
 <ul>
-<li>First select a single class to serve as the <em>baseline</em>, the <span class="math inline">\(K\)</span>th class for example.<sup>1</sup>
+<li>First select a single class to serve as the <em>baseline</em>, the <span class="math inline">\(K\)</span>th class for example.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>
 </li>
 </ul>
 <div style="font-size: 0.9em">
 <p>For <span class="math inline">\(k = 1, 2, \dots, K-1,\)</span></p>
 <p><span class="math display">\[Pr(Y = k \mid {\bf x}) = \dfrac{e^{\beta_{k0}+\beta_{k1}x_1 + \cdots + \beta_{kp}x_p}}{ \sum_{l=1}^{K}e^{\beta_{l0}+\beta_{l1}x_1 + \cdots + \beta_{lp}x_p}},\]</span> and <span class="math display">\[Pr(Y = K \mid {\bf x}) = \dfrac{1}{ \sum_{l=1}^{K}e^{\beta_{l0}+\beta_{l1}x_1 + \cdots + \beta_{lp}x_p}}.\]</span></p>
 </div>
-<div class="fragment">
+<p>. . .</p>
 <div style="font-size: 0.9em">
 <p>For <span class="math inline">\(k = 1, \dots, K-1\)</span>, <span class="math display">\[\log\left( \frac{Pr(Y = k \mid \mathbf{x})}{Pr(Y = K \mid \mathbf{x})} \right) = \beta_{k0}+\beta_{k1}x_1 + \cdots + \beta_{kp}x_p.\]</span></p>
 </div>
-</div>
-<aside><ol class="aside-footnotes"><li id="fn5"><p>The coefficient estimates will differ if a different baseline is used. But the fitted values, predictions, log odds between any pair of classes remain the same.</p></li></ol></aside></section><section id="multinomial-link-1" class="slide level2"><h2>Multinomial Link</h2>
+</section><section id="multinomial-link-1" class="level2"><h2 class="anchored" data-anchor-id="multinomial-link-1">Multinomial Link</h2>
 <ul>
-<li><p>First select a single class to serve as the <em>baseline</em>, the <span class="math inline">\(K\)</span>th class for example.<sup>1</sup></p></li>
+<li><p>First select a single class to serve as the <em>baseline</em>, the <span class="math inline">\(K\)</span>th class for example.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p></li>
 <li><p><span class="math inline">\(\pi_{ik} = Pr(Y_i = k \mid {\bf x}_i)\)</span>: the probability that the <span class="math inline">\(i\)</span>-th response falls in the <span class="math inline">\(k\)</span>-th category.</p></li>
 <li><p><span class="math inline">\(\sum_{k = 1}^K \pi_{ik} = 1\)</span> for each observation <span class="math inline">\(i\)</span>.</p></li>
 </ul>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li>For <span class="math inline">\(k = 1, \dots, K-1\)</span>, the link <span class="math inline">\(\eta_{ik} = \log\left( \frac{\pi_{ik}}{\pi_{iK}}\right) = \beta_{k0}+\beta_{k1}x_1 + \cdots + \beta_{kp}x_p = {\bf x}_i'\boldsymbol \beta_k\)</span>, where <span class="math inline">\(\boldsymbol \beta_k = (\beta_{k0}, \beta_{k1}, \dots, \beta_{kp})'\)</span>
 </li>
@@ -952,12 +1222,10 @@ balance        0.005       0.00      25        0</code></pre>
 <div class="question">
 <p>What is the value of <span class="math inline">\(\eta_{iK}\)</span>?</p>
 </div>
-</div>
-<div class="fragment">
+<p>. . .</p>
 <p>For <span class="math inline">\(k = 1, \dots, K\)</span>,</p>
 <p><span class="math display">\[\pi_{ik} = \dfrac{e^{\eta_{ik}}}{\sum_{l=1}^{K}e^{\eta_{il}}};  \left(\pi_{iK} = \dfrac{1}{\sum_{l=1}^{K}e^{\eta_{il}}} \right)\]</span></p>
-</div>
-<aside><ol class="aside-footnotes"><li id="fn6"><p>The coefficient estimates will differ if a different baseline is used. But the fitted values, predictions, log odds between any pair of classes remain the same.</p></li></ol></aside></section><section id="multinomial-data" class="slide level2"><h2><a href="https://stats.oarc.ucla.edu/r/dae/multinomial-logistic-regression/">Multinomial Data</a></h2>
+</section><section id="multinomial-data" class="level2"><h2 class="anchored" data-anchor-id="multinomial-data"><a href="https://stats.oarc.ucla.edu/r/dae/multinomial-logistic-regression/">Multinomial Data</a></h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 200
@@ -983,18 +1251,10 @@ $ write &lt;dbl&gt; 35, 33, 39, 37, 31, 36, 36, 31, 41, 37, 44, 33, 31, 44, 35, 
 </ul>
 </li>
 </ul>
-<aside class="notes"><p>Entering high school students make program choices among general program, vocational program and academic program. Their choice might be modeled using their writing score and their social economic status.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section id="multinomial-logit---variable-association" class="slide level2"><h2>Multinomial Logit - Variable Association</h2>
+<div class="notes">
+<p>Entering high school students make program choices among general program, vocational program and academic program. Their choice might be modeled using their writing score and their social economic status.</p>
+</div>
+</section><section id="multinomial-logit---variable-association" class="level2"><h2 class="anchored" data-anchor-id="multinomial-logit---variable-association">Multinomial Logit - Variable Association</h2>
 <p><em>Program</em> type is affected by <em>social economic status</em></p>
 <div style="font-size: 1.2em">
 <div class="cell" data-layout-align="center">
@@ -1007,7 +1267,7 @@ ses      general academic vocation
 </div>
 </div>
 </div>
-<div class="fragment">
+<p>. . .</p>
 <p>and <em>writing score</em></p>
 <div style="font-size: 1.2em">
 <div class="cell" data-layout-align="center">
@@ -1027,8 +1287,7 @@ vocation 47 9.3</code></pre>
 </div>
 </div>
 </div>
-</div>
-</section><section id="multinomial-logit---setting-baseline" class="slide level2"><h2>Multinomial Logit - Setting Baseline</h2>
+</section><section id="multinomial-logit---setting-baseline" class="level2"><h2 class="anchored" data-anchor-id="multinomial-logit---setting-baseline">Multinomial Logit - Setting Baseline</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">multino_data</span><span class="op">$</span><span class="va">prog2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/relevel.html">relevel</a></span><span class="op">(</span><span class="va">multino_data</span><span class="op">$</span><span class="va">prog</span>, ref <span class="op">=</span> <span class="st">"academic"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/levels.html">levels</a></span><span class="op">(</span><span class="va">multino_data</span><span class="op">$</span><span class="va">prog2</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1041,7 +1300,7 @@ vocation 47 9.3</code></pre>
 <code>academic</code> = 1 (baseline), <code>general</code> = 2, <code>vocation</code> = 3</li>
 <li>For <code>ses</code>, <code>low</code> = 1 (baseline), <code>middle</code> = 2, <code>high</code> = 3</li>
 </ul>
-<div class="fragment">
+<p>. . .</p>
 <div style="font-size: 0.8em">
 <p><span class="math display">\[\log \left( \frac{Pr(prog = general)}{Pr(prog = academic)}\right) = b_{10} + b_{11}I(ses = 2) + b_{12}I(ses = 3) + b_{13}write\]</span></p>
 <p><span class="math display">\[\log \left( \frac{Pr(prog = vocation)}{Pr(prog = academic)}\right) = b_{20} + b_{21}I(ses = 2) + b_{22}I(ses = 3) + b_{23}write\]</span></p>
@@ -1051,20 +1310,10 @@ vocation 47 9.3</code></pre>
 <li><p><span class="math inline">\(b_{13}\)</span>: the amount changed in the <em>log odds</em> of being in <code>general</code> vs.&nbsp;<code>academic</code> program as <code>write</code> increases one unit.</p></li>
 <li><p><span class="math inline">\(b_{21}\)</span> the amount changed in the <em>log odds</em> of being in <code>vocation</code> vs.&nbsp;<code>academic</code> program if moving from <code>ses = "low"</code> to <code>ses = "middle"</code>.</p></li>
 </ul>
-<aside class="notes"><p>set “academic” as the baseline category factor(multino_data$prog, levels = c(“general”, “vocation”, “academic”) b13 A one-unit increase in the variable write is associated with the decrease in the log odds of being in general program vs.&nbsp;academic program in the amount of .058 . b23 A one-unit increase in the variable write is associated with the decrease in the log odds of being in vocation program vs.&nbsp;academic program. in the amount of .1136 . b12 The log odds of being in general program vs.&nbsp;in academic program will decrease by 1.163 if moving from ses=“low” to ses=“high”. b11 The log odds of being in general program vs.&nbsp;in academic program will decrease by 0.533 if moving from ses=“low”to ses=“middle”, although this coefficient is not significant. b22 The log odds of being in vocation program vs.&nbsp;in academic program will decrease by 0.983 if moving from ses=“low” to ses=“high”. b21 The log odds of being in vocation program vs.&nbsp;in academic program will increase by 0.291 if moving from ses=“low” to ses=“middle”, although this coefficient is not significant.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<div class="notes">
+<p>set “academic” as the baseline category factor(multino_data$prog, levels = c(“general”, “vocation”, “academic”) b13 A one-unit increase in the variable write is associated with the decrease in the log odds of being in general program vs.&nbsp;academic program in the amount of .058 . b23 A one-unit increase in the variable write is associated with the decrease in the log odds of being in vocation program vs.&nbsp;academic program. in the amount of .1136 . b12 The log odds of being in general program vs.&nbsp;in academic program will decrease by 1.163 if moving from ses=“low” to ses=“high”. b11 The log odds of being in general program vs.&nbsp;in academic program will decrease by 0.533 if moving from ses=“low”to ses=“middle”, although this coefficient is not significant. b22 The log odds of being in vocation program vs.&nbsp;in academic program will decrease by 0.983 if moving from ses=“low” to ses=“high”. b21 The log odds of being in vocation program vs.&nbsp;in academic program will increase by 0.291 if moving from ses=“low” to ses=“middle”, although this coefficient is not significant.</p>
 </div>
-</section><section id="multinomial-logit---nnetmultinom" class="slide level2"><h2>Multinomial Logit - <a href="https://cran.r-project.org/web/packages/nnet/nnet.pdf"><code>nnet::multinom()</code></a>
+</section><section id="multinomial-logit---nnetmultinom" class="level2"><h2 class="anchored" data-anchor-id="multinomial-logit---nnetmultinom">Multinomial Logit - <a href="https://cran.r-project.org/web/packages/nnet/nnet.pdf"><code>nnet::multinom()</code></a>
 </h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">multino_fit</span> <span class="op">&lt;-</span> <span class="fu">nnet</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/nnet/man/multinom.html">multinom</a></span><span class="op">(</span><span class="va">prog2</span> <span class="op">~</span> <span class="va">ses</span> <span class="op">+</span> <span class="va">write</span>, data <span class="op">=</span> <span class="va">multino_data</span>, trace <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
@@ -1076,7 +1325,7 @@ general          2.9     -0.53   -1.16 -0.058
 vocation         5.2      0.29   -0.98 -0.114</code></pre>
 </div>
 </div>
-<div class="fragment">
+<p>. . .</p>
 <p><br></p>
 <ul>
 <li><p><code>glmnet()</code> uses the <strong>softmax coding</strong> that treats <em>all</em> <span class="math inline">\(K\)</span> classes <em>symmetrically</em>, and coefficients have a different meaning. (ISL eq. (4.13), (4.14))</p></li>
@@ -1086,22 +1335,24 @@ vocation         5.2      0.29   -0.98 -0.114</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">glmnet</span><span class="op">(</span>x <span class="op">=</span> <span class="va">input_matrix</span>, y <span class="op">=</span> <span class="va">categorical_vector</span>, family <span class="op">=</span> <span class="st">"multinom"</span>, </span>
 <span>       family <span class="op">=</span> <span class="st">"multinomial"</span>, lambda <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<aside class="notes"><ul>
+<div class="notes">
+<ul>
 <li>Estimate coefficients for all <span class="math inline">\(K\)</span> classes.</li>
 <li>The fitted values, predictions, log odds between any pair of classes, and other key model outputs remain the same.</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+</ul>
 </div>
-</section><section id="multinomial-logit---estimated-probability" class="slide level2"><h2>Multinomial Logit - Estimated Probability</h2>
+</section><section id="multinomial-logit---odds-relative-risk" class="level2" data-visibility="hidden"><h2 data-visibility="hidden" class="anchored" data-anchor-id="multinomial-logit---odds-relative-risk">Multinomial Logit - Odds (Relative Risk)</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>         (Intercept) sesmiddle seshigh write
+general           17      0.59    0.31  0.94
+vocation         185      1.34    0.37  0.89</code></pre>
+</div>
+</div>
+<ul>
+<li>The relative risk ratio for a one-unit increase in the variable write is .9437 for being in general program vs.&nbsp;academic program.</li>
+<li>The relative risk ratio switching from ses = 1 to 3 is .3126 for being in general program vs.&nbsp;academic program.</li>
+</ul></section><section id="multinomial-logit---estimated-probability" class="level2"><h2 class="anchored" data-anchor-id="multinomial-logit---estimated-probability">Multinomial Logit - Estimated Probability</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html">fitted</a></span><span class="op">(</span><span class="va">multino_fit</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1128,26 +1379,59 @@ vocation         5.2      0.29   -0.98 -0.114</code></pre>
 3     0.70    0.18     0.12</code></pre>
 </div>
 </div>
-<aside class="notes"><p>https://stackoverflow.com/questions/22905807/how-does-the-function-multinom-from-r-package-nnet-compute-the-multinomial-proba</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section id="multinomial-logit---probability-curve" class="slide level2"><h2>Multinomial Logit - Probability Curve</h2>
-
-<img data-src="images/09-class-glm/unnamed-chunk-41-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section></section><section><section id="generalized-linear-models" class="title-slide slide level1 center"><h1>Generalized Linear Models</h1>
-
-</section><section id="generalized-linear-models-in-greater-generality" class="slide level2"><h2>
+<div class="notes">
+<p>https://stackoverflow.com/questions/22905807/how-does-the-function-multinom-from-r-package-nnet-compute-the-multinomial-proba</p>
+</div>
+</section><section id="multinomial-logit---estimated-probability-1" class="level2" data-visibility="hidden"><h2 data-visibility="hidden" class="anchored" data-anchor-id="multinomial-logit---estimated-probability-1">Multinomial Logit - Estimated Probability</h2>
+<ul>
+<li>Probabilities for different values of <code>write</code> within each level of <code>ses</code>.</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>pred_prob_write$ses: high
+academic  general vocation 
+    0.62     0.18     0.20 
+------------------------------------------------------------ 
+pred_prob_write$ses: low
+academic  general vocation 
+    0.40     0.33     0.27 
+------------------------------------------------------------ 
+pred_prob_write$ses: middle
+academic  general vocation 
+    0.43     0.20     0.37 </code></pre>
+</div>
+</div>
+</section><section id="multinomial-logit---probability-curve" class="level2"><h2 class="anchored" data-anchor-id="multinomial-logit---probability-curve">Multinomial Logit - Probability Curve</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="images/09-class-glm/unnamed-chunk-41-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="softmax-coding" class="level2" data-visibility="hidden"><h2 data-visibility="hidden" class="anchored" data-anchor-id="softmax-coding">Softmax Coding<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>
+</h2>
+<ul>
+<li>Treat <em>all</em> <span class="math inline">\(K\)</span> classes <em>symmetrically</em>,</li>
+</ul>
+<p><span class="math display">\[\pi_{ik} = Pr(Y_i = k \mid {\bf x}) = \dfrac{e^{\beta_{k0}+\beta_{k1}x_{i1} + \cdots + \beta_{kp}x_{ip}}}{ \sum_{l=1}^{K}e^{\beta_{l0}+\beta_{l1}x_{i1} + \cdots + \beta_{lp}x_{ip}}}; \quad \pi_{iK} \ne \dfrac{1}{ \sum_{l=1}^{K}e^{\beta_{l0}+\beta_{l1}x_{i1} + \cdots + \beta_{lp}x_{ip}}}\]</span></p>
+<p>For any classes <span class="math inline">\(k\)</span> and <span class="math inline">\(k' \in\{1, 2, \dots, K \}\)</span>, <span class="math display">\[\eta_{ikk'} = \log\left( \frac{\pi_{ik}}{\pi_{ik'}} \right) = (\beta_{k0} - \beta_{k'0}) + (\beta_{k1} - \beta_{k'1}) x_{i1} + \cdots + (\beta_{kp} - \beta_{k'p})x_{ip}\]</span></p>
+<ul>
+<li>
+<code>glmnet()</code> uses the softmax coding.</li>
+</ul>
+<div class="notes">
+<ul>
+<li>Estimate coefficients for all <span class="math inline">\(K\)</span> classes.</li>
+</ul>
+</div>
+</section></section><section id="generalized-linear-models" class="level1"><h1>Generalized Linear Models</h1>
+<section id="generalized-linear-models-in-greater-generality" class="level2"><h2 class="anchored" data-anchor-id="generalized-linear-models-in-greater-generality">
 <a href="https://en.wikipedia.org/wiki/Generalized_linear_model">Generalized Linear Models</a> in Greater Generality</h2>
 <ul>
 <li>
-<em>Conditional on <span class="math inline">\(\mathbf{X}\)</span>, the response <span class="math inline">\(Y\)</span> belongs to a certain family of distribution.</em><sup>1</sup>
+<em>Conditional on <span class="math inline">\(\mathbf{X}\)</span>, the response <span class="math inline">\(Y\)</span> belongs to a certain family of distribution.</em><a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a>
 <ul>
 <li>Linear regression: Gaussian</li>
 <li>Logistic regression: Bernoulli, binomial, multinomial</li>
@@ -1155,7 +1439,7 @@ vocation         5.2      0.29   -0.98 -0.114</code></pre>
 <!-- + Poisson regression: Poisson -->
 </li>
 </ul>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li>
 <em>Model the mean of <span class="math inline">\(Y\)</span> as a function of the predictors.</em>
@@ -1168,8 +1452,7 @@ vocation         5.2      0.29   -0.98 -0.114</code></pre>
 <!-- + Poisson regression: $E(Y \mid \bx) = \lambda(\bx) = e^{\bx'\bbeta}$ -->
 </li>
 </ul>
-</div>
-<div class="fragment">
+<p>. . .</p>
 <ul>
 <li>In general, with <span class="math inline">\(E(Y \mid \mathbf{x}) = \mu\)</span>, the link function <span class="math inline">\(\eta(\mu) = {\bf x}'\boldsymbol \beta\)</span> transforms <span class="math inline">\(\mu\)</span> so that the transformed mean is a linear function of predictors!
 <ul>
@@ -1180,36 +1463,24 @@ vocation         5.2      0.29   -0.98 -0.114</code></pre>
 </ul>
 </li>
 </ul>
-<aside class="notes"><p>Any regression approach that follows this general recipe is known as a generalized linear model (GLM).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<div class="notes">
+<p>Any regression approach that follows this general recipe is known as a generalized linear model (GLM).</p>
 </div>
-<aside><ol class="aside-footnotes"><li id="fn8"><p>Usually the distribution of <span class="math inline">\(Y\)</span> belongs to the <a href="https://en.wikipedia.org/wiki/Exponential_family">exponential family</a>.</p></li></ol></aside></section><section id="link-function" class="slide level2"><h2>Link Function</h2>
+</section><section id="link-function" class="level2"><h2 class="anchored" data-anchor-id="link-function">Link Function</h2>
 <ul>
 <li><p>Logistic regression uses the logit function <span class="math inline">\(\eta = g(\pi) = \ln\left( \dfrac{\pi}{1-\pi}\right)\)</span> as the link function.</p></li>
 <li><p><span class="math inline">\(\pi = \dfrac{1}{1 + e^{-\eta}} \in (0, 1)\)</span> is the CDF of the logistic distribution, whose PDF is of the from <span class="math display">\[f(\eta) = \frac{e^{-\eta}}{(1 + e^{-\eta})^2}, \quad \eta \in(-\infty, \infty)\]</span></p></li>
 <li><p>Could use a different link function and hence CDF to describe the probability curve.</p></li>
-</ul></section><section id="probit-and-complementary-log-log-cloglog-link" class="slide level2"><h2>Probit and Complementary log-log (cloglog) Link</h2>
+</ul></section><section id="probit-and-complementary-log-log-cloglog-link" class="level2"><h2 class="anchored" data-anchor-id="probit-and-complementary-log-log-cloglog-link">Probit and Complementary log-log (cloglog) Link</h2>
 <ul>
 <li>If <span class="math inline">\(\pi = \Phi(\eta) \in (0, 1)\)</span>, <span class="math inline">\(\Phi(\cdot)\)</span> is the CDF of standard normal distribution, the link function <span class="math display">\[\eta = g(\pi) = \Phi^{-1}(\pi)\]</span> is called <strong>probit</strong>, and the model is called probit model or probit regression.</li>
 </ul>
-<div class="fragment">
+<p>. . .</p>
 <ul>
-<li>Another popular link function is the <strong>complementary log-log link</strong>: <span class="math display">\[\eta = g(\pi) = \log\left( -\log(1-\pi)\right)\]</span> where <span class="math inline">\(\pi = 1 - \exp(-\exp(\eta))\)</span> is the CDF of the so called Gumbel distribution.<sup>1</sup>
+<li>Another popular link function is the <strong>complementary log-log link</strong>: <span class="math display">\[\eta = g(\pi) = \log\left( -\log(1-\pi)\right)\]</span> where <span class="math inline">\(\pi = 1 - \exp(-\exp(\eta))\)</span> is the CDF of the so called Gumbel distribution.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a>
 </li>
-</ul>
-</div>
-<aside><ol class="aside-footnotes"><li id="fn9"><p>The complementary log-log link is actually defined by a <em>negative</em> Gumbel random variable. No worries about why it is used at this moment.</p></li></ol></aside></section><section id="link-function-summary" class="slide level2"><h2>Link Function Summary</h2>
-<table class="caption-top">
+</ul></section><section id="link-function-summary" class="level2"><h2 class="anchored" data-anchor-id="link-function-summary">Link Function Summary</h2>
+<table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
 <col style="width: 25%">
@@ -1248,12 +1519,11 @@ vocation         5.2      0.29   -0.98 -0.114</code></pre>
 </tr>
 </tbody>
 </table>
-<div class="fragment">
+<p>. . .</p>
 <p>Any transformation that <em>maps probabilities into the real line</em> could be used to produce a GLM for binary classification, as long as the transformation is <em>one-to-one continuous and differentiable</em>.</p>
 <p><span class="math display">\[\pi = F(\eta)\]</span> <span class="math display">\[\eta = F^{-1}(\pi)\]</span></p>
-</div>
-</section><section id="link-function-summary-1" class="slide level2"><h2>Link Function Summary</h2>
-<table class="caption-top">
+</section><section id="link-function-summary-1" class="level2"><h2 class="anchored" data-anchor-id="link-function-summary-1">Link Function Summary</h2>
+<table class="caption-top table">
 <thead><tr class="header">
 <th style="text-align: center;">Name</th>
 <th style="text-align: center;">Link Function <span class="math inline">\(\eta = g(\pi)\)</span>
@@ -1277,20 +1547,41 @@ vocation         5.2      0.29   -0.98 -0.114</code></pre>
 <ul>
 <li>Logit and probit links produce similar curve. For simple regression, both estimate <span class="math inline">\(\pi = 1/2\)</span> when <span class="math inline">\(x = -\beta_0/\beta_1\)</span> and exhibit symmetric behavior.</li>
 <li>The complementary log-log link is not symmetric.</li>
-</ul></section><section id="pdf" class="slide level2"><h2>PDF</h2>
+</ul></section><section id="pdf" class="level2"><h2 class="anchored" data-anchor-id="pdf">PDF</h2>
 <ul>
 <li>Normal and logistic density are symmetric, while Gumbel is right skewed.</li>
 </ul>
-
-<img data-src="images/09-class-glm/unnamed-chunk-42-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:70.0%"></section><section id="probability-curve-1" class="slide level2"><h2>Probability Curve</h2>
-
-<img data-src="images/09-class-glm/unnamed-chunk-43-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:60.0%"></section><section id="probit-and-complementary-log-log-links" class="slide level2"><h2>Probit and Complementary log-log Links</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="images/09-class-glm/unnamed-chunk-42-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="probability-curve-1" class="level2"><h2 class="anchored" data-anchor-id="probability-curve-1">Probability Curve</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="images/09-class-glm/unnamed-chunk-43-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="probit-and-complementary-log-log-links" class="level2"><h2 class="anchored" data-anchor-id="probit-and-complementary-log-log-links">Probit and Complementary log-log Links</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">probit_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">default</span> <span class="op">~</span> <span class="va">balance</span>, data <span class="op">=</span> <span class="va">Default</span>, family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html">binomial</a></span><span class="op">(</span>link <span class="op">=</span> <span class="st">"probit"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">cloglog_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">default</span> <span class="op">~</span> <span class="va">balance</span>, data <span class="op">=</span> <span class="va">Default</span>, family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html">binomial</a></span><span class="op">(</span>link <span class="op">=</span> <span class="st">"cloglog"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-
-<img data-src="images/09-class-glm/unnamed-chunk-45-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:70.0%"></section><section id="other-topics" class="slide level2"><h2>Other Topics</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="images/09-class-glm/unnamed-chunk-45-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="other-topics" class="level2"><h2 class="anchored" data-anchor-id="other-topics">Other Topics</h2>
 <ul>
 <li><p>Repeated measures and binomial logistic regression</p></li>
 <li><p>Regression diagnostics for binary data</p></li>
@@ -1298,427 +1589,487 @@ vocation         5.2      0.29   -0.98 -0.114</code></pre>
 <li><p>Exponential family</p></li>
 <li><p>Poisson regression</p></li>
 </ul>
-<aside class="notes"><p>https://grodri.github.io/glms/</p>
+<div class="notes">
+<p>https://grodri.github.io/glms/</p>
 <p>https://stats.oarc.ucla.edu/r/dae/multinomial-logistic-regression/</p>
 <p>https://glmnet.stanford.edu/articles/glmnet.html</p>
 <!-- # Poisson Regression {background-color="#447099"} -->
 <!-- ##  -->
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-
-</section></section>
 </div>
-  <div class="quarto-auto-generated-content" style="display: none;">
-<p><img src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Marquette_Golden_Eagles_logo.svg" class="slide-logo"></p>
-<div class="footer footer-default">
-<p><a href="https://mssc6250-s25.github.io/website/">mssc6250-s25.github.io/website</a></p>
-</div>
-</div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="../site_libs/revealjs/plugin/multiplex/socket.io.js"></script><script src="../site_libs/revealjs/plugin/multiplex/multiplex.js"></script><script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="../site_libs/revealjs/plugin/notes/notes.js"></script><script src="../site_libs/revealjs/plugin/search/search.js"></script><script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="../site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
-      // Full list of configuration options available at:
-      // https://revealjs.com/config/
-      Reveal.initialize({
-'controlsAuto': true,
-'previewLinksAuto': false,
-'pdfSeparateFragments': false,
-'autoAnimateEasing': "ease",
-'autoAnimateDuration': 1,
-'autoAnimateUnmatched': true,
-'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
-'multiplex': {"secret":null,"id":"263d204d7bf0b46e","url":"https://reveal-multiplex.glitch.me/"},
-'smaller': false,
- 
-        // Display controls in the bottom right corner
-        controls: false,
+</section></section><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+<ol>
+<li id="fn1"><p>In Python, use <a href="https://www.statsmodels.org/stable/generated/statsmodels.formula.api.logit.html#statsmodels.formula.api.logit">statsmodels.formula.api.logit</a> or <a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html">sklearn.linear_model.LogisticRegression</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>More on <a href="https://en.wikipedia.org/wiki/Sensitivity_and_specificity">Wiki page</a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>For simplicity we use training set for demo. In real applications, we care about the classification result of the test set.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Sometimes it is known as <strong>multiclass logistic regression</strong>.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>The coefficient estimates will differ if a different baseline is used. But the fitted values, predictions, log odds between any pair of classes remain the same.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>The coefficient estimates will differ if a different baseline is used. But the fitted values, predictions, log odds between any pair of classes remain the same.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>The fitted values, predictions, log odds between any pair of classes, and other key model outputs remain the same.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Usually the distribution of <span class="math inline">\(Y\)</span> belongs to the <a href="https://en.wikipedia.org/wiki/Exponential_family">exponential family</a>.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>The complementary log-log link is actually defined by a <em>negative</em> Gumbel random variable. No worries about why it is used at this moment.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></div></main><!-- /main --><script>
+  // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+  // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+  // slide changes (different for each slide format).
+  (function () {
+    // dispatch for htmlwidgets
+    function fireSlideEnter() {
+      const event = window.document.createEvent("Event");
+      event.initEvent("slideenter", true, true);
+      window.document.dispatchEvent(event);
+    }
 
-        // Help the user learn the controls by providing hints, for example by
-        // bouncing the down arrow when they first encounter a vertical slide
-        controlsTutorial: false,
+    function fireSlideChanged(previousSlide, currentSlide) {
+      fireSlideEnter();
 
-        // Determines where controls appear, "edges" or "bottom-right"
-        controlsLayout: 'edges',
+      // dispatch for shiny
+      if (window.jQuery) {
+        if (previousSlide) {
+          window.jQuery(previousSlide).trigger("hidden");
+        }
+        if (currentSlide) {
+          window.jQuery(currentSlide).trigger("shown");
+        }
+      }
+    }
 
-        // Visibility rule for backwards navigation arrows; "faded", "hidden"
-        // or "visible"
-        controlsBackArrows: 'faded',
-
-        // Display a presentation progress bar
-        progress: true,
-
-        // Display the page number of the current slide
-        slideNumber: 'c/t',
-
-        // 'all', 'print', or 'speaker'
-        showSlideNumber: 'all',
-
-        // Add the current slide number to the URL hash so that reloading the
-        // page/copying the URL will return you to the same slide
-        hash: true,
-
-        // Start with 1 for the hash rather than 0
-        hashOneBasedIndex: false,
-
-        // Flags if we should monitor the hash and change slides accordingly
-        respondToHashChanges: true,
-
-        // Push each slide change to the browser history
-        history: true,
-
-        // Enable keyboard shortcuts for navigation
-        keyboard: true,
-
-        // Enable the slide overview mode
-        overview: true,
-
-        // Disables the default reveal.js slide layout (scaling and centering)
-        // so that you can use custom CSS layout
-        disableLayout: false,
-
-        // Vertical centering of slides
-        center: false,
-
-        // Enables touch navigation on devices with touch input
-        touch: true,
-
-        // Loop the presentation
-        loop: false,
-
-        // Change the presentation direction to be RTL
-        rtl: false,
-
-        // see https://revealjs.com/vertical-slides/#navigation-mode
-        navigationMode: 'linear',
-
-        // Randomizes the order of slides each time the presentation loads
-        shuffle: false,
-
-        // Turns fragments on and off globally
-        fragments: true,
-
-        // Flags whether to include the current fragment in the URL,
-        // so that reloading brings you to the same fragment position
-        fragmentInURL: false,
-
-        // Flags if the presentation is running in an embedded mode,
-        // i.e. contained within a limited portion of the screen
-        embedded: false,
-
-        // Flags if we should show a help overlay when the questionmark
-        // key is pressed
-        help: true,
-
-        // Flags if it should be possible to pause the presentation (blackout)
-        pause: true,
-
-        // Flags if speaker notes should be visible to all viewers
-        showNotes: false,
-
-        // Global override for autoplaying embedded media (null/true/false)
-        autoPlayMedia: null,
-
-        // Global override for preloading lazy-loaded iframes (null/true/false)
-        preloadIframes: null,
-
-        // Number of milliseconds between automatically proceeding to the
-        // next slide, disabled when set to 0, this value can be overwritten
-        // by using a data-autoslide attribute on your slides
-        autoSlide: 0,
-
-        // Stop auto-sliding after user input
-        autoSlideStoppable: true,
-
-        // Use this method for navigation when auto-sliding
-        autoSlideMethod: null,
-
-        // Specify the average time in seconds that you think you will spend
-        // presenting each slide. This is used to show a pacing timer in the
-        // speaker view
-        defaultTiming: null,
-
-        // Enable slide navigation via mouse wheel
-        mouseWheel: false,
-
-        // The display mode that will be used to show slides
-        display: 'block',
-
-        // Hide cursor if inactive
-        hideInactiveCursor: true,
-
-        // Time before the cursor is hidden (in ms)
-        hideCursorTime: 5000,
-
-        // Opens links in an iframe preview overlay
-        previewLinks: false,
-
-        // Transition style (none/fade/slide/convex/concave/zoom)
-        transition: 'none',
-
-        // Transition speed (default/fast/slow)
-        transitionSpeed: 'default',
-
-        // Transition style for full page slide backgrounds
-        // (none/fade/slide/convex/concave/zoom)
-        backgroundTransition: 'none',
-
-        // Number of slides away from the current that are visible
-        viewDistance: 3,
-
-        // Number of slides away from the current that are visible on mobile
-        // devices. It is advisable to set this to a lower number than
-        // viewDistance in order to save resources.
-        mobileViewDistance: 2,
-
-        // The "normal" size of the presentation, aspect ratio will be preserved
-        // when the presentation is scaled to fit different resolutions. Can be
-        // specified using percentage units.
-        width: 1800,
-
-        height: 1000,
-
-        // Factor of the display size that should remain empty around the content
-        margin: 5.0e-2,
-
-        math: {
-          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js',
-          config: 'TeX-AMS_HTML-full',
-          tex2jax: {
-            inlineMath: [['\\(','\\)']],
-            displayMath: [['\\[','\\]']],
-            balanceBraces: true,
-            processEscapes: false,
-            processRefs: true,
-            processEnvironments: true,
-            preview: 'TeX',
-            skipTags: ['script','noscript','style','textarea','pre','code'],
-            ignoreClass: 'tex2jax_ignore',
-            processClass: 'tex2jax_process'
-          },
-        },
-
-        // reveal.js plugins
-        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
-
-          RevealMath,
-          
-          RevealSearch,
-          RevealZoom
-        ]
+    // hookup for slidy
+    if (window.w3c_slidy) {
+      window.w3c_slidy.add_observer(function (slide_num) {
+        // slide_num starts at position 1
+        fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
       });
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
+    }
 
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
+  })();
+</script><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mssc6250-s27\.github\.io\/website\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
         }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-
-      })();
-    </script><script id="quarto-html-after-body" type="application/javascript">
-      window.document.addEventListener("DOMContentLoaded", function (event) {
-        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
-        tabsets.forEach(function(tabset) {
-          const tabby = new Tabby('#' + tabset.id);
-        });
-        const isCodeAnnotation = (el) => {
-          for (const clz of el.classList) {
-            if (clz.startsWith('code-annotation-')) {                     
-              return true;
-            }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
           }
-          return false;
         }
-        const onCopySuccess = function(e) {
-          // button target
-          const button = e.trigger;
-          // don't keep focus
-          button.blur();
-          // flash "checked"
-          button.classList.add('code-copy-button-checked');
-          var currentTitle = button.getAttribute("title");
-          button.setAttribute("title", "Copied!");
-          let tooltip;
-          if (window.bootstrap) {
-            button.setAttribute("data-bs-toggle", "tooltip");
-            button.setAttribute("data-bs-placement", "left");
-            button.setAttribute("data-bs-title", "Copied!");
-            tooltip = new bootstrap.Tooltip(button, 
-              { trigger: "manual", 
-                customClass: "code-copy-button-tooltip",
-                offset: [0, -8]});
-            tooltip.show();    
-          }
-          setTimeout(function() {
-            if (tooltip) {
-              tooltip.hide();
-              button.removeAttribute("data-bs-title");
-              button.removeAttribute("data-bs-toggle");
-              button.removeAttribute("data-bs-placement");
-            }
-            button.setAttribute("title", currentTitle);
-            button.classList.remove('code-copy-button-checked');
-          }, 1000);
-          // clear code selection
-          e.clearSelection();
-        }
-        const getTextToCopy = function(trigger) {
-          const outerScaffold = trigger.parentElement.cloneNode(true);
-          const codeEl = outerScaffold.querySelector('code');
-          for (const childEl of codeEl.children) {
-            if (isCodeAnnotation(childEl)) {
-              childEl.remove();
-            }
-          }
-          return codeEl.innerText;
-        }
-        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-          text: getTextToCopy
-        });
-        clipboard.on('success', onCopySuccess);
-        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-            text: getTextToCopy,
-            container: window.document.getElementById('quarto-embedded-source-code-modal')
-          });
-          clipboardModal.on('success', onCopySuccess);
-        }
-          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-          var mailtoRegex = new RegExp(/^mailto:/);
-            var filterRegex = new RegExp("https:\/\/mssc6250-s27\.github\.io\/website\/");
-          var isInternal = (href) => {
-              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-          }
-          // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-          for (var i=0; i<links.length; i++) {
-            const link = links[i];
-            if (!isInternal(link.href)) {
-              // undo the damage that might have been done by quarto-nav.js in the case of
-              // links that we want to consider external
-              if (link.dataset.originalHref !== undefined) {
-                link.href = link.dataset.originalHref;
-              }
-            }
-          }
-        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-          const config = {
-            allowHTML: true,
-            maxWidth: 500,
-            delay: 100,
-            arrow: false,
-            appendTo: function(el) {
-                return el.closest('section.slide') || el.parentElement;
-            },
-            interactive: true,
-            interactiveBorder: 10,
-            theme: 'light-border',
-            placement: 'bottom-start',
-          };
-          if (contentFn) {
-            config.content = contentFn;
-          }
-          if (onTriggerFn) {
-            config.onTrigger = onTriggerFn;
-          }
-          if (onUntriggerFn) {
-            config.onUntrigger = onUntriggerFn;
-          }
-            config['offset'] = [0,0];
-            config['maxWidth'] = 700;
-          window.tippy(el, config); 
-        }
-        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-        for (var i=0; i<noterefs.length; i++) {
-          const ref = noterefs[i];
-          tippyHover(ref, function() {
-            // use id or data attribute instead here
-            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-            try { href = new URL(href).hash; } catch {}
-            const id = href.replace(/^#\/?/, "");
-            const note = window.document.getElementById(id);
-            if (note) {
-              return note.innerHTML;
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
             } else {
-              return "";
+              container.appendChild(child.cloneNode(true));
+              break;
             }
-          });
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
         }
-        const findCites = (el) => {
-          const parentEl = el.parentElement;
-          if (parentEl) {
-            const cites = parentEl.dataset.cites;
-            if (cites) {
-              return {
-                el,
-                cites: cites.split(' ')
-              };
-            } else {
-              return findCites(el.parentElement)
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
             }
           } else {
-            return undefined;
-          }
-        };
-        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-        for (var i=0; i<bibliorefs.length; i++) {
-          const ref = bibliorefs[i];
-          const citeInfo = findCites(ref);
-          if (citeInfo) {
-            tippyHover(citeInfo.el, function() {
-              var popup = window.document.createElement('div');
-              citeInfo.cites.forEach(function(cite) {
-                var citeDiv = window.document.createElement('div');
-                citeDiv.classList.add('hanging-indent');
-                citeDiv.classList.add('csl-entry');
-                var biblioDiv = window.document.getElementById('ref-' + cite);
-                if (biblioDiv) {
-                  citeDiv.innerHTML = biblioDiv.innerHTML;
-                }
-                popup.appendChild(citeDiv);
-              });
-              return popup.innerHTML;
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
             });
           }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
         }
+      }, function(instance) {
       });
-      </script>
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© Copyright 2027, Cheng-Han Yu</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/mssc6250-s27/website/edit/main/slides/09-class-glm.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mssc6250-s27/website/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>This page is built with ❤️ and <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
 
 
 </body></html>

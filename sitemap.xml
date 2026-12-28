@@ -9,48 +9,40 @@
     <lastmod>2026-12-26T20:57:50.051Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/documents/project_slides/group5_Stats ML Project 1 Visualization.html</loc>
-    <lastmod>2026-12-25T20:36:19.693Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/05-ridge-cv-slides.html</loc>
+    <lastmod>2026-12-28T02:44:30.000Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/02-overview.html</loc>
-    <lastmod>2026-12-25T20:36:19.717Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/09-class-glm-slides.html</loc>
+    <lastmod>2026-12-28T02:44:30.000Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/12-gp.html</loc>
-    <lastmod>2026-12-25T20:36:19.779Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/01-syllabus-slides.html</loc>
+    <lastmod>2026-12-27T17:12:54.000Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/08-bayes.html</loc>
-    <lastmod>2026-12-25T20:36:19.749Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/07-splines-slides.html</loc>
+    <lastmod>2026-12-27T17:04:26.000Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/01-syllabus.html</loc>
-    <lastmod>2026-12-25T20:36:19.717Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/03-bias-var-slides.html</loc>
+    <lastmod>2026-12-27T17:04:26.000Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/07-splines.html</loc>
-    <lastmod>2026-12-25T20:36:19.749Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/14-tree-slides.html</loc>
+    <lastmod>2026-12-27T17:04:26.000Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/03-bias-var.html</loc>
-    <lastmod>2026-12-25T20:36:19.719Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/15-pca-slides.html</loc>
+    <lastmod>2026-12-27T17:04:26.000Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/14-tree.html</loc>
-    <lastmod>2026-12-25T20:36:19.781Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/15-pca.html</loc>
-    <lastmod>2026-12-25T20:36:19.782Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/04-lin-reg.html</loc>
-    <lastmod>2026-12-25T20:36:19.719Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/04-lin-reg-slides.html</loc>
+    <lastmod>2026-12-28T02:44:30.000Z</lastmod>
   </url>
   <url>
     <loc>https://mssc6250-s27.github.io/website/index.html</loc>
-    <lastmod>2026-12-26T20:58:54.486Z</lastmod>
+    <lastmod>2026-12-27T17:39:09.119Z</lastmod>
   </url>
   <url>
     <loc>https://mssc6250-s27.github.io/website/code/12-gp-code.html</loc>
@@ -62,15 +54,15 @@
   </url>
   <url>
     <loc>https://mssc6250-s27.github.io/website/code/07-splines-code.html</loc>
-    <lastmod>2026-12-25T20:36:19.563Z</lastmod>
+    <lastmod>2026-12-28T03:03:24.326Z</lastmod>
   </url>
   <url>
     <loc>https://mssc6250-s27.github.io/website/code/05-ridge-cv-code.html</loc>
-    <lastmod>2026-12-25T20:36:19.563Z</lastmod>
+    <lastmod>2026-12-28T02:44:30.000Z</lastmod>
   </url>
   <url>
     <loc>https://mssc6250-s27.github.io/website/code/11-knn-code.html</loc>
-    <lastmod>2026-12-25T20:36:19.563Z</lastmod>
+    <lastmod>2026-12-28T02:44:30.000Z</lastmod>
   </url>
   <url>
     <loc>https://mssc6250-s27.github.io/website/code/08-bayes-code.html</loc>
@@ -162,7 +154,7 @@
   </url>
   <url>
     <loc>https://mssc6250-s27.github.io/website/code/09-class-glm-code.html</loc>
-    <lastmod>2026-12-25T20:36:19.563Z</lastmod>
+    <lastmod>2026-12-28T01:58:41.424Z</lastmod>
   </url>
   <url>
     <loc>https://mssc6250-s27.github.io/website/code/14-tree-code.html</loc>
@@ -178,11 +170,11 @@
   </url>
   <url>
     <loc>https://mssc6250-s27.github.io/website/code/06-lasso-vs-code.html</loc>
-    <lastmod>2026-12-25T20:36:19.563Z</lastmod>
+    <lastmod>2026-12-28T02:44:30.000Z</lastmod>
   </url>
   <url>
     <loc>https://mssc6250-s27.github.io/website/code/13-svm-code.html</loc>
-    <lastmod>2026-12-25T20:36:19.563Z</lastmod>
+    <lastmod>2026-12-28T02:44:30.000Z</lastmod>
   </url>
   <url>
     <loc>https://mssc6250-s27.github.io/website/course-overview.html</loc>
@@ -193,44 +185,36 @@
     <lastmod>2026-12-25T20:36:19.564Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/06-lasso-vs.html</loc>
-    <lastmod>2026-12-25T20:36:19.746Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/06-lasso-vs-slides.html</loc>
+    <lastmod>2026-12-28T02:44:30.000Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/11-knn.html</loc>
-    <lastmod>2026-12-25T20:36:19.760Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/11-knn-slides.html</loc>
+    <lastmod>2026-12-27T17:04:26.000Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/13-svm.html</loc>
-    <lastmod>2026-12-25T20:36:19.780Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/13-svm-slides.html</loc>
+    <lastmod>2026-12-27T17:04:26.000Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/10-generative.html</loc>
-    <lastmod>2026-12-25T20:36:19.760Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/10-generative-slides.html</loc>
+    <lastmod>2026-12-27T17:04:26.000Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/16-clustering.html</loc>
-    <lastmod>2026-12-25T20:36:19.782Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/16-clustering-slides.html</loc>
+    <lastmod>2026-12-28T02:44:30.000Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/setup.html</loc>
-    <lastmod>2026-12-25T20:36:21.860Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/08-bayes-slides.html</loc>
+    <lastmod>2026-12-27T17:37:50.130Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/09-class-glm.html</loc>
-    <lastmod>2026-12-25T20:36:19.758Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/12-gp-slides.html</loc>
+    <lastmod>2026-12-28T03:24:00.846Z</lastmod>
   </url>
   <url>
-    <loc>https://mssc6250-s27.github.io/website/slides/05-ridge-cv.html</loc>
-    <lastmod>2026-12-25T20:36:19.720Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mssc6250-s27.github.io/website/documents/project_slides/group4_win1.html</loc>
-    <lastmod>2026-12-25T20:36:19.664Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mssc6250-s27.github.io/website/documents/project_slides/group5_Statistical ML Project 1.html</loc>
-    <lastmod>2026-12-25T20:36:19.670Z</lastmod>
+    <loc>https://mssc6250-s27.github.io/website/slides/02-overview-slides.html</loc>
+    <lastmod>2026-12-27T17:33:13.039Z</lastmod>
   </url>
   <url>
     <loc>https://mssc6250-s27.github.io/website/course-syllabus.html</loc>
