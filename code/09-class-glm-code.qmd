@@ -27,7 +27,6 @@ logit_fit <- glm(default ~ balance, data = Default, family = binomial)
 coef(summary(logit_fit))
 ```
 
-
 ```{r}
 pi_hat <- predict(logit_fit, type = "response")
 eta_hat <- predict(logit_fit, type = "link")  ## default gives us b0 + b1*x
@@ -49,7 +48,6 @@ roc <- ROCR::performance(prediction.obj = pred, measure = "tpr", x.measure = "fp
 plot(roc, colorize = TRUE, lwd = 3)
 ```
 
-
 ```{r}
 auc <- ROCR::performance(prediction.obj = pred, measure = "auc")
 auc@y.values
@@ -67,7 +65,6 @@ multino_data$prog2 <- relevel(multino_data$prog, ref = "academic")
 levels(multino_data$prog2)
 levels(multino_data$ses)
 ```
-
 
 ```{r}
 library(nnet)
@@ -102,11 +99,7 @@ predict(fit, as.matrix(newx), type="response")
 # model_mat <- model.matrix(prog2~ses+write, data=multino_data)
 ```
 
-
-
-
 ## Python implementation
-
 
 ### Binary (Binomial) Logistic Regression
 
@@ -136,7 +129,6 @@ new_data = pd.DataFrame({'balance': [2000]})
 logit_fit.predict(new_data)
 ```
 
-
 ```{python}
 from sklearn.metrics import confusion_matrix
 pred_prob = logit_fit.predict(Default[['balance']])  # Type = "response" in R
@@ -145,7 +137,6 @@ pred_class = (pred_prob > 0.5).astype(int)  # Convert to binary class (0 or 1)
 ## C00: true negatives; C10: false negatives; C01: false postives; C11: true positives
 confusion_matrix(y_true=Default['default'], y_pred=pred_class)
 ```
-
 
 ```{python}
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -182,7 +173,6 @@ multino_data['prog2'].unique()
 multino_data['ses'].unique()
 ```
 
-
 ```{python}
 multino_data['prog_int'] = multino_data['prog2'].map({
     'academic': 0,
@@ -212,8 +202,6 @@ dses = pd.DataFrame({
 multino_fit.predict(dses)
 ```
 
-
-
 We can also use `sklearn` package.
 
 ```{python}
@@ -235,8 +223,8 @@ preprocessor = ColumnTransformer(
 # Create a multinomial logistic regression model
 model = Pipeline([
     ('preprocessor', preprocessor),  # Preprocessing step
-    ('classifier', LogisticRegression(multi_class='multinomial', penalty=None,
-                                      solver='lbfgs', max_iter=500))
+    ('classifier', LogisticRegression(C=np.inf,
+                                  solver='lbfgs', max_iter=500))
 ])
 
 model.fit(X, y)
@@ -255,4 +243,3 @@ pd.DataFrame(model.predict_proba(dses),
              columns=model.named_steps.classifier.classes_)
 
 ```
-
