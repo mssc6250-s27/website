@@ -64,7 +64,7 @@ X_scaled = scaler.fit_transform(X)
 
 # Perform Lasso regression with cross-validation
 # Automatically selects alphas
-lasso_cv = LassoCV(alphas=None, cv=10, random_state=2025)  
+lasso_cv = LassoCV(cv=10, random_state=2025)  
 lasso_cv.fit(X_scaled, y)
 
 # Plot MSE across alphas

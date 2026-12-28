@@ -213,17 +213,17 @@ eigen(
     plotly::plot_ly(x = beta1, y = beta2) |>
         layout(plot_bgcolor='rgb(254, 247, 234)') |>
         layout(paper_bgcolor='transparent') |>
-        add_surface(z = -rss,
+        add_surface(z = -rss, colorbar = list(title = "-z<br />-z"),
                     colorscale = 'Viridis',
                     opacity = 0.6, showlegend = FALSE) |>
         layout(scene = list(xaxis = list(title = "beta1"),
                             yaxis = list(title = "beta2"),
                             zaxis = list(title = "Likelihood"))) |>
-        add_markers(data = onepoint,
-                    x = ~x, y = ~y, z = ~-z, showlegend = FALSE,
+        add_markers(x = onepoint$x, y = onepoint$y, z = -onepoint$z,
+                    showlegend = FALSE,
                     marker = list(size = 6, color = "blue", symbol = 104)) |>
-        add_markers(data = truepoint,
-                    x = ~x, y = ~y, z = ~-z, showlegend = FALSE,
+        add_markers(x = truepoint$x, y = truepoint$y, z = -truepoint$z,
+                    showlegend = FALSE,
                     marker = list(size = 6, color = "red", symbol = 104)) |> 
         layout(showlegend = FALSE) |> 
         layout(margin = list(l = 0, r = 0, b = 0, t = 0)) 
@@ -243,17 +243,17 @@ eigen(
     plotly::plot_ly(x = beta1, y = beta2) |>
         layout(plot_bgcolor='rgb(254, 247, 234)') |>
         layout(paper_bgcolor='transparent') |>
-        add_surface(z = rss,
+        add_surface(z = rss, colorbar = list(title = "z<br />z"),
                     colorscale = 'Viridis',
                     opacity = 0.6, showlegend = FALSE) |>
         layout(scene = list(xaxis = list(title = "beta1"),
                             yaxis = list(title = "beta2"),
                             zaxis = list(title = "RSS"))) |>
-        add_markers(data = onepoint,
-                    x = ~x, y = ~y, z = ~z, showlegend = FALSE,
+        add_markers(x = onepoint$x, y = onepoint$y, z = onepoint$z,
+                    showlegend = FALSE,
                     marker = list(size = 6, color = "blue", symbol = 104)) |>
-        add_markers(data = truepoint,
-                    x = ~x, y = ~y, z = ~z, showlegend = FALSE,
+        add_markers(x = truepoint$x, y = truepoint$y, z = truepoint$z,
+                    showlegend = FALSE,
                     marker = list(size = 6, color = "red", symbol = 104)) |> 
         layout(showlegend = FALSE) |> 
         layout(margin = list(l = 0, r = 0, b = 0, t = 0)) 

@@ -884,14 +884,13 @@ mse(b = c(0.3, 1.5), trainx = x, trainy = y)
   plot_ly(x = b0, y = b1) |> 
       layout(plot_bgcolor='rgb(254, 247, 234)') |> 
       layout(paper_bgcolor='transparent') |>  
-      add_surface(z = t(z), 
+      add_surface(z = t(z), colorbar = list(title = "z"), 
                   colorscale = 'Viridis',
                   opacity = 0.6) |>  
       layout(scene = list(xaxis = list(title = "beta0"), 
              yaxis = list(title = "beta1"),
              zaxis = list(title = "MSE"))) |>  
-      add_markers(data = onepoint, 
-                x = ~x, y = ~y, z = ~z, 
+      add_markers(x = onepoint$x, y = onepoint$y, z = onepoint$z,
                 marker = list(size = 6, color = "red", symbol = 104))
 ```
 

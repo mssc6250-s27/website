@@ -108,7 +108,7 @@ ridge_model.coef_
 lambdas = np.arange(1, 41) ## alpha must be > 0
 # Ridge regression with cross-validation to select the best lambda
 # Enable storing CV values (can only use LOOCV)
-ridge_cv = RidgeCV(alphas=lambdas, store_cv_values=True)  
+ridge_cv = RidgeCV(alphas=lambdas, store_cv_results=True)  
 ridge_cv.fit(X_scaled, y)
 
 # Optimal lambda and corresponding coefficients
@@ -119,7 +119,7 @@ optimal_coefficients
 ridge_cv.intercept_
 
 # Cross-validation mean squared error for each lambda
-cv_mse = np.mean(ridge_cv.cv_values_, axis=0)
+cv_mse = np.mean(ridge_cv.cv_results_, axis=0)
 
 # Plot the CV MSE vs Lambda
 plt.plot(lambdas, cv_mse, marker="o", linestyle="-")

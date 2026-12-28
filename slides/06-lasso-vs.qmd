@@ -640,8 +640,8 @@ The objective function is $(\beta - 1)^2 + \lambda |\beta|$. Once the penalty is
     onevarlasso = rbind(onevarlasso, lambdadata)
   }
 
-  p <- ggplot(data.frame(onevarlasso), aes(x = b, y = value, color = Function)) +
-    geom_line(aes(frame = Lambda), size = 1.5) +
+  p <- ggplot(data.frame(onevarlasso), aes(x = b, y = value, color = Function, frame = Lambda)) +
+    geom_line(linewidth = 1.5) +
     scale_x_continuous(name = "Beta", limits = c(-0.5, 2)) +
     scale_y_continuous(name = "Function Value", limits = c(0, 4)) +
     scale_color_manual(values=c(2, "#000000", 4)) +

@@ -205,7 +205,7 @@ p <- ggplot(df, aes(y1, y2)) +
     ylim(-4, 4) + 
     xlim(-4, 4) + 
     geom_contour(data = df_prob, aes(x = x, y = y, z = prob), 
-                 color = 2, size = 2, bins = 3)
+                 color = 2, linewidth = 2, bins = 3)
 ggExtra::ggMarginal(p, type = "histogram")
 ```
 
@@ -247,7 +247,7 @@ p <- ggplot(df, aes(y1, y2)) +
     ylim(-4, 4) + 
     xlim(-4, 4) + 
     geom_contour(data = df_prob, aes(x = x, y = y, z = prob), 
-                 color = 2, size = 2, bins = 3)
+                 color = 2, linewidth = 2, bins = 3)
 ggExtra::ggMarginal(p, type = "histogram")
 ```
 
@@ -287,7 +287,7 @@ p <- ggplot(df, aes(y1, y2)) +
     ylim(-4, 4) + 
     xlim(-4, 4) + 
     geom_contour(data = df_prob, aes(x = x, y = y, z = prob), 
-                 color = 2, size = 2, bins = 3)
+                 color = 2, linewidth = 2, bins = 3)
 ggExtra::ggMarginal(p, type = "histogram")
 ```
 

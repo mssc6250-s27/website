@@ -107,7 +107,11 @@ svm_fit.fit(x, y)
 
 ```{python}
 import rdata
-mixture_example = rdata.read_rda('../data/ESL.mixture.rda')
+mixture_example = rdata.read_rda(
+    '../data/ESL.mixture.rda',
+    constructor_dict={**rdata.conversion.DEFAULT_CLASS_MAP,
+                      'matrix': lambda values, attrs: values}
+)
 x = mixture_example['ESL.mixture']['x']
 y = mixture_example['ESL.mixture']['y']
 ```

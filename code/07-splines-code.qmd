@@ -368,12 +368,12 @@ One option is to use [`pygam`](https://pygam.readthedocs.io/en/latest/index.html
 
 ```{python}
 from pygam import LinearGAM, s, f
-from pygam.datasets import wage
 ```
 
 
 ```{python}
-X, y = wage(return_X_y=True)
+X = np.column_stack((Wage['year'], Wage['age'], Wage['education'].cat.codes)).astype(float)
+y = Wage['wage'].to_numpy(dtype=float)
 
 ## model
 gam = LinearGAM(s(0) + s(1) + f(2)).fit(X, y)
