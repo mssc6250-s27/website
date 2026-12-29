@@ -8,4 +8,4 @@
 **/*.quarto_ipynb
 /slides_ML.zip
 .DS_Store
-/slides/*_cache/
+*_cache/
