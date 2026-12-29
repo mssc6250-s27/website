@@ -208,6 +208,10 @@ Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <
 <div class="columns">
 <div class="column" style="width:60%;">
 <div class="cell" data-layout-align="center" data-original.code="[&quot;library(ggplot2)&quot;,&quot;y1 = rnorm(2000)&quot;,&quot;y2 = rnorm(2000)&quot;,&quot;df <- data.frame(y1 = rnorm(2000), y2 = rnorm(2000, mean = 1, sd = sqrt(0.2)))&quot;,&quot;&quot;,&quot;x = rnorm(500)&quot;,&quot;y = rnorm(500)&quot;,&quot;xy_grid <- expand.grid(x = x, y = y)&quot;,&quot;mu <- c(0, 1)&quot;,&quot;sigma <- matrix(c(1, 0, 0, 0.2), nrow = 2)&quot;,&quot;prob <- mvtnorm::dmvnorm(xy_grid, mean = mu, sigma = sigma)&quot;,&quot;df_prob <- cbind(xy_grid, prob)&quot;,&quot;p <- ggplot(df, aes(y1, y2)) + &quot;,&quot;    geom_point() + &quot;,&quot;    theme_classic() + &quot;,&quot;    ylim(-4, 4) + &quot;,&quot;    xlim(-4, 4) + &quot;,&quot;    geom_contour(data = df_prob, aes(x = x, y = y, z = prob), &quot;,&quot;                 color = 2, linewidth = 2, bins = 3)&quot;,&quot;ggExtra::ggMarginal(p, type = &quot;histogram&quot;)&quot;]">
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Removed 1 row containing missing values or values outside the scale range
+(`geom_point()`).</code></pre>
+</div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure><p><img data-src="images/12-gp/unnamed-chunk-3-1.png" class="quarto-figure quarto-figure-center" style="width:90.0%"></p>

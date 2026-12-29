@@ -154,722 +154,857 @@ Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <
 </div>
 </div>
 
-</section><section><section id="supervised-learning" class="title-slide slide level1 center" data-background-color="#A7D5E8"><h1>Supervised Learning</h1>
-
-</section><section id="supervised-learning-1" class="slide level2"><h2>Supervised Learning</h2>
+</section><section><section id="supervised" class="slide level2"><h2>Supervised Learning</h2>
 <p><span class="green">Supervised learning investigates and models the <strong>relationships between responses and inputs</strong>.</span></p>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="./images/03-bias-var/regression.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="./images/03-bias-var/classification.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
-</figure>
-</div>
-</div>
-</div>
-</section><section id="relationship-as-functions" class="slide level2"><h2>Relationship as Functions</h2>
-<ul>
-<li>Represent relationships between variables using <strong>functions</strong> <span class="math inline">\(y = f(x)\)</span>.
-<ul>
-<li>Plug in the inputs and receive the output.</li>
-<li>
-<span class="math inline">\(y = f(x) = 3x + 7\)</span> is a function with input <span class="math inline">\(x\)</span> and output <span class="math inline">\(y\)</span>.</li>
-<li>If <span class="math inline">\(x = 5\)</span>, <span class="math inline">\(y = 3 \times 5 + 7 = 22\)</span>.</li>
-</ul>
-</li>
-</ul>
-
-<img data-src="images/03-bias-var/linear-fcn-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:50.0%"><aside class="notes"><ul>
-<li>In mathematics, how do we describe a Relationship Between Variables? We use a function. Right.</li>
-<li>The function <span class="math inline">\(y = f(x)\)</span> gives us the relationship between an output <span class="math inline">\(Y\)</span> and one or more inputs <span class="math inline">\(x\)</span>.
-<ul>
-<li>You plug in the values of inputs and receive back the output value.</li>
-<li>For example, the formula <span class="math inline">\(y = f(x) = 3x + 7\)</span> is a function with input <span class="math inline">\(x\)</span> and output <span class="math inline">\(y\)</span>. If <span class="math inline">\(x = 5\)</span>, <span class="math inline">\(y = 3 \times 5 + 7 = 22\)</span>.</li>
-</ul>
-</li>
-<li>Because this is a linear function, we know that x and y are linearly related.</li>
-<li>With a value of <span class="math inline">\(x\)</span>, I can give you 100% correct value of <span class="math inline">\(y\)</span>, which is right on this straight line. right. In other words, their relationship is 100% deterministic.</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section id="different-relationships" class="slide level2"><h2>Different Relationships</h2>
-
-<img data-src="images/03-bias-var/diff-fcns-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><div class="fragment">
-<div class="question">
-<p>Can you come up with any real-world examples describing relationships between variables deterministically?</p>
-</div>
-<aside class="notes"><ul>
-<li>The relationship between x and y can be more than linear.</li>
-<li>The relationship can be also quadratic, cubic or any other possible relationship.</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</div>
-</section><section id="different-relationships-1" class="slide level2"><h2>Different Relationships</h2>
 <div class="columns">
-<div class="column">
-<div class="cell" data-layout-align="center">
+<div class="column" style="width:50%;">
+<p><strong>Regression</strong></p>
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/03-bias-var/regression.png&quot;)">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/03-bias-var/temp-fcn-1.png" class="quarto-figure quarto-figure-center" style="width:90.0%"></p>
+<figure><p><img data-src="./images/03-bias-var/regression.png" class="quarto-figure quarto-figure-center" style="width:94.0%" alt="Predict a numerical response from a vector of inputs."></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="cell" data-layout-align="center">
+<p>How many people will enter the library next hour?</p>
+</div><div class="column" style="width:50%;">
+<p><strong>Classification</strong></p>
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/03-bias-var/classification.png&quot;)">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="./images/03-bias-var/temparature.jpeg" class="quarto-figure quarto-figure-center" style="width:50.0%"></p>
+<figure><p><img data-src="./images/03-bias-var/classification.png" class="quarto-figure quarto-figure-center" style="width:94.0%" alt="Map an input vector to a category."></p>
 </figure>
 </div>
 </div>
 </div>
-</div><div class="column">
-<div class="cell" data-layout-align="center">
+<p>Will more than 80 people enter the library next hour?</p>
+</div></div>
+<div class="fragment">
+<div class="question">
+<p>Two methods fit last month’s counts. Which one would you trust for tomorrow?</p>
+</div>
+</div>
+</section><section id="income" class="slide level2"><h2>The Relationship Is Not Perfect</h2>
+<div class="columns">
+<div class="column" style="width:54%;">
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/03-bias-var/truef.png&quot;)">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/03-bias-var/disp-fcn-1.png" class="quarto-figure quarto-figure-center" style="width:90.0%"></p>
+<figure><p><img data-src="./images/03-bias-var/truef.png" style="width:98.0%" alt="Income against education with a smooth fit and vertical residuals."></p>
+<figcaption>Source: ISL, Income data</figcaption></figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:46%;">
+<p>Two people with similar years of education can have different incomes.</p>
+<ul>
+<li>The red dots are observations.</li>
+<li>The blue curve is an <strong>estimate</strong> of the trend.</li>
+<li>The vertical gaps show <strong>residuals</strong> from that fit.</li>
+</ul>
+</div></div>
+<div class="fragment">
+<div class="question">
+<p>If we knew the exact mean income for each education level, would every gap disappear?</p>
+</div>
+</div>
+</section><section id="variation" class="slide level2"><h2>Variation around the Function</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<p><span class="math display">\[Y = f(X) + \epsilon\]</span></p>
+<ul>
+<li>
+<span class="math inline">\(f(x)\)</span> is the <strong>mean response</strong> at <span class="math inline">\(X=x\)</span>.</li>
+<li>
+<span class="math inline">\(\epsilon\)</span> is the deviation of one response from that mean.</li>
+<li>
+<span class="math inline">\(E(\epsilon\mid X=x)=0\)</span>.</li>
+</ul>
+</div><div class="column" style="width:58%;">
+<div class="bv-layers">
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/03-bias-var/reg-mean.png&quot;)">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="./images/03-bias-var/reg-mean.png" class="quarto-figure quarto-figure-center" style="width:99.0%" alt="The straight line gives the conditional mean at every input."></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="cell" data-layout-align="center">
+<div class="fragment bv-over">
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/03-bias-var/reg-normal.png&quot;)">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="./images/03-bias-var/ball_drop.png" style="width:30.0%"></p>
-<figcaption>Source: https://www.ck12.org/physics/acceleration-due-to-gravity/lesson/Acceleration-Due-to-Gravity-MS-PS/</figcaption></figure>
+<figure><p><img data-src="./images/03-bias-var/reg-normal.png" class="quarto-figure quarto-figure-center" style="width:99.0%" alt="Three normal distributions show variation in Y around a straight mean line at three fixed inputs."></p>
+</figure>
 </div>
 </div>
+</div>
+</div>
+</div>
+<div class="source-line">
+<p>A linear mean with constant noise variance.</p>
 </div>
 </div></div>
-<aside class="notes"><ul>
-<li>Here I give your two examples. The first example is the conversion of F and C degrees. Their relationship is linear and F = 32 + 1.8 C.</li>
-<li>So you give me a C degree, I can tell you its corresponding F degree fro sure. Right.</li>
-<li>The second example comes from physics. the displacement of an object is a quadratic function of time.</li>
-<li>So here s(t) = v0 * t + 0.5 * a * t^2. v0 is the initial velocity, and a is acceleration, and t is time.</li>
-<li>Again the relationship between displacement and time is 100% deterministic.</li>
-<li>A value of time corresponds to an unique value of displacement given v0 and a.</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section id="relationship-between-variables-is-not-perfect" class="slide level2"><h2>Relationship between Variables is Not Perfect</h2>
-
-<img data-src="images/03-bias-var/not-perfect-rel-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><div class="fragment">
+<div class="fragment">
 <div class="question">
-<p>Can you provide some real examples that the variables are related each other, but not perfectly related?</p>
+<p>For people with the same education, what other information could help us predict income?</p>
 </div>
 </div>
-</section><section id="relationship-between-variables-is-not-perfect-1" class="slide level2"><h2>Relationship between Variables is Not Perfect</h2>
+</section><section id="estimate" class="slide level2"><h2>Parametric vs.&nbsp;Nonparametric Models</h2>
 <div class="columns">
-<div class="column">
-<p>💵 In general, one with more years of education earns more.<br>
-💵 Any two with the same years of education may have different annual income.</p>
-<div class="cell" data-layout-align="center">
+<div class="column" style="width:50%;">
+<p><strong>Linear regression</strong> fits a straight line.</p>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;income_data <- read.csv(&quot;./data/Income1.csv&quot;)&quot;,&quot;show_income <- function() {&quot;,&quot;  par(mar = c(3.2, 3.6, 0.3, 0.7), mgp = c(2, .6, 0),&quot;,&quot;      las = 1, cex.axis = 1.2, cex.lab = 1.2, bty = &quot;l&quot;)&quot;,&quot;  plot(Income ~ Education, data = income_data, col = &quot;#924332&quot;,&quot;,&quot;       pch = 19, cex = 1.2, xlab = &quot;Years of education&quot;,&quot;,&quot;       ylab = &quot;Income ($1,000s)&quot;, ylim = c(10, 90))&quot;,&quot;}&quot;,&quot;show_income()&quot;,&quot;abline(lm(Income ~ Education, data = income_data), col = &quot;#315DEE&quot;, lwd = 3)&quot;]">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="./images/03-bias-var/graduation.jpeg" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+<figure><p><img data-src="images/03-bias-var/line-income-1.png" class="quarto-figure quarto-figure-center" style="width:92.0%" alt="Least squares gives one straight line through the income data."></p>
 </figure>
 </div>
 </div>
 </div>
-</div><div class="column">
-<div class="cell" data-layout-align="center">
+</div><div class="column" style="width:50%;">
+<p><strong>LOWESS</strong> fits a smooth local trend.</p>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;show_income()&quot;,&quot;with(income_data, lines(lowess(Education, Income, f = 0.4),&quot;,&quot;                        col = &quot;#08796C&quot;, lwd = 3))&quot;]">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/03-bias-var/unnamed-chunk-12-1.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+<figure><p><img data-src="images/03-bias-var/local-income-1.png" class="quarto-figure quarto-figure-center" style="width:92.0%" alt="A local smooth fit bends at low and high education levels."></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
-<aside class="notes"><ul>
-<li>Here I give you a simple example: the relationship between income and years of education.</li>
-<li>💵 In general, one with more years of education earns more.</li>
-<li>💵 Any two with the same years of education may have different annual income.</li>
-<li>Because your income level depends on so many other factors, not just years of education.</li>
-<li>So when you plot the scatter plot of the two variables, you will find that there is some trend, but the data are sort of scattered or jittered or variated around some function that describes the relationship between income the years of education.</li>
-<li>
-<strong><span style="color:red">Red</span></strong> dots are observed values or the years of education and income pairs.</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section id="variation-around-the-functionmodel" class="slide level2"><h2>Variation around the Function/Model</h2>
-<!-- *Statistics is the explanation of variation in the context of what remains unexplained.*   -->
 <div class="question">
-<p>What are the unexplained variation coming from?</p>
+<p>Both curves use the same observations. How could we compare their predictions fairly?</p>
+</div>
+</section><section id="mse" class="slide level2"><h2>Mean Squared Error</h2>
+<p>For a set of <span class="math inline">\(m\)</span> cases, average the <strong>squared prediction errors</strong>.</p>
+<p><span class="math display">\[\mathrm{MSE}=\frac{1}{m}\sum_{i=1}^m \big(y_i-\hat f(x_i)\big)^2\]</span></p>
+<div class="question">
+<p>Three prediction errors are <span class="math inline">\(1\)</span>, <span class="math inline">\(-2\)</span> and <span class="math inline">\(2\)</span>. What is the MSE?</p>
 </div>
 <div class="fragment">
-<div class="columns">
-<div class="column" style="width:70%;">
 <ul>
 <li>
-<strong>Other factors</strong> accounting for parts of variability of income.
-<ul>
-<li>Adding more explanatory variables to a model can reduce the variation size around the model.</li>
+<strong>Training MSE</strong> uses the same cases we used to fit the model.</li>
+<li>
+<strong>Test MSE</strong> uses independent cases held out from fitting and selection.</li>
 </ul>
-</li>
-<li>Pure <strong>measurement error</strong>.</li>
-<li>Just that <strong>randomness</strong> plays a big role. 🤔</li>
-</ul>
-</div><div class="column" style="width:30%;">
-<div class="cell" data-layout-align="center">
+<div class="takeaway">
+<p>The formula stays the same. Which observations went into the fit?</p>
+</div>
+</div>
+</section><section id="isl" class="slide level2"><h2>Model Complexity and MSE</h2>
+<div class="columns">
+<div class="column" style="width:36%;">
+<p><strong>Underfitting</strong> misses a real pattern.</p>
+<p><strong>Overfitting</strong> follows noise specific to the training sample.</p>
+<p>On the right, compare the <strong>blue</strong> training MSE with the <strong>red</strong> test MSE.</p>
+</div><div class="column" style="width:64%;">
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/03-bias-var/2_9.png&quot;)">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/03-bias-var/unnamed-chunk-13-1.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
-</figure>
+<figure><p><img data-src="./images/03-bias-var/2_9.png" style="width:100.0%" alt="Three fits align with training and test error curves. The test curve is lowest at intermediate flexibility in this example."></p>
+<figcaption>Source: ISL, Figure 2.9</figcaption></figure>
 </div>
 </div>
 </div>
 </div></div>
-</div>
-<div class="fragment">
 <div class="question">
-<p>What other factors (variables) may affect a person’s income?</p>
+<p>Which fit has the lowest training MSE? Which would you use for a new case?</p>
+</div>
+</section><section id="lab" class="slide level2"><h2>
+<span class="pink">Lab:</span> Bias-Variance Tradeoff</h2>
+<p>Fit polynomials of degrees 1, 2 and 9 by least squares to the <strong>same 25 observations</strong>.</p>
+<div id="fit-lab" class="ml-demo">
+<p>Compare degrees 1, 2 and 9 by least squares. Then reveal a fresh response at each input.</p>
+</div>
+</section><section id="movie" class="slide level2"><h2>Same Models, New Training Samples</h2>
+<div class="movie-holder">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><video data-src="images/03-bias-var/refitting.mp4" style="width:67.0%" controls="true" preload="metadata"><a href="images/03-bias-var/refitting.mp4">Video</a></video></p>
+<figcaption>Independent training samples and the resulting predictions at the same input.</figcaption></figure>
 </div>
 </div>
-<div class="fragment">
-<p><code>your income = f(years of education, major, GPA, college, parent's wealth, ...)</code></p>
-<aside class="notes"><ul>
-<li>And the data Variation around the Function, or in general the regression model is just as important as the model, if not more!<br>
-</li>
-<li>Basically, what statistics does is explain variation in the context of what remains unexplained.</li>
-<li>The scatter plot suggests that there might be <strong>other factors</strong> that account for large parts of variability.</li>
-<li>If that is the case, adding more explanatory variables ( <span class="math inline">\(X\)</span>s ) to a model can sometimes usefully reduce the size of the scatter around the model.</li>
-<li>Perhaps just that randomness plays a big role.</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</div>
-</section><section id="supervised-learning-mapping" class="slide level2"><h2>Supervised Learning Mapping</h2>
-<!-- - $Y$: **response, outcome, label, dependent** variable, e.g., *`income`* -->
-<!-- - $X$: **predictor, covariate, feature, regressor, explanatory/ independent** variable, e.g., *`years of education`*, which is **known and fixed**. -->
-<ul>
-<li>Explain the relationship between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> and make predictions through a model <span class="math display">\[Y = f(X) + \epsilon\]</span>
-</li>
-<li>
-<span class="math inline">\(\epsilon\)</span>: <strong>irreducible</strong> random error <span style="color:blue">(Aleatoric Uncertainty)</span>
-<ul>
-<li>independent of <span class="math inline">\(X\)</span>
-</li>
-<li>
-<strong>mean zero</strong> with some variance.</li>
-</ul>
-</li>
-<li>
-<span class="math inline">\(f(\cdot)\)</span>: <strong>unknown</strong> function<sup>1</sup> describing the relationship between <span class="math inline">\(X\)</span> and (the <strong>mean of</strong>) <span class="math inline">\(Y\)</span>. <span style="color:blue">(Epistemic Uncertainty)</span>
-</li>
-</ul>
-<!-- - $f$ represents the systematic information that X provides about Y. --><div class="fragment">
 <div class="question">
-<p>In Intro Stats, what is the form of <span class="math inline">\(f\)</span> and what assumptions you made on the random error <span class="math inline">\(\epsilon\)</span> ?</p>
+<p>Follow the predictions at <span class="math inline">\(x_0=0\)</span>. Which method is stable but consistently off target?</p>
 </div>
-</div>
-<div class="fragment">
-<ul>
-<li>
-<span class="math inline">\(f(X) = \beta_0 + \beta_1X\)</span> with unknown parameters <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_1\)</span>.</li>
-<li>
-<span class="math inline">\(\epsilon \sim N(0, \sigma^2)\)</span>.</li>
-</ul>
-<aside class="notes"><ul>
-<li>OK. Now after collecting the data of the variables we are interested, we know their relationship, most of the time, is not perfect, and stochastic in some way and in some sense.</li>
-<li>And how do we model such stochastic relationship? Well the answer is a regression model.</li>
-<li>Suppose we are interested in the relationship between two variables, call <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. In particular, we like to know how changes of <span class="math inline">\(X\)</span> affect value of <span class="math inline">\(Y\)</span>, or we want to use <span class="math inline">\(X\)</span> to predict <span class="math inline">\(Y\)</span>.</li>
-<li>In this sense, <span class="math inline">\(Y\)</span> is called <strong>response, outcome, label, dependent</strong> variable, e.g., <em><code>income</code></em>
-</li>
-<li>
-<span class="math inline">\(X\)</span> is called <strong>predictor, covariate, feature, regressor, explanatory or independent</strong> variable, e.g., <em><code>years of education</code></em>, which is <strong>known and fixed</strong>.</li>
-<li>Explain the relationship between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> and make predictions through a model <span class="math inline">\(Y = f(X) + \epsilon\)</span>. This is a very general regression model we can built to learn the relationship b/w x and y.</li>
-<li>
-<span class="math inline">\(f(\cdot)\)</span> is <strong>fixed</strong> but <strong>unknown</strong> and describes the <strong>true</strong> relationship between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. <!-- - $f$ represents the systematic information that X provides about Y. -->
-</li>
-<li>
-<span class="math inline">\(\epsilon\)</span> is a <strong>irreducible</strong> random error which is assumed to be independent of <span class="math inline">\(X\)</span> and has mean zero with some variance.</li>
-<li>
-<span class="math inline">\(\epsilon\)</span> is used to represent those measurement errors or the variation that cannot be explained or captured by the predictor X.</li>
-<li>Intro Stats:
-<ul>
-<li>
-<span class="math inline">\(f(X) = \beta_0 + \beta_1X\)</span> with unknown parameters <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_1\)</span>.</li>
-<li>
-<span class="math inline">\(\epsilon \sim N(0, \sigma^2)\)</span>.</li>
-</ul>
-</li>
-<li>
-<span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are assumed to be <strong>linearly</strong> related, which may not be correct.</li>
-<li>Next week, we will learn simple linear regression from the scratch and in much more detail. Here I just give you an overview.</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</div>
-<aside><ol class="aside-footnotes"><li id="fn1"><p><span class="math inline">\(f(\cdot)\)</span> is assumed fixed from frequentist point of view; <span class="math inline">\(f(\cdot)\)</span> is random in the Bayesian framework.</p></li></ol></aside></section><section id="section-1" class="slide level2"><h2></h2>
-
-<img data-src="./images/03-bias-var/regression_line_data.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section><section id="true-unknown-function-f-of-the-model-y-fx-epsilon" class="slide level2"><h2>True Unknown Function <span class="math inline">\(f\)</span> of the Model <span class="math inline">\(Y = f(X) + \epsilon\)</span>
-</h2>
-<!-- - **<span style="color:red">Red</span>** dots: observed values -->
-<ul>
-<li>
-<span style="color:blue"><strong>Blue</strong></span> curve: <strong>true</strong> underlying relationship between (the mean) <code>income</code> and <code>years of education</code>.</li>
-<li>
-<strong>Black</strong> lines: error associated with each observation</li>
-</ul>
-<div class="fragment" data-fragment-index="1">
-<div class="alert">
-<p><strong>Big problem</strong>: <em><span class="math inline">\(f(x)\)</span> is unknown and needs to be estimated.</em></p>
-</div>
-</div>
-<div class="columns">
-<div class="column">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/03-bias-var/unnamed-chunk-15-1.png" class="quarto-figure quarto-figure-center" style="width:70.0%"></p>
-</figure>
-</div>
-</div>
-</div>
-</div><div class="column">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/03-bias-var/unnamed-chunk-16-1.png" class="quarto-figure quarto-figure-center" style="width:70.0%"></p>
-</figure>
-</div>
-</div>
-</div>
+</section><section id="curves" class="slide level2"><h2>
+<span class="pink">Lab:</span> One Curve per Training Sample</h2>
+<div class="columns bv-models">
+<div class="column" style="width:33.33%;">
+<p><span class="math inline">\(Y=\beta_0+\beta_1 x+\epsilon\)</span></p>
+</div><div class="column" style="width:33.33%;">
+<p><span class="math inline">\(Y=\beta_0+\beta_1 x+\beta_2 x^2+\epsilon\)</span></p>
+</div><div class="column" style="width:33.34%;">
+<p><span class="math inline">\(Y=\beta_0+\beta_1 x+\cdots+\beta_9 x^9+\epsilon\)</span></p>
 </div></div>
-<aside class="notes"><ul>
-<li>Let’s go back to the income-education example. <strong><span style="color:red">Red</span></strong> dots are observed values or the years of education and income pairs. Suppose we like to use a regression model <span class="math inline">\(y = f(x) + \epsilon\)</span> to describe the relationship between income and education.</li>
-<li>And the *<span style="color:navy">Blue</span>** curve on the right shows the true underlying relationship between income and years of education, which is the function <span class="math inline">\(f\)</span> in our regression model.</li>
-<li>And each <strong>Black</strong> vertical line indicates an error associated with each observation.</li>
-<li>So again, each red dot or observation is the value of the function <span class="math inline">\(f(x)\)</span> plus some random error with its magnitude shown in a black vertical line.</li>
-<li>Again, in regression, we assume years of education is fixed. It is income level that varies around the function <span class="math inline">\(f\)</span>.</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section id="how-to-estimate-f" class="slide level2"><h2>How to Estimate <span class="math inline">\(f\)</span>?</h2>
-<ul>
-<li>Use <strong>training data</strong> <span class="math inline">\(\mathcal{D} = \{ (x_i, y_i) \}_{i=1}^n\)</span> (<span class="red"><em>E</em></span>) to <em>train</em> or teach our model to learn <span class="math inline">\(f\)</span> (<span class="red"><em>T</em></span>).</li>
-<li>Use <strong>test data</strong> <span class="math inline">\(\mathcal{D}_{test} = \{ (x_j, y_j) \}_{j=1}^m\)</span> (<span class="red"><em>E</em></span>) to <em>test</em> or evaluate how well the model makes inference or prediction (<span class="red"><em>P</em></span>).</li>
-</ul>
-<div class="fragment">
-<ul>
-<li>Models are either <strong>parametric</strong> or <strong>nonparametric</strong>.</li>
-</ul>
+<div id="refits" class="ml-demo">
+<p>Compare degrees 1, 2 and 9 on paired training samples. The thick curve averages fitted values at each input. The dashed curve is the true mean.</p>
 </div>
-<div class="fragment">
-<ul>
-<li>
-<strong>Parametric</strong> methods involve a two-step model-based approach:
-<ul>
-<li>1️⃣ Make an assumption about the shape of <span class="math inline">\(f\)</span>, e.g.&nbsp;linear regression <span class="math display">\[ f(X) = \beta_0 + \beta_1X_1 + \beta_2X_2 + \dots + \beta_pX_p \]</span>
-</li>
-<li>2️⃣ Use <span class="math inline">\(\mathcal{D}\)</span> to train the model, e.g., learn the parameters <span class="math inline">\(\beta_j, j = 0, \dots, p\)</span> using least squares.</li>
-</ul>
-</li>
-</ul>
-</div>
-<div class="fragment">
-<ul>
-<li>
-<strong>Nonparametric</strong> methods <em>do not</em> make assumptions about the shape of <span class="math inline">\(f\)</span>.
-<ul>
-<li>Seek an estimate of <span class="math inline">\(f\)</span> that gets close to the data points without being too rough or wiggly.</li>
-</ul>
-</li>
-</ul>
-</div>
-</section><section id="parametric-vs.-nonparametric-models" class="slide level2"><h2>Parametric vs.&nbsp;Nonparametric Models</h2>
+</section><section id="darts" class="slide level2"><h2>Bias and Variance</h2>
 <div class="columns">
-<div class="column">
-<div class="center">
-<p><strong>Parametric</strong> (Linear regression)</p>
-</div>
-<div class="cell" data-layout-align="center">
+<div class="column" style="width:55%;">
+<div class="bv-layers">
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/03-bias-var/bias_var_dart.png&quot;)">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/03-bias-var/unnamed-chunk-18-1.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+<figure><p><img data-src="./images/03-bias-var/bias_var_dart.png" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="On the left, darts cluster away from the target. On the right, darts scatter around the target."></p>
 </figure>
 </div>
 </div>
 </div>
-</div><div class="column">
-<div class="center">
-<p><strong>Nonparametric</strong> (LOESS)</p>
-</div>
-<div class="cell" data-layout-align="center">
+<div class="fragment bv-good">
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/03-bias-var/bias_var_dart_good.png&quot;)">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="images/03-bias-var/unnamed-chunk-19-1.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+<figure><p><img data-src="./images/03-bias-var/bias_var_dart_good.png" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Darts land close to one another near the center of the target."></p>
 </figure>
 </div>
 </div>
 </div>
+<p><strong>A good balance</strong></p>
+</div>
+</div>
+</div><div class="column" style="width:45%;">
+<p>The target is <span class="math inline">\(f(x_0)\)</span>. Each dart is a <strong>prediction at the same input</strong> after training on a new sample.</p>
+<ul>
+<li>
+<strong>Bias</strong> is the mean prediction minus the target.</li>
+<li>
+<strong>Variance</strong> measures the spread of predictions around their own mean.</li>
+</ul>
 </div></div>
-</section></section><section><section id="model-accuracy" class="title-slide slide level1 center" data-background-color="#A7D5E8"><h1>Model Accuracy</h1>
+<div class="question">
+<p>Can a method be unbiased and still predict poorly? Where would the quadratic fit land?</p>
+</div>
+</section><section id="repeat" class="slide level2"><h2>One Input, Many Training Samples</h2>
+<p>Take a vertical slice through each set of curves. Each dot is one fitted value.</p>
+<div id="sampling" class="ml-demo">
+<p>Collect predictions for 1, 10 or 100 independent training samples at the same input.</p>
+</div>
+</section><section id="mean" class="slide level2"><h2>Estimating the Mean Response</h2>
+<p>At <span class="math inline">\(x_0=0\)</span>, the line has bias <span class="math inline">\(E_{\mathcal D}[\hat f_{\mathcal D}(0)] - f(0) \approx 1.917 - 3 = -1.083\)</span>.</p>
 
-</section><section id="no-free-lunch" class="slide level2"><h2>No Free Lunch</h2>
-<ul>
-<li>
-<span class="green"><em>There is no free lunch in machine learning</em></span>: <strong>no one method dominates all others over all possible data sets.</strong>
-</li>
-</ul>
-<blockquote>
-<p>All models are wrong, but some are useful. – George Box (1919-2013)</p>
-</blockquote>
+<img data-src="./images/03-bias-var/bias-spread.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:80.0%" alt="The line's predictions center on 1.917 with standard deviation 0.20. The signed bias is minus 1.083."><div class="fragment">
+<p><span class="math display">\[E_{\mathcal D}\!\left[(\hat f_{\mathcal D}(x_0)-f(x_0))^2\right]
+=\underbrace{\mathrm{Bias}^2}_{\text{location}}+\underbrace{\mathrm{Variance}}_{\text{spread}}\]</span></p>
+</div>
+</section><section id="new-y" class="slide level2"><h2>Predicting a New Response</h2>
+<p>Fix the same input. A new observation brings its <strong>own noise</strong>.</p>
+<p><span class="math display">\[Y_0=f(x_0)+\epsilon_0\]</span></p>
 <div class="fragment">
-<ul>
-<li><p>For any given training data, decide which method (model &amp; algorithm) produces the best results.</p></li>
-<li><p>Selecting the best approach is one of the most challenging parts of machine learning.</p></li>
-<li><p>Need some way to measure how well its predictions actually match the training/test data.</p></li>
-</ul>
-</div>
-<div class="fragment">
-<ul>
-<li>For numeric <span class="math inline">\(y\)</span>: mean square error (MSE) for <span class="math inline">\(y\)</span> with <span class="math inline">\(\hat{f}\)</span>, the estimate of <span class="math inline">\(f\)</span>: <span class="math display">\[\text{MSE}_{\texttt{Tr}}(y) = \frac{1}{n} \sum_{i=1}^n (y_i - \hat{f}(x_i))^2, \quad \quad \text{MSE}_{\texttt{Te}}(y) = \frac{1}{m} \sum_{j=1}^m (y_j - \hat{f}(x_j))^2\]</span>
-</li>
-</ul>
-</div>
-<div class="fragment">
-<div class="question">
-<p>Are <span class="math inline">\(\text{MSE}_{\texttt{Tr}}\)</span> and <span class="math inline">\(\text{MSE}_{\texttt{Te}}\)</span> the same? When to use which?</p>
-</div>
-<aside class="notes"><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</div>
-</section><section id="mean-square-error" class="slide level2"><h2>Mean Square Error</h2>
-<ul>
-<li>
-<span class="math inline">\(\text{MSE}_{\texttt{Tr}}\)</span> measures how much <span class="math inline">\(\hat{f}(x_i)\)</span> is close to the training data <span class="math inline">\(y_i\)</span> (<strong>goodness of fit</strong>). <span class="fragment">However, most of the time</span>
-</li>
-</ul>
-<div class="fragment">
-<ul>
-<li>We do not care how well the method works on the training data.</li>
-</ul>
-</div>
-<div class="fragment">
-<ul>
-<li>We are interested in <em>the <strong>predictive accuracy</strong> when we apply our method to previously unseen test data</em>.</li>
-</ul>
-<!-- - We are not interested in whether $\hat{f}(x_i)\approx y_i$. --><ul>
-<li>We want to know whether <span class="math inline">\(\hat{f}(x_j)\)</span> is (approximately) equal to <span class="math inline">\(y_j\)</span>, where <span class="math inline">\((x_j, y_j)\)</span> is previously unseen or a test data point not used in training our model.</li>
-</ul>
-</div>
-<div class="fragment">
-<div class="question">
-<p><span class="math inline">\(\text{MSE}_{\texttt{Tr}}\)</span> or <span class="math inline">\(\text{MSE}_{\texttt{Te}}\)</span> is smaller?</p>
-</div>
-</div>
-<div class="fragment">
-<ul>
-<li>
-<span class="math inline">\(\text{MSE}_{\texttt{Tr}} &lt; \text{MSE}_{\texttt{Te}}\)</span>.</li>
-</ul>
-<aside class="notes"><ul>
-<li>TO DO: Provide an EXAMPLE of why training error is smaller</li>
-<li>Most statistical learning methods either directly or indirectly seek to minimize the training MSE.</li>
-<li>Training data are the information we have and probably only have. Without other constraints or information about how we train the model, we tend to make use of all possible information in the training data to train our model.</li>
-<li>We want to know whether <span class="math inline">\(\hat{f}(x_j)\)</span> is (approximately) equal to <span class="math inline">\(y_j\)</span>, where <span class="math inline">\((x_j, y_j)\)</span> is a <strong>previously unseen test observation not used to train the model.</strong>
-</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</div>
-</section><section id="model-complexityflexibility" class="slide level2"><h2>Model Complexity/Flexibility</h2>
-<ul>
-<li><p>A more complex model produces a more flexible or wiggly regression curve <span class="math inline">\(\hat{f}(x)\)</span> that matches the training data better.</p></li>
-<li>
-<p><span class="math inline">\(y = \beta_0+ \beta_1x + \beta_2x^2 + \cdots + \beta_{10}x^{10} + \epsilon\)</span> is more complex than <span class="math inline">\(y = \beta_0+ \beta_1x + \epsilon\)</span></p>
-<!-- + $\text{MSE}_{\texttt{Tr}}$ is decreasing with the model complexity. -->
-</li>
-</ul>
-<div class="fragment">
-<blockquote>
-<p><strong>Overfitting</strong>: A too complex model fits the training data <em>extremely well and too hard</em>, picking up some patterns and variations simply caused by random noises that are <strong>not</strong> the properties of the true <span class="math inline">\(f\)</span>, and <strong>not</strong> existed in the any unseen test data. <!-- + $\text{MSE}_{\texttt{Tr}}$ is tiny. --> <!-- + $\text{MSE}_{\texttt{Te}}$ is big. --></p>
-</blockquote>
-</div>
-<div class="fragment">
-<blockquote>
-<p><strong>Underfitting</strong>: A model that is too simple to capture complex patterns or shapes of the true <span class="math inline">\(f(x)\)</span>. The estimate <span class="math inline">\(\hat{f}(x)\)</span> is rigid and far away from data. <!-- + $\text{MSE}_{\texttt{Tr}}$ is big. --> <!-- + $\text{MSE}_{\texttt{Te}}$ is big.  --></p>
-</blockquote>
-</div>
-</section><section id="section-2" class="slide level2"><h2></h2>
-
-<img data-src="./images/03-bias-var/fitting.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><div class="fragment">
-<div class="question">
-<p>How <span class="math inline">\(\text{MSE}_{\texttt{Tr}}\)</span> and <span class="math inline">\(\text{MSE}_{\texttt{Te}}\)</span> change with model complexity?</p>
-</div>
-<aside class="notes"><ul>
-<li>
-</li></ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</div>
-</section><section id="model-complexityflexibility-and-mse" class="slide level2"><h2>Model Complexity/Flexibility and MSE</h2>
-<div class="question">
-<p>It’s common that no test data are available. Can we select a model that minimize <span class="math inline">\(\text{MSE}_{\texttt{Tr}}\)</span>, since the training data and test data appear to be closed related?</p>
-</div>
-<div class="fragment">
-<div class="columns">
-<div class="column" style="width:30%;">
-<ul>
-<li><p><span style="color:brown"><strong>Orange:</strong></span> Under fit</p></li>
-<li><p><span style="color:green"><strong>Green:</strong></span> Over fit</p></li>
-<li><p><span style="color:blue"><strong>Blue:</strong></span> Best fit</p></li>
-<li><p><span class="math inline">\(\color{darkgray}{\text{MSE}_{\texttt{Tr}}}\)</span> is decreasing with the complexity.</p></li>
-<li><p><span class="math inline">\(\color{red}{\text{MSE}_{\texttt{Te}}}\)</span> is <strong>U-shaped</strong>: goes down then up with the complexity.</p></li>
-</ul>
 <table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead><tr class="header">
-<th>MSE</th>
-<th>Overfit</th>
-<th>Underfit</th>
+<th style="text-align: left;">What we predict</th>
+<th style="text-align: left;">Expected squared error at <span class="math inline">\(x_0\)</span>
+</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td>Train</td>
-<td>tiny</td>
-<td>big</td>
+<td style="text-align: left;">The mean <span class="math inline">\(f(x_0)\)</span>
+</td>
+<td style="text-align: left;">
+<span class="bv-bias">Bias²</span> + <span class="bv-var">Variance</span>
+</td>
 </tr>
 <tr class="even">
-<td>Test</td>
-<td>big</td>
-<td>big</td>
+<td style="text-align: left;">A new <span class="math inline">\(Y_0\)</span>
+</td>
+<td style="text-align: left;">
+<span class="bv-bias">Bias²</span> + <span class="bv-var">Variance</span> + <strong>Noise variance</strong>
+</td>
 </tr>
 </tbody>
 </table>
-</div><div class="column" style="width:70%;">
-<div class="cell" data-layout-align="center">
+<p>Average over training samples. The fresh error has mean zero and is independent of the fit at this input.</p>
+</div>
+<div class="fragment">
+<div class="question">
+<p>If we knew <span class="math inline">\(f(x_0)\)</span> exactly and the noise SD were 2, what MSE would remain for a new <span class="math inline">\(Y_0\)</span>?</p>
+</div>
+</div>
+</section><section id="hand" class="slide level2"><h2>A Calculation by Hand</h2>
+<p>In a separate toy example, four equally likely training samples give these predictions at the same input.</p>
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Training sample</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">D</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td style="text-align: left;">Prediction</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+</tr></tbody>
+</table>
+<p>The true mean is <strong>3</strong>. The noise variance is <strong>1</strong>.</p>
+<div class="your-turn">
+<p>Find the mean prediction, signed bias and variance. Then compute the expected MSE for the mean and for a fresh response.</p>
+</div>
+<div class="fragment">
+<div class="takeaway">
+<p>The four outcomes form the entire distribution in this example. Give each one weight <span class="math inline">\(1/4\)</span>.</p>
+</div>
+</div>
+</section><section id="parts" class="slide level2"><h2>Where Does the Error Come From?</h2>
+<p>Back to the polynomial experiment. Compare <strong>expected test MSE at the center</strong>.</p>
+
+<img data-src="./images/03-bias-var/point-risk.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:87.0%" alt="Bias squared, variance and noise at x zero give totals 2.214, 1.090 and 1.248 for degrees 1, 2 and 9."><div class="question">
+<p>Degrees 2 and 9 are both unbiased here. Why does degree 2 predict better on average?</p>
+</div>
+</section><section id="grid" class="slide level2"><h2>From One Input to the Whole Grid</h2>
+<p>Average over all <strong>25 inputs</strong>, giving each the same weight. The new responses have independent noise with variance 1.</p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">Degree</th>
+<th style="text-align: right;">Bias²</th>
+<th style="text-align: right;">Variance</th>
+<th style="text-align: right;">Noise</th>
+<th style="text-align: right;">Expected train MSE</th>
+<th style="text-align: right;">Expected test MSE</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="bv-one"><strong>1</strong></span></td>
+<td style="text-align: right;">0.934</td>
+<td style="text-align: right;">0.080</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.854</td>
+<td style="text-align: right;">2.014</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="bv-two"><strong>2</strong></span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.120</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.880</td>
+<td style="text-align: right;"><strong>1.120</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="bv-nine"><strong>9</strong></span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.400</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>0.600</strong></td>
+<td style="text-align: right;">1.400</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<div class="question">
+<p>Going from degree 2 to 9 saves 0.280 on training MSE. What happens to bias, variance and test MSE?</p>
+</div>
+<div class="source-line">
+<p>Exact expectations under the simulation model, rounded to three decimals. Bias² is averaged after squaring at each input.</p>
+</div>
+</div>
+</section><section id="balance" class="slide level2"><h2>Underfitting, Overfitting and the Tradeoff</h2>
+<div class="columns">
+<div class="column" style="width:53%;">
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/03-bias-var/Bias_and_variance_contributing_to_total_error.svg&quot;)">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="./images/03-bias-var/2_9.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
-</figure>
+<figure><p><img data-src="./images/03-bias-var/Bias_and_variance_contributing_to_total_error.svg" style="width:99.0%" alt="Schematic showing decreasing squared bias, increasing variance and a minimum of total error at intermediate complexity."></p>
+<figcaption>Source: Bigbossfarin, Wikimedia Commons</figcaption></figure>
 </div>
 </div>
 </div>
+</div><div class="column" style="width:47%;">
+<p>Typical patterns as flexibility increases</p>
+<p><span class="bv-one"><strong>Underfitting</strong></span><br>
+High bias and low variance</p>
+<p><span class="bv-two"><strong>A good balance</strong></span><br>
+Lowest expected test MSE</p>
+<p><span class="bv-nine"><strong>Overfitting</strong></span><br>
+Low bias and high variance</p>
 </div></div>
-<aside class="notes"><ul>
-<li><em>No! There is no guarantee that the method with the lowest <span class="math inline">\(\text{MSE}_{\texttt{Tr}}\)</span> will also have the lowest <span class="math inline">\(\text{MSE}_{\texttt{Te}}\)</span>.</em></li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</div>
-</section><section id="bias-variance-tradeoff" class="slide level2"><h2><a href="https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff">Bias-Variance Tradeoff</a></h2>
-<p>Given any new input <span class="math inline">\(x_0\)</span>,</p>
-<div class="midi">
-<p><span class="math display">\[\text{MSE}_{\hat{f}} = E\left[\left(\hat{f}(x_0) - f(x_0)\right)^2\right] = \left[\text{Bias}\left(\hat{f}(x_0) \right)\right]^2 + \text{Var}\left(\hat{f}(x_0)\right)\]</span></p>
-<p>where <span class="math inline">\(\text{Bias}\left(\hat{f}(x_0) \right) = E\left[ \hat{f}(x_0)\right] - f(x_0)\)</span>.</p>
-</div>
-<div class="callout callout-warning callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Warning</strong></p>
-</div>
-<div class="callout-content">
-<p><span class="math inline">\(\hat{f}(x_0)\)</span> is a random variable! Why?</p>
+<div class="fragment">
+<div class="question">
+<p>Do squared bias and variance need to be equal at the best degree?</p>
 </div>
 </div>
+</section><section id="risk" class="slide level2"><h2>No Free Lunch</h2>
+<p>Does the same degree win for a straight line, a parabola and a sine curve?</p>
+<div id="compare" class="ml-demo">
+<p>Compare expected training and test MSE for a linear, quadratic or sinusoidal mean function.</p>
+</div>
+</section><section id="more" class="slide level2"><h2>More Data or Less Noise?</h2>
+<p>Consider degree 9 with a quadratic truth. It can represent the true curve, so its bias is zero.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">Experiment</th>
+<th style="text-align: right;">Training size</th>
+<th style="text-align: right;">Noise SD</th>
+<th style="text-align: right;">Average variance</th>
+<th style="text-align: right;">Expected test MSE</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Original</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.400</td>
+<td style="text-align: right;">1.400</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">More observations</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.099</td>
+<td style="text-align: right;">1.099</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Quieter measurements</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.100</td>
+<td style="text-align: right;">0.350</td>
+</tr>
+</tbody>
+</table>
+<div class="question">
+<p>The last two rows have nearly identical fitting variance. What explains the difference in test MSE?</p>
 </div>
 <div class="fragment">
-<div class="midi">
-<p>The <strong>expected test MSE</strong> of <span class="math inline">\(y_0\)</span> at <span class="math inline">\(x_0\)</span> is <span class="math display">\[\text{MSE}_{y_0} = E\left[\left(y_0 - \hat{f}(x_0)\right)^2\right] = \text{MSE}_{\hat{f}} + \text{Var}(\epsilon)\]</span></p>
-</div>
-<div class="callout callout-note callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Note</strong></p>
-</div>
-<div class="callout-content">
-<div style="font-size: 1em;">
-<p>We never know the <em>true</em> expected test MSE, and prefer the model with the smallest expected test MSE estimate.</p>
+<div class="takeaway">
+<p>More observations stabilize the fitted curve. Quieter measurements also lower the noise in each future response.</p>
 </div>
 </div>
+</section><section id="explore" class="slide level2"><h2>
+<span class="pink">Lab:</span> Change One Thing at a Time</h2>
+<p>Open the <a href="interactives/bias-variance-lab.html" target="_blank">Bias–Variance Lab</a>. Select <strong>Compare risk</strong> and <strong>Sinusoidal</strong>.</p>
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Run</th>
+<th style="text-align: right;">Observations</th>
+<th style="text-align: right;">Noise SD</th>
+<th style="text-align: left;">Record</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Degree with lowest expected test MSE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">What changed when noise doubled?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">What changed when data increased?</td>
+</tr>
+</tbody>
+</table>
+<div class="lab">
+<p>For <span class="math inline">\(f(x)=2+1.5\sin(2\pi x)\)</span>, predict the winning degree among 1–9 before changing each setting. Explain each switch using bias and variance.</p>
 </div>
-</div>
-<aside class="notes"><ul>
-<li>MSE can be decomposed into two effects/measures</li>
-<li>MSE is a combination of two performance measures.</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</div>
-</section><section id="bias-variance-tradeoff-and-model-complexity" class="slide level2"><h2>Bias-Variance Tradeoff and Model Complexity</h2>
-<p><span class="math display">\[\text{MSE}_{\hat{f}} = \left[\text{Bias}\left(\hat{f}(x_0) \right)\right]^2 + \text{Var}\left(\hat{f}(x_0)\right)\]</span></p>
-<div class="center">
-<p><span class="r-fit-text" style="color: blue;"><strong>Overfitting</strong>: <strong>Low bias and High variance</strong></span></p>
-<p><span class="r-fit-text"><strong>Underfitting</strong>: <strong>High bias and Low variance</strong></span></p>
-</div>
-</section></section><section id="section-3" class="title-slide slide level1 center" data-background-color="#447099" data-background-image="images/03-bias-var/bias_var_dart.png" data-background-size="contain"><h1></h1>
+</section><section id="choose" class="slide level2"><h2>How Do We Choose a Model?</h2>
+<p>In the lab we knew <span class="math inline">\(f\)</span>. For real income data we observe only a sample.</p>
 <div class="fragment">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="./images/03-bias-var/bias_var_dart_good.png" class="quarto-figure quarto-figure-center" style="width:50.0%"></p>
-</figure>
+<ol type="1">
+<li>
+<strong>Train</strong> competing methods on the same training cases.</li>
+<li>
+<strong>Validate</strong> on other cases to choose flexibility. Cross-validation can reuse the training sample in folds.</li>
+<li>
+<strong>Test</strong> the chosen procedure on untouched cases that represent the intended prediction task.</li>
+</ol>
+</div>
+<div class="fragment">
+<div class="question">
+<p>You tried nine degrees, chose the lowest test MSE and reported that same score. What role did the test data actually play?</p>
 </div>
 </div>
+</section><section id="classify" class="slide level2"><h2>Assessing Classification Accuracy</h2>
+<p>For a categorical response, the <strong>test error rate</strong> is the fraction of incorrect labels on new cases.</p>
+<p>Suppose comparable days have a 70% chance of <em>Open</em> and a 30% chance of <em>Closed</em>. Every wrong label costs the same.</p>
+<div class="question">
+<p>Which label minimizes the probability of error? How often will this rule still be wrong?</p>
 </div>
-<aside class="notes"><ul>
-<li>Underfitting: On average, the estimate is far way from the truth. All estimates are close to each other.</li>
-<li>Overfitting: On average, the estimate is close to the truth. But estimates are far away from each other, leading to unstable and imprecise result.</li>
-<li>What we want is an estimate that balance the bias and variance, having the smallest test MSE.</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<div class="fragment">
+<div class="takeaway">
+<p>The Bayes classifier chooses the most probable class. With 0–1 loss we cannot simply add the three regression MSE terms.</p>
 </div>
-</section><section><section id="section-4" class="title-slide slide level1 center" data-background-color="#FFFFFF" data-background-image="https://upload.wikimedia.org/wikipedia/commons/9/9f/Bias_and_variance_contributing_to_total_error.svg" data-background-size="contain"><h1></h1>
-<aside class="notes"><p>Because bias and variance size change with model complexity or flexibility, choosing a model that balances bias and variance, or leads to the smallest MSE, is equivalent to choosing a model with just right complexity.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section id="lab-bias-variance-tradeoff" class="slide level2"><h2>
-<span class="pink">Lab:</span> Bias-Variance Tradeoff</h2>
-<ul>
-<li><p><em>Model 1</em>: Under-fitting <span class="math inline">\(y = \beta_0+\beta_1x+\epsilon\)</span></p></li>
-<li><p><span class="green"><em>Model 2</em>: Right-fitting</span> <span class="math inline">\(y = \beta_0+\beta_1x+ \beta_2x^2 + \epsilon\)</span></p></li>
-<li><p><span class="blue"><em>Model 3</em>: Over-fitting</span> <span class="math inline">\(y = \beta_0+\beta_1x+ \beta_2x^2 + \cdots + \beta_9x^9 + \epsilon\)</span></p></li>
-<li><p>To see expectation/bias and variance, we need replicates of training data.</p></li>
-</ul>
+</div>
+</section><section id="knn" class="slide level2"><h2>Flexibility in K-Nearest Neighbors</h2>
+<p>Classify the new case at <span class="math inline">\(x=0\)</span> using a majority vote among the <span class="math inline">\(K\)</span> closest training cases.</p>
 
-<img data-src="./images/03-bias-var/mse-data.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section></section><section id="section-5" class="title-slide slide level1 center" data-background-color="#FFFFFF" data-background-image="images/03-bias-var/mse-var.png" data-background-size="contain"><h1></h1>
-
-</section><section id="section-6" class="title-slide slide level1 center" data-background-color="#FFFFFF" data-background-image="images/03-bias-var/mse-bias.png" data-background-size="contain"><h1></h1>
-
-</section><section id="section-7" class="title-slide slide level1 center" data-background-color="#FFFFFF" data-background-image="images/03-bias-var/mse.png" data-background-size="contain"><h1></h1>
-<aside class="notes"><p>Mean test error rate</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<img data-src="./images/03-bias-var/knn-vote.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:88.0%" alt="The closest case is Closed. Three of the nearest five are Open, and two are Closed."><div class="question">
+<p>What labels do <span class="math inline">\(K=1\)</span> and <span class="math inline">\(K=5\)</span> predict? If the closest label flips, which prediction changes?</p>
+</div>
+<div class="fragment">
+<p>Smaller neighborhoods can adapt to finer patterns. Larger neighborhoods average more labels.</p>
+</div>
+</section><section id="exit" class="slide level2"><h2>Your Turn · Forecasting Demand</h2>
+<p>A planner compares two methods for the same hour. Both face independent future noise with variance <strong>1</strong>.</p>
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: right;">Signed bias</th>
+<th style="text-align: right;">Variance</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">0.10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.45</td>
+</tr>
+</tbody>
+</table>
+<div class="your-turn">
+<p>Which forecast minimizes expected squared error for a new response? Show your calculation. If A’s bias falls to 0.40 and everything else stays fixed, would you switch?</p>
+</div>
+<div class="fragment">
+<div class="takeaway">
+<p>Choose the method that best predicts new cases. Explain what it gains and what it gives up.</p>
+</div>
+<style>
+.reveal .slides section.slide.level2 {font-weight:400;text-align:left}
+.reveal .slides section.slide.level2 strong{font-weight:700}
+.reveal .slides .slide.level2 :is(.question,.your-turn,.lab){font-weight:400;padding:2px 23px}
+.reveal .slides .slide.level2 :is(.question,.your-turn,.lab) p{margin:.46em 0}
+.reveal .slides .slide.level2 :is(.your-turn,.lab){padding-top:12px}
+.reveal .slides .slide.level2 .your-turn:before{font-size:1em;color:#765100}
+.reveal .slides .slide.level2 .lab:before{font-size:1em;color:#003366}
+.reveal .slides .source-line,.reveal .slides .slide.level2 figcaption,.reveal .slides .slide.level2 p.caption{font-size:25px;color:#515963;text-align:center;font-weight:400;line-height:1.3;margin:10px auto 12px}
+.reveal .slides .source-line p{margin:0}
+.reveal .slides .level2 .takeaway{margin:26px 0 0;border-left:5px solid #036;padding:1px 23px;background:#edf3f5;font-size:.93em}
+.reveal .slides .level2 .takeaway p{margin:14px 0}
+.reveal .slides .level2 table{width:98%;font-variant-numeric:tabular-nums;margin:34px auto;font-size:.96em}
+.reveal .slides .level2 table tr>*{vertical-align:middle;padding:18px 21px;box-sizing:border-box}
+.reveal .slides .level2 table col{width:auto!important}
+.reveal .slides .level2 table th{font-weight:600}
+.reveal .slides #grid table{font-size:.90em}
+.reveal .slides #grid table td:nth-child(5),.reveal .slides #grid table td:nth-child(6){background:#eef4f7}
+.reveal .slides #grid table td strong{color:#003366}
+.reveal .slides .bv-bias{color:#A04708;font-weight:600}
+.reveal .slides .bv-var{color:#305CC6;font-weight:600}
+.reveal .slides .level2 .column{box-sizing:border-box;padding:0 15px}
+.reveal .slides .level2 .columns{align-items:center}
+.reveal .slides .level2 .column:first-child{padding-left:0}
+.reveal .slides .level2 .column:last-child{padding-right:0}
+.reveal .slides #supervised .column,.reveal .slides #estimate .column{text-align:center}
+.reveal .slides .level2 .cell,.reveal .slides .level2 figure,.reveal .slides .level2 .quarto-figure {margin:10px 0}
+.reveal .slides .level2 .cell img {margin:0 auto;display:block}
+.reveal .slides #movie .movie-holder{text-align:center;margin:0 auto}
+.reveal .slides #movie .movie-holder :is(p,figure){margin:0;line-height:0}
+.reveal .slides #movie video{width:1160px;height:652.5px;max-width:100%;max-height:unset;margin:0 auto;object-fit:contain;display:block}
+.reveal .slides #movie .movie-holder figcaption{display:none}
+.reveal .slides .level2 .ml-demo{margin:12px 0;line-height:1.25;font-variant-numeric:tabular-nums;color:#18344f}
+.reveal .ml-demo .bar{display:flex;align-items:center;gap:15px;margin:0 0 12px}
+.reveal .ml-demo button{font:600 32px/1.25 'Open Sans',sans-serif;border-radius:6px;border:2px solid #003366;background:#fff;color:#003366;cursor:pointer;padding:10px 24px;min-height:64px}
+.reveal .ml-demo .bar button:first-child{margin-left:0}
+.reveal .ml-demo .bar .active,.reveal .ml-demo .bar button[aria-pressed=true]{background:#003366;color:#fff}
+.reveal .ml-demo .bar button:hover:not(:disabled){box-shadow:0 0 0 3px #cedaea}
+.reveal .ml-demo .bar button:focus-visible{outline:5px solid #c58500;outline-offset:4px}
+.reveal .ml-demo .bar .reset{margin-left:auto;border-color:#8297ab}
+.reveal .ml-demo .bar .space{margin-left:30px}
+.reveal .ml-demo .bar button:disabled{background:#eef1f4;border-color:#adbaca;color:#5a6677;cursor:default}
+.reveal .ml-demo .bar .sep{width:2px;height:51px;background:#b9c9d4;margin:0 10px}
+.reveal .ml-demo .graphic svg{width:100%;height:auto;max-width:100%;max-height:none;display:block;margin:0;font-family:'Open Sans',sans-serif}
+.reveal .slides .ml-demo .outcome{padding:14px 22px;font-size:33px;background:#e3eef2;border-left:5px solid #003366;margin-top:9px;line-height:1.3}
+.reveal .slides #lab>p,.reveal .slides #risk>p,.reveal .slides #repeat>p{margin:18px 0 24px}
+@media(prefers-reduced-motion:reduce){.reveal .slides .ml-demo *,.reveal .slides .fragment{transition:none!important}}
+.reveal .slides .bv-layers{position:relative}
+.reveal .slides .bv-layers :is(.cell,.cell-output-display,.quarto-figure,p,figure){margin:0}
+.reveal .slides .bv-layers .bv-over{position:absolute;inset:0;background:#fff}
+.reveal .slides .bv-layers .bv-good{position:absolute;left:31.5%;width:37%;top:19%;box-shadow:0 6px 25px #0005;background:#fff;padding:8px 8px 11px;box-sizing:border-box;text-align:center;color:#08796c;font-size:32px}
+.reveal .slides .bv-good p:last-child{margin-top:3px}
+.reveal .slides .bv-one{color:#a14907}
+.reveal .slides .bv-two{color:#08796c}
+.reveal .slides .bv-nine{color:#315dee}
+.reveal .slides #balance .column:last-child p {margin:0 0 23px}
+.reveal .slides #balance .column:last-child p:first-child {font-size:33px;color:#4c5e70}
+.reveal .slides #balance .column:last-child strong{font-size:1.17em}
+.reveal .slides #balance .column:last-child{padding-left:55px}
+.reveal .slides #curves .bv-models .column{font-size:34px;text-align:center;padding:0}
+.reveal .slides #curves .bv-models p{margin:14px 0 20px}
+.reveal .slides #refits .bar{margin:12px 0 10px;gap:13px}
+.reveal .slides #refits button{padding:10px 21px}
+.reveal .slides #refits .outcome {font-size:32px}
+.reveal .slides #refits .chart-key{font-size:31px;display:flex;align-items:center;gap:15px}
+.reveal .slides #refits .chart-key i{height:0;width:47px;border-top:7px solid #415574;display:inline-block}
+.reveal .slides #refits .chart-key.dash i{border-top:5px dashed #142739}
+.reveal .slides #compare .bar {gap:13px}
+.reveal .slides #compare button{padding:10px 19px}
+.reveal .slides #grid td:first-child strong{color:inherit}
+</style>
+<script>
+(()=>{
+// Independent responses on a fixed, equally spaced grid. One seeded stream per sample.
+const navy='#003366',ink='#22374f',grey='#597088',wire='#d1dce6',amber='#B45309',teal='#08796C',blue='#315DEE',biasC='#BB591C',varC='#305CC6',noiseC='#8796A9';
+const cols=[amber,teal,blue],ds=[1,2,9];
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)), sum=a=>a.reduce((s,x)=>s+x,0),mean=a=>sum(a)/a.length, dot=(a,b)=>sum(a.map((x,i)=>x*b[i])),sq=x=>x*x;
+function normals(n,k) {
+ let a=6250+k;
+ function rng() {
+  a=(a+0x6D2B79F5)|0;let t=a;
+  t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61);
+  return ((t^(t>>>14))>>>0)/4294967296;
+ }
+ return seq(n,()=>Math.sqrt(-2*Math.log(1-rng()))*Math.cos(2*Math.PI*rng()));
+}
+function model(n=25,truth='Quadratic',s=1) {
+ const x=seq(n,i=>2*i/(n-1)-1),f=u=>truth==='Linear'?2+1.5*u:truth==='Sinusoidal'?2+1.5*Math.sin(2*Math.PI*u):3-3*u*u,mu=x.map(f);
+ // Orthonormalize on the observation grid. Apply the identical operations to the dense drawing grid.
+ const g=seq(361,i=>2*i/360-1), Q=[],G=[];
+ for(let j=0;j<=9;++j) {
+  let v=x.map(u=>u**j),w=g.map(u=>u**j);
+  for(let pass=0;pass<2;pass++) for(let k=0;k<j;++k) {
+   let a=dot(v,Q[k]);v=v.map((z,i)=>z-a*Q[k][i]);w=w.map((z,i)=>z-a*G[k][i]);
+  }
+  let len=Math.sqrt(dot(v,v));Q.push(v.map(z=>z/len));G.push(w.map(z=>z/len));
+ }
+ const sample=k=>normals(n,k).map((v,i)=>mu[i]+s*v);
+ function fit(y,d,draw=false) {
+   const coef=Q.slice(0,d+1).map(q=>dot(q,y));
+   return seq(draw?g.length:n,i=>sum(coef.map((b,j)=>b*(draw?G:Q)[j][i])));
+ }
+ function risk(d,loc=null) {
+   const m=fit(mu,d),bias=m.map((z,i)=>z-mu[i]), take=v=>loc===null?mean(v):v[loc];
+   const a=take(bias.map(sq)),b=s*s*take(x.map((_,i)=>sum(Q.slice(0,d+1).map(q=>sq(q[i]))))),v=s*s;
+   return {d,b2:a,variance:b,noise:v,total:a+b+v,train:a+v-b,avg:take(m),bias:take(bias),truth:take(mu)};
+ }
+ return {n,x,f,mu,g,sample,fit,risk};
+}
+// Four independent classroom displays. All coordinates are in the 1800 × 1000 Reveal canvas.
+function start(){
+ const fmt=(x,d=3)=>(Math.abs(x)<.5*10**(-d)?0:x).toFixed(d).replace('-','−');
+ const text=(x,y,s,size=31,color=ink,anchor='start',weight=400)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+anchor+'" font-size="'+size+'" font-weight="'+weight+'">'+s+'</text>';
+ const line=(x,y,u,v,c=wire,w=2,d='none')=>'<path d="M'+x+','+y+' L'+u+','+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'" fill="none"/>';
+ const circ=(x,y,r,c,stroke='white',w=1.5,alpha=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+w+'" opacity="'+alpha+'"/>';
+ const path=(x,y,X,Y,c,dash='none',w=6)=>'<polyline points="'+x.map((z,i)=>X(z).toFixed(2)+','+Y(y[i]).toFixed(2)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>';
+ const draw=(svg,buf,label)=>{svg.innerHTML='<svg viewBox="0 0 1740 484" role="img" aria-label="'+label+'">'+buf.join('')+'</svg>'};
+ function make(id){
+  const root=document.getElementById(id);
+  root.innerHTML='<div class="bar"></div><div class="graphic"></div><div class="outcome" aria-live="polite"></div>';
+  const [bar,svg,caption]=root.children;
+  const button=(label,click,c='')=>{let a=document.createElement('button');a.type='button';a.textContent=label;a.className=c;
+   a.addEventListener('click',e=>{e.stopPropagation();click()});bar.append(a);return a};
+  const gap=()=>{let span=document.createElement('span');span.className='sep';bar.append(span)};
+  return {button,svg,caption,gap};
+ }
+ const select=(group,i)=>group.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ const m=model(),y=m.sample(1),fresh=m.sample(501);
+ {
+  const {button,svg,caption,gap}=make('fit-lab');
+  let sel=0,seen=false;
+  const modes=ds.map((d,i)=>button('Degree '+d,()=>{sel=i;paint()}));
+  gap();
+  const answer=button('Reveal new data',()=>{seen=!seen;paint()});
+  button('Reset',()=>{sel=0;seen=false;paint()},'reset');
+  function paint(){
+    select(modes,sel);answer.textContent=seen?'Hide new data':'Reveal new data';
+    const X=x=>530+458*x,Y=z=>312-z*45,x=m.x,buf=[],d=ds[sel],g=m.g;
+    buf.push(circ(81,25,10,grey),text(103,35,'Training cases',29),line(366,25,424,25,cols[sel],6),text(440,35,'Degree '+d,29));
+    if(seen)buf.push(circ(652,25,10,'white',teal,4),text(675,35,'Fresh cases',29),line(882,25,926,25,navy,4,'9 6'),text(940,35,'Truth',29));
+    for(let j of [-2,0,2,4,6])buf.push(line(62,Y(j),997,Y(j),j===0?'#9db1c4':wire),text(46,Y(j)+10,String(j).replace('-','−'),27,grey,'end'));
+    for(let v of [-1,-.5,0,.5,1])buf.push(text(X(v),452,String(v).replace('-','−'),28,grey,'middle'));
+    buf.push(text(6,96,'y',28,ink),text(1020,452,'x',28,ink),line(1067,12,1067,448));
+    if(seen)buf.push(path(g,g.map(m.f),X,Y,navy,'9 9',4));
+    x.forEach((v,i)=>buf.push(circ(X(v),Y(y[i]),9,grey,'white',2)));
+    if(seen)x.forEach((v,i)=>buf.push(circ(X(v),Y(fresh[i]),8.5,'white',teal,4)));
+    buf.push(path(g,m.fit(y,d,true),X,Y,cols[sel]));
+    buf.push(text(1116,55,'Degree',31,ink,'start',650),text(1436,55,'Train MSE',30,ink,'end',650),text(1704,55,'Fresh MSE',30,ink,'end',650));
+    ds.forEach((deg,i)=>{
+     const z=m.fit(y,deg),err=v=>mean(z.map((a,j)=>sq(a-v[j]))),pos=137+77*i;
+     if(i===sel)buf.push('<rect x="1096" y="'+(pos-51)+'" width="632" height="71" fill="#edf3f7"/>');
+     buf.push(line(1116,pos-12,1167,pos-12,cols[i],6),text(1180,pos,deg,35,cols[i],'start',650),text(1436,pos,fmt(err(y)),36,ink,'end'),text(1704,pos,seen?fmt(err(fresh)):'?',36,ink,'end',600));
+    });
+    buf.push(line(1100,324,1716,324),text(1114,382,'25 fixed inputs  ·  Least squares',32,navy,'start',600),text(1114,432,seen?'Fresh y at the same x values.':'One training sample for all three fits.',29,grey));
+    draw(svg,buf,'Polynomial fits. Training errors 2.107, 1.043, 0.672.'+(seen?' Fresh errors 3.272, 1.647, 1.795.':''));
+    caption.textContent=seen?'The simulated mean is f(x) = 3 − 3x² and noise SD is 1. Would a second sample give the same scores?':'Which fit would you choose for a new response? Commit to a degree before revealing the scores.';
+  }
+  paint();
+ }
+ let stopCurves=()=>{};
+ {
+  const {button,svg,caption,gap}=make('refits');
+  const nFits=[1,10,36,100],truth=m.g.map(m.f);
+  let count=10,showMean=false,showTruth=false,timer=0;
+  const samples=seq(100,i=>m.sample(i+1)), paths=ds.map(d=>samples.map(y=>m.fit(y,d,true)));
+  const averages=paths.map(a=>nFits.map(n=>m.g.map((_,j)=>mean(a.slice(0,n).map(f=>f[j])))));
+  const choose=n=>{stopCurves();count=n;if(n===1)showMean=false;paint()};
+  const modes=nFits.map(n=>button(n===1?'1 fit':n+' fits',()=>choose(n)));
+  gap();
+  const avg=button('Mean of fits',()=>{stopCurves();showMean=!showMean;paint()});
+  const target=button('True mean',()=>{stopCurves();showTruth=!showTruth;paint()});
+  gap();
+  const play=button('Play sequence',()=>{
+    if(timer){stopCurves();return}
+    let k=0;
+    const frames=[[1,false,false],[10,false,false],[36,false,false],[36,true,false],[36,true,true],[100,true,true]];
+    const advance=()=>{
+     [count,showMean,showTruth]=frames[k++];
+     if(k<frames.length){timer=setTimeout(advance,1800);play.textContent='Pause'}
+     else stopCurves();
+     paint();
+    };
+    advance();
+  });
+  stopCurves=()=>{if(timer)clearTimeout(timer);timer=0;play.textContent='Play sequence'};
+  button('Reset',()=>{stopCurves();count=10;showMean=false;showTruth=false;paint()},'reset');
+  function paint(){
+   select(modes,nFits.indexOf(count));
+   avg.setAttribute('aria-pressed',showMean);avg.disabled=count===1;
+   target.setAttribute('aria-pressed',showTruth);
+   const buf=[],alt=[],g=m.g;
+   const titles=['Underfitting','Best balance','Overfitting'];
+   ds.forEach((d,i)=>{
+    const left=580*i, X=v=>left+303+231*v, Y=v=>257-40*v, color=cols[i];
+    const label='Degree '+d+(showMean&&showTruth?'  ·  '+titles[i]:'');
+    buf.push(text(left+290,38,label,33,color,'middle',700));
+    for(let v of [-2,0,2,4]){
+     buf.push(line(X(-1)-2,Y(v),X(1)+2,Y(v),v===0?'#adbeca':wire,1.7),text(left+49,Y(v)+9,(''+v).replace('-','−'),26,grey,'end'));
+    }
+    for(let x of [-1,0,1])buf.push(text(X(x),428,(''+x).replace('-','−'),27,grey,'middle'));
+    buf.push(line(X(0),64,X(0),394,'#a5b6c6',1.8,'6 6'));
+    if(i)buf.push(line(left,9,left,423,'#cadae5'));
+    if(count===1)m.x.forEach((v,j)=>buf.push(circ(X(v),Y(samples[0][j]),6,grey,'white',1)));
+    buf.push('<g class="traces" stroke-opacity="'+(count===1?1:count===10?.48:count===36?.26:.14)+'">');
+    for(let k=0;k<count;k++)buf.push(path(g,paths[i][k],X,Y,color,'none',count===1?5:2.8));
+    buf.push('</g>');
+    const avgY=averages[i][nFits.indexOf(count)];
+    if(showMean)buf.push('<g class="empirical">',path(g,avgY,X,Y,'#fff','none',12),path(g,avgY,X,Y,color,'none',9),'</g>');
+    if(showTruth)buf.push('<g class="true-mean">',path(g,truth,X,Y,'#142739','13 9',4.5),'</g>');
+    alt.push(label+(showMean?', average at zero '+fmt(avgY[180]):''));
+   });
+   buf.push(text(8,76,'y',26,grey),text(1734,428,'x',26,grey,'end'));
+   buf.push(line(55,466,122,466,grey,3),text(144,476,count===1?'One sample, three fits':'One fit per sample',29));
+   if(showMean)buf.push(line(585,466,652,466,ink,9),text(670,476,'Average of '+count+' fits',29));
+   if(showTruth)buf.push(line(1151,466,1218,466,'#142739',4.5,'13 9'),text(1232,476,'True mean  f(x) = 3 − 3x²',29));
+   draw(svg,buf,count+' training samples shared across all three degrees. '+alt.join('. ')+(showTruth?'. True mean at zero is 3.':''));
+   caption.textContent=count===1?'All three fits use the same 25 points. What will change when we draw another training sample?':
+     showMean&&showTruth?'The thick curves average the fitted values at each x. Which two track the truth? Which varies more?':
+     showMean?'The thick curve is the pointwise average of the fits. Which averages would you expect to follow the true mean?':
+     showTruth?'The dashed curve is the true mean. Which family of fits misses the peak even across many samples?':
+     'Each panel uses the same '+count+' training samples. Which set of fitted curves spreads out the most?';
+  }
+  paint();
+ }
+ {
+  const {button,svg,caption,gap}=make('sampling');
+  let count=1,loc=12;
+  const counts=[1,10,100],steps=counts.map(n=>button(n+(n===1?' fit':' fits'),()=>{count=n;paint()}));
+  gap();
+  const points=['Center','Edge'].map((name,i)=>button(name,()=>{loc=i?24:12;paint()}));
+  button('Reset',()=>{count=1;loc=12;paint()},'reset');
+  const fits=ds.map(d=>seq(100,j=>m.fit(m.sample(j+1),d)));
+  function paint(){
+   select(steps,counts.indexOf(count));select(points,loc===12?0:1);
+   const buf=[],a=m.mu[loc],X=v=>235+(v+3.5)*130;
+   buf.push(text(20,37,'Degree',30,ink,'start',650),text(X(a),37,'Truth = '+a,31,navy,'middle',700),line(1315,5,1315,438),text(1488,37,'Mean',31,ink,'end',650),text(1712,37,'Variance',31,ink,'end',650));
+   for(let v=-3;v<=4;v++)buf.push(line(X(v),58,X(v),385,wire,1.5),text(X(v),425,String(v).replace('-','−'),26,grey,'middle'));
+   buf.push(line(X(a),53,X(a),383,navy,4,'10 6'));
+   let desc=[];
+   ds.forEach((d,i)=>{
+     let yy=113+110*i,info=m.risk(d,loc),vals=fits[i].slice(0,count).map(f=>f[loc]);
+     buf.push(text(42,yy+10,'d = '+d,36,cols[i],'start',650),line(233,yy,1276,yy,'#afbecb',2));
+     vals.forEach((v,j)=>buf.push(circ(X(v),yy+(j===0?0:((j*13)%17-8)*3.85),count===1?11:6.5,cols[i],'white',1,count===1?1:.77)));
+     buf.push(line(X(info.avg),yy-43,X(info.avg),yy+43,cols[i],5),text(1488,yy+11,fmt(info.avg),34,ink,'end'),text(1712,yy+11,fmt(info.variance),34,ink,'end'));
+     desc.push('Degree '+d+', exact mean '+fmt(info.avg)+', variance '+fmt(info.variance));
+   });
+   buf.push(text(739,475,'Prediction at x = '+m.x[loc]+'   ·   One dot per training sample',29,ink,'middle',600),text(1528,422,'Exact values',28,grey,'middle'));
+   draw(svg,buf,desc.join('. '));
+   caption.textContent=count===1?'The colored marks show exact means. Can one fitted prediction tell us a method’s bias or variance?':loc===12?'Which distribution is narrowest? Which two are centered at the true mean?':'The same fits, now evaluated at the right edge. What happened to the variance of degree 9?';
+  }
+  paint();
+ }
+ {
+  const {button,svg,caption,gap}=make('compare');let truth=1,s=1,n=25,parts=false;
+  const shapes=['Linear','Quadratic','Sinusoidal'],sizes=[25,101];
+  let a=shapes.map((q,j)=>button(q,()=>{truth=j;paint()}));gap();
+  let b=[1,2].map(v=>button('SD '+v,()=>{s=v;paint()}));gap();
+  let c=sizes.map(v=>button('n = '+v,()=>{n=v;paint()}));
+  gap();
+  const toggle=button('Components',()=>{parts=!parts;paint()});
+  button('Reset',()=>{truth=1;n=25;s=1;parts=false;paint()},'reset');
+  function paint(){
+   select(a,truth);select(b,s-1);select(c,sizes.indexOf(n));
+   const mdl=model(n,shapes[truth],s),grid=seq(9,i=>i+1),rr=grid.map(d=>mdl.risk(d)),train=rr.map(r=>r.train),test=rr.map(r=>r.total),win=test.indexOf(Math.min(...test)),bias=rr.map(r=>r.b2),variance=rr.map(r=>r.variance),extra=rr.map(r=>r.b2+r.variance);
+   const lo=parts?0:Math.floor(Math.min(...train)*2)/2,hi=parts?Math.ceil(Math.max(...extra)*5)/5:Math.ceil(Math.max(...test)*2)/2;
+   toggle.setAttribute('aria-pressed',parts);
+   const buf=[],X=d=>105+(d-1)*123,Y=v=>383-(v-lo)/(hi-lo)*299;
+   if(parts)buf.push(line(92,22,160,22,biasC,5,'12 7'),text(176,33,'Bias²',30),line(365,22,431,22,varC,5),text(449,33,'Variance',30),line(715,22,781,22,navy,7),text(799,33,'Bias² + variance',30));
+   else buf.push(text(2,33,'Expected MSE',29,ink,'start',650),line(353,22,427,22,grey,5,'10 8'),text(445,33,'Train',30),line(659,22,735,22,blue,6),text(753,33,'Fresh response',30));
+   for(let i=0;i<=4;i++){
+    const v=lo+(hi-lo)*i/4;
+    buf.push(line(94,Y(v),1106,Y(v)),text(80,Y(v)+9,fmt(v,2),26,grey,'end'));
+   }
+   grid.forEach(d=>buf.push(text(X(d),424,d,31,d===win+1?blue:ink,'middle',d===win+1?700:400)));
+   buf.push(text(592,475,'Polynomial degree',31,ink,'middle',600));
+   if(parts){
+    buf.push(path(grid,extra,X,Y,navy,'none',9),path(grid,bias,X,Y,biasC,'12 7',5),path(grid,variance,X,Y,varC,'none',4.5));
+    grid.forEach((d,i)=>buf.push(circ(X(d),Y(extra[i]),9,navy),circ(X(d),Y(variance[i]),5,'white',varC,3),circ(X(d),Y(bias[i]),6,biasC)));
+   } else {
+    buf.push(path(grid,train,X,Y,grey,'11 7',5),path(grid,test,X,Y,blue,'none',6));
+    grid.forEach((d,i)=>buf.push(circ(X(d),Y(train[i]),7,'white',grey,4),circ(X(d),Y(test[i]),8,blue)));
+   }
+   buf.push(circ(X(win+1),Y(parts?extra[win]:test[win]),16,'none',parts?navy:blue,3),line(1160,0,1160,466),text(1212,41,'Lowest expected test MSE',34,navy,'start',650));
+   buf.push(text(1212,117,'Degree '+(win+1),52,blue,'start',700));
+   const z=rr[win];
+   [['Bias²',z.b2,biasC],['Variance',z.variance,varC],['Noise',z.noise,grey],['Test MSE',z.total,navy]].forEach(([label,v,col],i)=>{
+    const yy=192+i*74;
+    if(i===3)buf.push(line(1209,yy-50,1705,yy-50));
+    buf.push(text(1212,yy,label,33,col,'start',i===3?700:600),text(1704,yy,fmt(v),36,col,'end',i===3?700:500));
+   });
+   draw(svg,buf,(parts?'Squared bias, variance and their sum. ':'Expected MSE on the grid. ')+'Lowest test MSE '+fmt(z.total)+' at degree '+z.d);
+   caption.textContent='f(x) = '+['2 + 1.5x','3 − 3x²','2 + 1.5 sin(2πx)'][truth]+(parts?'    ·    Add '+s*s+' for noise to get test MSE. Where bias is zero, the sum and variance coincide.':'    ·    Each point averages over all '+n+' inputs. The vertical scale adjusts to the setting.');
+  }
+  paint();
+ }
+ const v=document.querySelector('#movie video');
+ if(v){v.muted=true;v.setAttribute('playsinline','');v.setAttribute('aria-label','One input, many training samples. Silent, 38 seconds.');}
+ document.addEventListener('keydown',e=>{
+  if(!e.target.closest?.('.ml-demo button,video'))return;
+  if(e.key==='Escape'){e.target.blur();e.preventDefault();e.stopPropagation()}
+  if(['Enter',' '].includes(e.key))e.stopPropagation()
+ },true);
+ function hook(){
+  if(!window.Reveal?.on)return;
+  Reveal.on('slidechanged',e=>{if(e.currentSlide.id!=='curves')stopCurves();if(e.currentSlide.id!=='movie')v?.pause();if(e.previousSlide?.contains(document.activeElement))document.activeElement.blur()});
+  Reveal.on('overviewshown',()=>{v?.pause();stopCurves()});
+ }
+ hook();document.addEventListener('visibilitychange',()=>{if(document.hidden){v?.pause();stopCurves()}});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
 
 <script type="ojs-module-contents">
 eyJjb250ZW50cyI6W119
@@ -883,7 +1018,9 @@ eyJjb250ZW50cyI6W119
 </div>
 <script type="vfs-file">
 WyJ2ZW5kb3IvbWF0aGpheC8qKiJd
-</script></section>
+</script>
+</div>
+</section></section>
 </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <p><img src="images/Marquette_Golden_Eagles_logo.svg" class="slide-logo"></p>

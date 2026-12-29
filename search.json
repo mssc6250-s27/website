@@ -905,137 +905,172 @@
     "text": "gam::gam()\n\nlibrary(gam)\ngam.m3 &lt;- gam(wage ~ s(year, df = 4) + s(age , df = 5) + education, data = Wage)\n\n\ns() for smoothing splines\nCoefficients not that interesting; fitted functions are.\n\n\nupper and lower pointwise twice-standard-error curves are included\nThe left-hand panel indicates that holding age and education fixed, wage tends to increase slightly with year; this may be due to inflation. The center panel indicates that holding education and year fixed, wage tends to be highest for intermediate values of age, and lowest for the very young and very old.\n\nBecause the model is additive, we can examine the effect of each \\(X_j\\) on \\(Y\\) individually while holding all of the other variables fixed.\nAllow to fit a non-linear \\(f_j\\) to each \\(X_j\\), so that we can automatically model non-linear relationships that standard linear regression will miss.\nNo need to manually try out many different transformations on each variable individually.\nThe non-linear fits can potentially make more accurate predictions for the response.\nThe smoothness of the function \\(f_j\\) for the variable \\(X_j\\) can be summarized via degrees of freedom.\nThe model is additive. For fully general models, we look for more flexible approaches such as random forests and boosting."
   },
   {
-    "objectID": "slides/03-bias-var-slides.html#supervised-learning-1",
-    "href": "slides/03-bias-var-slides.html#supervised-learning-1",
+    "objectID": "slides/03-bias-var-slides.html#supervised",
+    "href": "slides/03-bias-var-slides.html#supervised",
     "title": "Bias-Variance Tradeoff 🎯",
     "section": "Supervised Learning",
-    "text": "Supervised Learning\nSupervised learning investigates and models the relationships between responses and inputs."
+    "text": "Supervised Learning\nSupervised learning investigates and models the relationships between responses and inputs.\n\n\nRegression\n\n\n\n\n\n\n\n\nHow many people will enter the library next hour?\n\nClassification\n\n\n\n\n\n\n\n\nWill more than 80 people enter the library next hour?\n\n\n\nTwo methods fit last month’s counts. Which one would you trust for tomorrow?"
   },
   {
-    "objectID": "slides/03-bias-var-slides.html#relationship-as-functions",
-    "href": "slides/03-bias-var-slides.html#relationship-as-functions",
+    "objectID": "slides/03-bias-var-slides.html#income",
+    "href": "slides/03-bias-var-slides.html#income",
     "title": "Bias-Variance Tradeoff 🎯",
-    "section": "Relationship as Functions",
-    "text": "Relationship as Functions\n\nRepresent relationships between variables using functions \\(y = f(x)\\).\n\nPlug in the inputs and receive the output.\n\n\\(y = f(x) = 3x + 7\\) is a function with input \\(x\\) and output \\(y\\).\nIf \\(x = 5\\), \\(y = 3 \\times 5 + 7 = 22\\).\n\n\n\n\n\nIn mathematics, how do we describe a Relationship Between Variables? We use a function. Right.\nThe function \\(y = f(x)\\) gives us the relationship between an output \\(Y\\) and one or more inputs \\(x\\).\n\nYou plug in the values of inputs and receive back the output value.\nFor example, the formula \\(y = f(x) = 3x + 7\\) is a function with input \\(x\\) and output \\(y\\). If \\(x = 5\\), \\(y = 3 \\times 5 + 7 = 22\\).\n\n\nBecause this is a linear function, we know that x and y are linearly related.\nWith a value of \\(x\\), I can give you 100% correct value of \\(y\\), which is right on this straight line. right. In other words, their relationship is 100% deterministic."
+    "section": "The Relationship Is Not Perfect",
+    "text": "The Relationship Is Not Perfect\n\n\n\n\n\n\nSource: ISL, Income data\n\n\n\n\nTwo people with similar years of education can have different incomes.\n\nThe red dots are observations.\nThe blue curve is an estimate of the trend.\nThe vertical gaps show residuals from that fit.\n\n\n\n\nIf we knew the exact mean income for each education level, would every gap disappear?"
   },
   {
-    "objectID": "slides/03-bias-var-slides.html#different-relationships",
-    "href": "slides/03-bias-var-slides.html#different-relationships",
+    "objectID": "slides/03-bias-var-slides.html#variation",
+    "href": "slides/03-bias-var-slides.html#variation",
     "title": "Bias-Variance Tradeoff 🎯",
-    "section": "Different Relationships",
-    "text": "Different Relationships\n\n\n\nCan you come up with any real-world examples describing relationships between variables deterministically?\n\n\nThe relationship between x and y can be more than linear.\nThe relationship can be also quadratic, cubic or any other possible relationship."
+    "section": "Variation around the Function",
+    "text": "Variation around the Function\n\n\n\\[Y = f(X) + \\epsilon\\]\n\n\n\\(f(x)\\) is the mean response at \\(X=x\\).\n\n\\(\\epsilon\\) is the deviation of one response from that mean.\n\n\\(E(\\epsilon\\mid X=x)=0\\).\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nA linear mean with constant noise variance.\n\n\n\n\nFor people with the same education, what other information could help us predict income?"
   },
   {
-    "objectID": "slides/03-bias-var-slides.html#different-relationships-1",
-    "href": "slides/03-bias-var-slides.html#different-relationships-1",
-    "title": "Bias-Variance Tradeoff 🎯",
-    "section": "Different Relationships",
-    "text": "Different Relationships\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSource: https://www.ck12.org/physics/acceleration-due-to-gravity/lesson/Acceleration-Due-to-Gravity-MS-PS/\n\n\n\n\n\nHere I give your two examples. The first example is the conversion of F and C degrees. Their relationship is linear and F = 32 + 1.8 C.\nSo you give me a C degree, I can tell you its corresponding F degree fro sure. Right.\nThe second example comes from physics. the displacement of an object is a quadratic function of time.\nSo here s(t) = v0 * t + 0.5 * a * t^2. v0 is the initial velocity, and a is acceleration, and t is time.\nAgain the relationship between displacement and time is 100% deterministic.\nA value of time corresponds to an unique value of displacement given v0 and a."
-  },
-  {
-    "objectID": "slides/03-bias-var-slides.html#relationship-between-variables-is-not-perfect",
-    "href": "slides/03-bias-var-slides.html#relationship-between-variables-is-not-perfect",
-    "title": "Bias-Variance Tradeoff 🎯",
-    "section": "Relationship between Variables is Not Perfect",
-    "text": "Relationship between Variables is Not Perfect\n\n\n\nCan you provide some real examples that the variables are related each other, but not perfectly related?"
-  },
-  {
-    "objectID": "slides/03-bias-var-slides.html#relationship-between-variables-is-not-perfect-1",
-    "href": "slides/03-bias-var-slides.html#relationship-between-variables-is-not-perfect-1",
-    "title": "Bias-Variance Tradeoff 🎯",
-    "section": "Relationship between Variables is Not Perfect",
-    "text": "Relationship between Variables is Not Perfect\n\n\n💵 In general, one with more years of education earns more.\n💵 Any two with the same years of education may have different annual income.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHere I give you a simple example: the relationship between income and years of education.\n💵 In general, one with more years of education earns more.\n💵 Any two with the same years of education may have different annual income.\nBecause your income level depends on so many other factors, not just years of education.\nSo when you plot the scatter plot of the two variables, you will find that there is some trend, but the data are sort of scattered or jittered or variated around some function that describes the relationship between income the years of education.\n\nRed dots are observed values or the years of education and income pairs."
-  },
-  {
-    "objectID": "slides/03-bias-var-slides.html#variation-around-the-functionmodel",
-    "href": "slides/03-bias-var-slides.html#variation-around-the-functionmodel",
-    "title": "Bias-Variance Tradeoff 🎯",
-    "section": "Variation around the Function/Model",
-    "text": "Variation around the Function/Model\n\n\nWhat are the unexplained variation coming from?\n\n\n\n\n\n\nOther factors accounting for parts of variability of income.\n\nAdding more explanatory variables to a model can reduce the variation size around the model.\n\n\nPure measurement error.\nJust that randomness plays a big role. 🤔\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhat other factors (variables) may affect a person’s income?\n\n\n\nyour income = f(years of education, major, GPA, college, parent's wealth, ...)\n\nAnd the data Variation around the Function, or in general the regression model is just as important as the model, if not more!\n\nBasically, what statistics does is explain variation in the context of what remains unexplained.\nThe scatter plot suggests that there might be other factors that account for large parts of variability.\nIf that is the case, adding more explanatory variables ( \\(X\\)s ) to a model can sometimes usefully reduce the size of the scatter around the model.\nPerhaps just that randomness plays a big role."
-  },
-  {
-    "objectID": "slides/03-bias-var-slides.html#supervised-learning-mapping",
-    "href": "slides/03-bias-var-slides.html#supervised-learning-mapping",
-    "title": "Bias-Variance Tradeoff 🎯",
-    "section": "Supervised Learning Mapping",
-    "text": "Supervised Learning Mapping\n\n\n\nExplain the relationship between \\(X\\) and \\(Y\\) and make predictions through a model \\[Y = f(X) + \\epsilon\\]\n\n\n\\(\\epsilon\\): irreducible random error (Aleatoric Uncertainty)\n\nindependent of \\(X\\)\n\n\nmean zero with some variance.\n\n\n\n\\(f(\\cdot)\\): unknown function1 describing the relationship between \\(X\\) and (the mean of) \\(Y\\). (Epistemic Uncertainty)\n\n\n\n\nIn Intro Stats, what is the form of \\(f\\) and what assumptions you made on the random error \\(\\epsilon\\) ?\n\n\n\n\n\n\\(f(X) = \\beta_0 + \\beta_1X\\) with unknown parameters \\(\\beta_0\\) and \\(\\beta_1\\).\n\n\\(\\epsilon \\sim N(0, \\sigma^2)\\).\n\n\nOK. Now after collecting the data of the variables we are interested, we know their relationship, most of the time, is not perfect, and stochastic in some way and in some sense.\nAnd how do we model such stochastic relationship? Well the answer is a regression model.\nSuppose we are interested in the relationship between two variables, call \\(X\\) and \\(Y\\). In particular, we like to know how changes of \\(X\\) affect value of \\(Y\\), or we want to use \\(X\\) to predict \\(Y\\).\nIn this sense, \\(Y\\) is called response, outcome, label, dependent variable, e.g., income\n\n\n\\(X\\) is called predictor, covariate, feature, regressor, explanatory or independent variable, e.g., years of education, which is known and fixed.\nExplain the relationship between \\(X\\) and \\(Y\\) and make predictions through a model \\(Y = f(X) + \\epsilon\\). This is a very general regression model we can built to learn the relationship b/w x and y.\n\n\\(f(\\cdot)\\) is fixed but unknown and describes the true relationship between \\(X\\) and \\(Y\\). \n\n\n\\(\\epsilon\\) is a irreducible random error which is assumed to be independent of \\(X\\) and has mean zero with some variance.\n\n\\(\\epsilon\\) is used to represent those measurement errors or the variation that cannot be explained or captured by the predictor X.\nIntro Stats:\n\n\n\\(f(X) = \\beta_0 + \\beta_1X\\) with unknown parameters \\(\\beta_0\\) and \\(\\beta_1\\).\n\n\\(\\epsilon \\sim N(0, \\sigma^2)\\).\n\n\n\n\\(X\\) and \\(Y\\) are assumed to be linearly related, which may not be correct.\nNext week, we will learn simple linear regression from the scratch and in much more detail. Here I just give you an overview.\n\n\n\\(f(\\cdot)\\) is assumed fixed from frequentist point of view; \\(f(\\cdot)\\) is random in the Bayesian framework."
-  },
-  {
-    "objectID": "slides/03-bias-var-slides.html#true-unknown-function-f-of-the-model-y-fx-epsilon",
-    "href": "slides/03-bias-var-slides.html#true-unknown-function-f-of-the-model-y-fx-epsilon",
-    "title": "Bias-Variance Tradeoff 🎯",
-    "section": "True Unknown Function \\(f\\) of the Model \\(Y = f(X) + \\epsilon\\)\n",
-    "text": "True Unknown Function \\(f\\) of the Model \\(Y = f(X) + \\epsilon\\)\n\n\n\n\nBlue curve: true underlying relationship between (the mean) income and years of education.\n\nBlack lines: error associated with each observation\n\n\n\nBig problem: \\(f(x)\\) is unknown and needs to be estimated.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLet’s go back to the income-education example. Red dots are observed values or the years of education and income pairs. Suppose we like to use a regression model \\(y = f(x) + \\epsilon\\) to describe the relationship between income and education.\nAnd the *Blue** curve on the right shows the true underlying relationship between income and years of education, which is the function \\(f\\) in our regression model.\nAnd each Black vertical line indicates an error associated with each observation.\nSo again, each red dot or observation is the value of the function \\(f(x)\\) plus some random error with its magnitude shown in a black vertical line.\nAgain, in regression, we assume years of education is fixed. It is income level that varies around the function \\(f\\)."
-  },
-  {
-    "objectID": "slides/03-bias-var-slides.html#how-to-estimate-f",
-    "href": "slides/03-bias-var-slides.html#how-to-estimate-f",
-    "title": "Bias-Variance Tradeoff 🎯",
-    "section": "How to Estimate \\(f\\)?",
-    "text": "How to Estimate \\(f\\)?\n\nUse training data \\(\\mathcal{D} = \\{ (x_i, y_i) \\}_{i=1}^n\\) (E) to train or teach our model to learn \\(f\\) (T).\nUse test data \\(\\mathcal{D}_{test} = \\{ (x_j, y_j) \\}_{j=1}^m\\) (E) to test or evaluate how well the model makes inference or prediction (P).\n\n\n\nModels are either parametric or nonparametric.\n\n\n\n\n\nParametric methods involve a two-step model-based approach:\n\n1️⃣ Make an assumption about the shape of \\(f\\), e.g. linear regression \\[ f(X) = \\beta_0 + \\beta_1X_1 + \\beta_2X_2 + \\dots + \\beta_pX_p \\]\n\n2️⃣ Use \\(\\mathcal{D}\\) to train the model, e.g., learn the parameters \\(\\beta_j, j = 0, \\dots, p\\) using least squares.\n\n\n\n\n\n\n\nNonparametric methods do not make assumptions about the shape of \\(f\\).\n\nSeek an estimate of \\(f\\) that gets close to the data points without being too rough or wiggly."
-  },
-  {
-    "objectID": "slides/03-bias-var-slides.html#parametric-vs.-nonparametric-models",
-    "href": "slides/03-bias-var-slides.html#parametric-vs.-nonparametric-models",
+    "objectID": "slides/03-bias-var-slides.html#estimate",
+    "href": "slides/03-bias-var-slides.html#estimate",
     "title": "Bias-Variance Tradeoff 🎯",
     "section": "Parametric vs. Nonparametric Models",
-    "text": "Parametric vs. Nonparametric Models\n\n\n\nParametric (Linear regression)\n\n\n\n\n\n\n\n\n\n\n\nNonparametric (LOESS)"
+    "text": "Parametric vs. Nonparametric Models\n\n\nLinear regression fits a straight line.\n\n\n\n\n\n\n\n\n\nLOWESS fits a smooth local trend.\n\n\n\n\n\n\n\n\n\n\nBoth curves use the same observations. How could we compare their predictions fairly?"
   },
   {
-    "objectID": "slides/03-bias-var-slides.html#no-free-lunch",
-    "href": "slides/03-bias-var-slides.html#no-free-lunch",
+    "objectID": "slides/03-bias-var-slides.html#mse",
+    "href": "slides/03-bias-var-slides.html#mse",
     "title": "Bias-Variance Tradeoff 🎯",
-    "section": "No Free Lunch",
-    "text": "No Free Lunch\n\n\nThere is no free lunch in machine learning: no one method dominates all others over all possible data sets.\n\n\n\nAll models are wrong, but some are useful. – George Box (1919-2013)\n\n\n\nFor any given training data, decide which method (model & algorithm) produces the best results.\nSelecting the best approach is one of the most challenging parts of machine learning.\nNeed some way to measure how well its predictions actually match the training/test data.\n\n\n\n\nFor numeric \\(y\\): mean square error (MSE) for \\(y\\) with \\(\\hat{f}\\), the estimate of \\(f\\): \\[\\text{MSE}_{\\texttt{Tr}}(y) = \\frac{1}{n} \\sum_{i=1}^n (y_i - \\hat{f}(x_i))^2, \\quad \\quad \\text{MSE}_{\\texttt{Te}}(y) = \\frac{1}{m} \\sum_{j=1}^m (y_j - \\hat{f}(x_j))^2\\]\n\n\n\n\n\nAre \\(\\text{MSE}_{\\texttt{Tr}}\\) and \\(\\text{MSE}_{\\texttt{Te}}\\) the same? When to use which?"
+    "section": "Mean Squared Error",
+    "text": "Mean Squared Error\nFor a set of \\(m\\) cases, average the squared prediction errors.\n\\[\\mathrm{MSE}=\\frac{1}{m}\\sum_{i=1}^m \\big(y_i-\\hat f(x_i)\\big)^2\\]\n\nThree prediction errors are \\(1\\), \\(-2\\) and \\(2\\). What is the MSE?\n\n\n\n\nTraining MSE uses the same cases we used to fit the model.\n\nTest MSE uses independent cases held out from fitting and selection.\n\n\nThe formula stays the same. Which observations went into the fit?"
   },
   {
-    "objectID": "slides/03-bias-var-slides.html#mean-square-error",
-    "href": "slides/03-bias-var-slides.html#mean-square-error",
+    "objectID": "slides/03-bias-var-slides.html#isl",
+    "href": "slides/03-bias-var-slides.html#isl",
     "title": "Bias-Variance Tradeoff 🎯",
-    "section": "Mean Square Error",
-    "text": "Mean Square Error\n\n\n\\(\\text{MSE}_{\\texttt{Tr}}\\) measures how much \\(\\hat{f}(x_i)\\) is close to the training data \\(y_i\\) (goodness of fit). However, most of the time\n\n\n\n\nWe do not care how well the method works on the training data.\n\n\n\n\nWe are interested in the predictive accuracy when we apply our method to previously unseen test data.\n\n\nWe want to know whether \\(\\hat{f}(x_j)\\) is (approximately) equal to \\(y_j\\), where \\((x_j, y_j)\\) is previously unseen or a test data point not used in training our model.\n\n\n\n\n\\(\\text{MSE}_{\\texttt{Tr}}\\) or \\(\\text{MSE}_{\\texttt{Te}}\\) is smaller?\n\n\n\n\n\n\\(\\text{MSE}_{\\texttt{Tr}} &lt; \\text{MSE}_{\\texttt{Te}}\\).\n\n\nTO DO: Provide an EXAMPLE of why training error is smaller\nMost statistical learning methods either directly or indirectly seek to minimize the training MSE.\nTraining data are the information we have and probably only have. Without other constraints or information about how we train the model, we tend to make use of all possible information in the training data to train our model.\nWe want to know whether \\(\\hat{f}(x_j)\\) is (approximately) equal to \\(y_j\\), where \\((x_j, y_j)\\) is a previously unseen test observation not used to train the model."
+    "section": "Model Complexity and MSE",
+    "text": "Model Complexity and MSE\n\n\nUnderfitting misses a real pattern.\nOverfitting follows noise specific to the training sample.\nOn the right, compare the blue training MSE with the red test MSE.\n\n\n\n\n\nSource: ISL, Figure 2.9\n\n\n\n\n\nWhich fit has the lowest training MSE? Which would you use for a new case?"
   },
   {
-    "objectID": "slides/03-bias-var-slides.html#model-complexityflexibility",
-    "href": "slides/03-bias-var-slides.html#model-complexityflexibility",
-    "title": "Bias-Variance Tradeoff 🎯",
-    "section": "Model Complexity/Flexibility",
-    "text": "Model Complexity/Flexibility\n\nA more complex model produces a more flexible or wiggly regression curve \\(\\hat{f}(x)\\) that matches the training data better.\n\n\\(y = \\beta_0+ \\beta_1x + \\beta_2x^2 + \\cdots + \\beta_{10}x^{10} + \\epsilon\\) is more complex than \\(y = \\beta_0+ \\beta_1x + \\epsilon\\)\n\n\n\n\n\nOverfitting: A too complex model fits the training data extremely well and too hard, picking up some patterns and variations simply caused by random noises that are not the properties of the true \\(f\\), and not existed in the any unseen test data.  \n\n\n\n\nUnderfitting: A model that is too simple to capture complex patterns or shapes of the true \\(f(x)\\). The estimate \\(\\hat{f}(x)\\) is rigid and far away from data."
-  },
-  {
-    "objectID": "slides/03-bias-var-slides.html#section-2",
-    "href": "slides/03-bias-var-slides.html#section-2",
-    "title": "Bias-Variance Tradeoff 🎯",
-    "section": "",
-    "text": "How \\(\\text{MSE}_{\\texttt{Tr}}\\) and \\(\\text{MSE}_{\\texttt{Te}}\\) change with model complexity?"
-  },
-  {
-    "objectID": "slides/03-bias-var-slides.html#model-complexityflexibility-and-mse",
-    "href": "slides/03-bias-var-slides.html#model-complexityflexibility-and-mse",
-    "title": "Bias-Variance Tradeoff 🎯",
-    "section": "Model Complexity/Flexibility and MSE",
-    "text": "Model Complexity/Flexibility and MSE\n\nIt’s common that no test data are available. Can we select a model that minimize \\(\\text{MSE}_{\\texttt{Tr}}\\), since the training data and test data appear to be closed related?\n\n\n\n\n\nOrange: Under fit\nGreen: Over fit\nBlue: Best fit\n\\(\\color{darkgray}{\\text{MSE}_{\\texttt{Tr}}}\\) is decreasing with the complexity.\n\\(\\color{red}{\\text{MSE}_{\\texttt{Te}}}\\) is U-shaped: goes down then up with the complexity.\n\n\n\nMSE\nOverfit\nUnderfit\n\n\n\nTrain\ntiny\nbig\n\n\nTest\nbig\nbig\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNo! There is no guarantee that the method with the lowest \\(\\text{MSE}_{\\texttt{Tr}}\\) will also have the lowest \\(\\text{MSE}_{\\texttt{Te}}\\)."
-  },
-  {
-    "objectID": "slides/03-bias-var-slides.html#bias-variance-tradeoff",
-    "href": "slides/03-bias-var-slides.html#bias-variance-tradeoff",
-    "title": "Bias-Variance Tradeoff 🎯",
-    "section": "Bias-Variance Tradeoff",
-    "text": "Bias-Variance Tradeoff\nGiven any new input \\(x_0\\),\n\n\\[\\text{MSE}_{\\hat{f}} = E\\left[\\left(\\hat{f}(x_0) - f(x_0)\\right)^2\\right] = \\left[\\text{Bias}\\left(\\hat{f}(x_0) \\right)\\right]^2 + \\text{Var}\\left(\\hat{f}(x_0)\\right)\\]\nwhere \\(\\text{Bias}\\left(\\hat{f}(x_0) \\right) = E\\left[ \\hat{f}(x_0)\\right] - f(x_0)\\).\n\n\n\n\n\n\n\nWarning\n\n\n\\(\\hat{f}(x_0)\\) is a random variable! Why?\n\n\n\n\n\nThe expected test MSE of \\(y_0\\) at \\(x_0\\) is \\[\\text{MSE}_{y_0} = E\\left[\\left(y_0 - \\hat{f}(x_0)\\right)^2\\right] = \\text{MSE}_{\\hat{f}} + \\text{Var}(\\epsilon)\\]\n\n\n\n\n\n\n\nNote\n\n\n\nWe never know the true expected test MSE, and prefer the model with the smallest expected test MSE estimate.\n\n\n\n\n\nMSE can be decomposed into two effects/measures\nMSE is a combination of two performance measures."
-  },
-  {
-    "objectID": "slides/03-bias-var-slides.html#bias-variance-tradeoff-and-model-complexity",
-    "href": "slides/03-bias-var-slides.html#bias-variance-tradeoff-and-model-complexity",
-    "title": "Bias-Variance Tradeoff 🎯",
-    "section": "Bias-Variance Tradeoff and Model Complexity",
-    "text": "Bias-Variance Tradeoff and Model Complexity\n\\[\\text{MSE}_{\\hat{f}} = \\left[\\text{Bias}\\left(\\hat{f}(x_0) \\right)\\right]^2 + \\text{Var}\\left(\\hat{f}(x_0)\\right)\\]\n\nOverfitting: Low bias and High variance\nUnderfitting: High bias and Low variance"
-  },
-  {
-    "objectID": "slides/03-bias-var-slides.html#lab-bias-variance-tradeoff",
-    "href": "slides/03-bias-var-slides.html#lab-bias-variance-tradeoff",
+    "objectID": "slides/03-bias-var-slides.html#lab",
+    "href": "slides/03-bias-var-slides.html#lab",
     "title": "Bias-Variance Tradeoff 🎯",
     "section": "\nLab: Bias-Variance Tradeoff",
-    "text": "Lab: Bias-Variance Tradeoff\n\nModel 1: Under-fitting \\(y = \\beta_0+\\beta_1x+\\epsilon\\)\nModel 2: Right-fitting \\(y = \\beta_0+\\beta_1x+ \\beta_2x^2 + \\epsilon\\)\nModel 3: Over-fitting \\(y = \\beta_0+\\beta_1x+ \\beta_2x^2 + \\cdots + \\beta_9x^9 + \\epsilon\\)\nTo see expectation/bias and variance, we need replicates of training data."
+    "text": "Lab: Bias-Variance Tradeoff\nFit polynomials of degrees 1, 2 and 9 by least squares to the same 25 observations.\n\nCompare degrees 1, 2 and 9 by least squares. Then reveal a fresh response at each input."
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#movie",
+    "href": "slides/03-bias-var-slides.html#movie",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "Same Models, New Training Samples",
+    "text": "Same Models, New Training Samples\n\n\nVideo\nIndependent training samples and the resulting predictions at the same input.\n\n\n\nFollow the predictions at \\(x_0=0\\). Which method is stable but consistently off target?"
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#curves",
+    "href": "slides/03-bias-var-slides.html#curves",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "\nLab: One Curve per Training Sample",
+    "text": "Lab: One Curve per Training Sample\n\n\n\\(Y=\\beta_0+\\beta_1 x+\\epsilon\\)\n\n\\(Y=\\beta_0+\\beta_1 x+\\beta_2 x^2+\\epsilon\\)\n\n\\(Y=\\beta_0+\\beta_1 x+\\cdots+\\beta_9 x^9+\\epsilon\\)\n\n\nCompare degrees 1, 2 and 9 on paired training samples. The thick curve averages fitted values at each input. The dashed curve is the true mean."
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#darts",
+    "href": "slides/03-bias-var-slides.html#darts",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "Bias and Variance",
+    "text": "Bias and Variance\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nA good balance\n\n\n\nThe target is \\(f(x_0)\\). Each dart is a prediction at the same input after training on a new sample.\n\n\nBias is the mean prediction minus the target.\n\nVariance measures the spread of predictions around their own mean.\n\n\n\nCan a method be unbiased and still predict poorly? Where would the quadratic fit land?"
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#repeat",
+    "href": "slides/03-bias-var-slides.html#repeat",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "One Input, Many Training Samples",
+    "text": "One Input, Many Training Samples\nTake a vertical slice through each set of curves. Each dot is one fitted value.\n\nCollect predictions for 1, 10 or 100 independent training samples at the same input."
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#mean",
+    "href": "slides/03-bias-var-slides.html#mean",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "Estimating the Mean Response",
+    "text": "Estimating the Mean Response\nAt \\(x_0=0\\), the line has bias \\(E_{\\mathcal D}[\\hat f_{\\mathcal D}(0)] - f(0) \\approx 1.917 - 3 = -1.083\\).\n\n\n\\[E_{\\mathcal D}\\!\\left[(\\hat f_{\\mathcal D}(x_0)-f(x_0))^2\\right]\n=\\underbrace{\\mathrm{Bias}^2}_{\\text{location}}+\\underbrace{\\mathrm{Variance}}_{\\text{spread}}\\]"
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#new-y",
+    "href": "slides/03-bias-var-slides.html#new-y",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "Predicting a New Response",
+    "text": "Predicting a New Response\nFix the same input. A new observation brings its own noise.\n\\[Y_0=f(x_0)+\\epsilon_0\\]\n\n\n\n\n\n\n\nWhat we predict\nExpected squared error at \\(x_0\\)\n\n\n\n\nThe mean \\(f(x_0)\\)\n\n\nBias² + Variance\n\n\n\nA new \\(Y_0\\)\n\n\nBias² + Variance + Noise variance\n\n\n\n\nAverage over training samples. The fresh error has mean zero and is independent of the fit at this input.\n\n\n\nIf we knew \\(f(x_0)\\) exactly and the noise SD were 2, what MSE would remain for a new \\(Y_0\\)?"
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#hand",
+    "href": "slides/03-bias-var-slides.html#hand",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "A Calculation by Hand",
+    "text": "A Calculation by Hand\nIn a separate toy example, four equally likely training samples give these predictions at the same input.\n\n\nTraining sample\nA\nB\nC\nD\n\n\nPrediction\n1\n2\n3\n4\n\n\nThe true mean is 3. The noise variance is 1.\n\nFind the mean prediction, signed bias and variance. Then compute the expected MSE for the mean and for a fresh response.\n\n\n\nThe four outcomes form the entire distribution in this example. Give each one weight \\(1/4\\)."
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#parts",
+    "href": "slides/03-bias-var-slides.html#parts",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "Where Does the Error Come From?",
+    "text": "Where Does the Error Come From?\nBack to the polynomial experiment. Compare expected test MSE at the center.\n\n\nDegrees 2 and 9 are both unbiased here. Why does degree 2 predict better on average?"
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#grid",
+    "href": "slides/03-bias-var-slides.html#grid",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "From One Input to the Whole Grid",
+    "text": "From One Input to the Whole Grid\nAverage over all 25 inputs, giving each the same weight. The new responses have independent noise with variance 1.\n\n\n\n\n\n\n\n\n\n\nDegree\nBias²\nVariance\nNoise\nExpected train MSE\nExpected test MSE\n\n\n\n1\n0.934\n0.080\n1\n1.854\n2.014\n\n\n2\n0\n0.120\n1\n0.880\n1.120\n\n\n9\n0\n0.400\n1\n0.600\n1.400\n\n\n\n\n\nGoing from degree 2 to 9 saves 0.280 on training MSE. What happens to bias, variance and test MSE?\n\n\nExact expectations under the simulation model, rounded to three decimals. Bias² is averaged after squaring at each input."
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#balance",
+    "href": "slides/03-bias-var-slides.html#balance",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "Underfitting, Overfitting and the Tradeoff",
+    "text": "Underfitting, Overfitting and the Tradeoff\n\n\n\n\n\n\nSource: Bigbossfarin, Wikimedia Commons\n\n\n\n\nTypical patterns as flexibility increases\nUnderfitting\nHigh bias and low variance\nA good balance\nLowest expected test MSE\nOverfitting\nLow bias and high variance\n\n\n\nDo squared bias and variance need to be equal at the best degree?"
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#risk",
+    "href": "slides/03-bias-var-slides.html#risk",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "No Free Lunch",
+    "text": "No Free Lunch\nDoes the same degree win for a straight line, a parabola and a sine curve?\n\nCompare expected training and test MSE for a linear, quadratic or sinusoidal mean function."
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#more",
+    "href": "slides/03-bias-var-slides.html#more",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "More Data or Less Noise?",
+    "text": "More Data or Less Noise?\nConsider degree 9 with a quadratic truth. It can represent the true curve, so its bias is zero.\n\n\n\n\n\n\n\n\n\nExperiment\nTraining size\nNoise SD\nAverage variance\nExpected test MSE\n\n\n\nOriginal\n25\n1\n0.400\n1.400\n\n\nMore observations\n101\n1\n0.099\n1.099\n\n\nQuieter measurements\n25\n0.5\n0.100\n0.350\n\n\n\n\nThe last two rows have nearly identical fitting variance. What explains the difference in test MSE?\n\n\n\nMore observations stabilize the fitted curve. Quieter measurements also lower the noise in each future response."
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#explore",
+    "href": "slides/03-bias-var-slides.html#explore",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "\nLab: Change One Thing at a Time",
+    "text": "Lab: Change One Thing at a Time\nOpen the Bias–Variance Lab. Select Compare risk and Sinusoidal.\n\n\nRun\nObservations\nNoise SD\nRecord\n\n\n\nA\n25\n1\nDegree with lowest expected test MSE\n\n\nB\n25\n2\nWhat changed when noise doubled?\n\n\nC\n101\n2\nWhat changed when data increased?\n\n\n\n\nFor \\(f(x)=2+1.5\\sin(2\\pi x)\\), predict the winning degree among 1–9 before changing each setting. Explain each switch using bias and variance."
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#choose",
+    "href": "slides/03-bias-var-slides.html#choose",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "How Do We Choose a Model?",
+    "text": "How Do We Choose a Model?\nIn the lab we knew \\(f\\). For real income data we observe only a sample.\n\n\n\nTrain competing methods on the same training cases.\n\nValidate on other cases to choose flexibility. Cross-validation can reuse the training sample in folds.\n\nTest the chosen procedure on untouched cases that represent the intended prediction task.\n\n\n\n\nYou tried nine degrees, chose the lowest test MSE and reported that same score. What role did the test data actually play?"
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#classify",
+    "href": "slides/03-bias-var-slides.html#classify",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "Assessing Classification Accuracy",
+    "text": "Assessing Classification Accuracy\nFor a categorical response, the test error rate is the fraction of incorrect labels on new cases.\nSuppose comparable days have a 70% chance of Open and a 30% chance of Closed. Every wrong label costs the same.\n\nWhich label minimizes the probability of error? How often will this rule still be wrong?\n\n\n\nThe Bayes classifier chooses the most probable class. With 0–1 loss we cannot simply add the three regression MSE terms."
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#knn",
+    "href": "slides/03-bias-var-slides.html#knn",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "Flexibility in K-Nearest Neighbors",
+    "text": "Flexibility in K-Nearest Neighbors\nClassify the new case at \\(x=0\\) using a majority vote among the \\(K\\) closest training cases.\n\n\nWhat labels do \\(K=1\\) and \\(K=5\\) predict? If the closest label flips, which prediction changes?\n\n\nSmaller neighborhoods can adapt to finer patterns. Larger neighborhoods average more labels."
+  },
+  {
+    "objectID": "slides/03-bias-var-slides.html#exit",
+    "href": "slides/03-bias-var-slides.html#exit",
+    "title": "Bias-Variance Tradeoff 🎯",
+    "section": "Your Turn · Forecasting Demand",
+    "text": "Your Turn · Forecasting Demand\nA planner compares two methods for the same hour. Both face independent future noise with variance 1.\n\n\nMethod\nSigned bias\nVariance\n\n\n\nA\n0.80\n0.10\n\n\nB\n0.20\n0.45\n\n\n\n\nWhich forecast minimizes expected squared error for a new response? Show your calculation. If A’s bias falls to 0.40 and everything else stays fixed, would you switch?\n\n\n\nChoose the method that best predicts new cases. Explain what it gains and what it gives up."
   },
   {
     "objectID": "slides/14-tree-slides.html#tree-based-methods",
@@ -4012,7 +4047,7 @@
     "href": "slides/12-gp-slides.html#section-2",
     "title": "Gaussian Processes ♾️",
     "section": "",
-    "text": "\\[\\boldsymbol \\mu= \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}\\] \\[\\boldsymbol \\Sigma= \\begin{pmatrix}1 & 0\\\\ 0 & 0.2 \\end{pmatrix}\\]"
+    "text": "Warning: Removed 1 row containing missing values or values outside the scale range\n(`geom_point()`).\n\n\n\n\n\n\n\n\n\n\\[\\boldsymbol \\mu= \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}\\] \\[\\boldsymbol \\Sigma= \\begin{pmatrix}1 & 0\\\\ 0 & 0.2 \\end{pmatrix}\\]"
   },
   {
     "objectID": "slides/12-gp-slides.html#section-3",
@@ -4183,172 +4218,151 @@
     "text": "Full Bayesian Inference\n\\[\\begin{align}\ny_i &= f(x_i) + \\epsilon_i, \\, \\, \\epsilon_i \\stackrel{\\rm iid}{\\sim} N(0, \\sigma^2), \\quad i = 1, \\dots, n,\\\\\nf(\\cdot) &\\sim GP\\left(\\mu, k(\\cdot, \\cdot)\\right),\\,\\, \\text{Cov}(f(x_i), f(x_j)) = k(x_i, x_j)\\\\\n\\sigma^2 &\\sim IG(a_{\\sigma}, b_{\\sigma})\\\\\n\\tau^2 &\\sim IG(a_{\\tau}, b_{\\tau})\\\\\nh &\\sim Ga(a_{h}, b_{h})\\\\\n\\mu & \\sim N(0, b_{\\mu})\n\\end{align}\\]\n\nThe model is Gibbsable, or the Metropolis-Hastings algorithm can be used when \\({\\bf f}\\) is integrated out."
   },
   {
-    "objectID": "slides/02-overview-slides.html#imageobject-recognition",
-    "href": "slides/02-overview-slides.html#imageobject-recognition",
+    "objectID": "slides/02-overview-slides.html#recognition",
+    "href": "slides/02-overview-slides.html#recognition",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "Image/Object Recognition",
-    "text": "Image/Object Recognition\n\n\n\n\n\n\nMachine learning is everywhere.\nCan we train a machine to have an ability to recognize dogs and cats?\nhundreds of thousands of objects?"
+    "text": "Image/Object Recognition\n\nHow does the cost of a wrong label change from a photo album to a busy street?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSource: CIFAR-10"
   },
   {
-    "objectID": "slides/02-overview-slides.html#recommender-system",
-    "href": "slides/02-overview-slides.html#recommender-system",
+    "objectID": "slides/02-overview-slides.html#recommender",
+    "href": "slides/02-overview-slides.html#recommender",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "Recommender System",
-    "text": "Recommender System\n\n\nwatch one video on YouTube, then lots of other videos that never show up pop up.\nCheck some items on Amazon, then it recommends some other items saying “you may also like XXX”\nThis kind of recommendation relies on machine learning.\nHow does the model know you may also like those items. Well the model learn this from other customer surfing and purchasing history."
+    "text": "Recommender System\n\n\n\n\n\n\n\n\n\n\n\n\n\nSource: Moshanin, Collaborative filtering\n\n\nYou watch one video on YouTube. A few minutes later, several related videos appear in your recommendations.\n\nWould the last user like this video? Whose ratings would you use?\n\n\nWatch how the same ratings appear in a network and in a table."
   },
   {
-    "objectID": "slides/02-overview-slides.html#covid-detection",
-    "href": "slides/02-overview-slides.html#covid-detection",
+    "objectID": "slides/02-overview-slides.html#applications",
+    "href": "slides/02-overview-slides.html#applications",
     "title": "Overview of Statistical Machine Learning 💻",
-    "section": "COVID Detection",
-    "text": "COVID Detection"
+    "section": "Applications of Statistical Learning",
+    "text": "Applications of Statistical Learning\n\n\nCOVID Detection\n\n\n\n\nSource: Panagis Galiatsatos\n\n\n\nClassify a new patient’s image using a labeled training sample.\n\nStock Price Forecasting\n\n\n\n\n\n\n\n\nPredict the next closing price using information available today.\n\nRisk Factors for Cancer\n\n\n\n\nSource: Verywell Health\n\n\n\nEstimate how risk varies across groups in an observational study.\n\n\n\nThe first two tasks predict new outcomes. The third asks about an association."
   },
   {
-    "objectID": "slides/02-overview-slides.html#stock-price-forecasting",
-    "href": "slides/02-overview-slides.html#stock-price-forecasting",
+    "objectID": "slides/02-overview-slides.html#next-token",
+    "href": "slides/02-overview-slides.html#next-token",
     "title": "Overview of Statistical Machine Learning 💻",
-    "section": "Stock Price Forecasting",
-    "text": "Stock Price Forecasting"
+    "section": "What Comes Next?",
+    "text": "What Comes Next?\n\nWhich word would you put in the blank? Try both sentences.\n\n\nI left my bike at the _____\nI borrowed a book from the _____\n\n\nNext token\nBike\nBook\n\n\n\nrack\n12\n1\n\n\nstation\n6\n2\n\n\nlibrary\n2\n17\n\n\n\n\n\nToy model with 20 invented examples for each sentence. Here each word is a token. In a real language model, a token can be part of a word."
   },
   {
-    "objectID": "slides/02-overview-slides.html#risk-factors-for-cancer",
-    "href": "slides/02-overview-slides.html#risk-factors-for-cancer",
+    "objectID": "slides/02-overview-slides.html#llm",
+    "href": "slides/02-overview-slides.html#llm",
     "title": "Overview of Statistical Machine Learning 💻",
-    "section": "Risk Factors for Cancer",
-    "text": "Risk Factors for Cancer"
+    "section": "How Does a Language Model Learn?",
+    "text": "How Does a Language Model Learn?\nA large language model (LLM), like those behind ChatGPT, uses a neural network as a statistical model. It assigns probabilities to possible next tokens.\n\nI borrowed a book from the library\n\n\n\n\nTraining data. The text itself supplies the label, here library.\n\nLearning algorithm. A low probability for the observed token gives a large loss. A gradient-based algorithm updates weights shared across contexts.\n\nGeneration. Use the learned weights to choose or sample a token, append it and repeat.\n\n\n\n\nOur toy model gave library 85%. Does that verify where I got the book?\n\n\nSource: Jurafsky and Martin, Speech and Language Processing"
   },
   {
-    "objectID": "slides/02-overview-slides.html#how-we-solve-real-life-problems",
-    "href": "slides/02-overview-slides.html#how-we-solve-real-life-problems",
+    "objectID": "slides/02-overview-slides.html#problems",
+    "href": "slides/02-overview-slides.html#problems",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "How We Solve Real-Life Problems",
-    "text": "How We Solve Real-Life Problems\n\nWe describe and formulate our problems/questions by models.\n\n\n\nSolve problems/Answer questions by doing inference and/or predictions from the built model using the information from the data and computer algorithms.\n\n\n\n\nSo what is (Statistical) Machine Learning?\n\n\nMathematical/statistical or machine learning models.\nwe know the eating habits from a data of 100 american people. How do we know the the eating habits of all the people in the united states.\nIf we know someone’s GPA and major, how can we predict his salary after graduation?"
+    "text": "How We Solve Real-Life Problems\nStatistical machine learning uses data to learn patterns. The question determines what we want to learn and how we check the result.\n\nSuppose we have GPA, major and starting salary for recent graduates.\n\n\nPrediction · Given a new graduate’s GPA and major, what starting salary would you predict?\n\nInference · Among graduates with the same major, how does average salary vary with GPA?\n\n\n\n\nWe can fit one model to address both questions. What would count as a good answer in each case?"
   },
   {
-    "objectID": "slides/02-overview-slides.html#machine-learning-vs.-statistical-learning",
-    "href": "slides/02-overview-slides.html#machine-learning-vs.-statistical-learning",
+    "objectID": "slides/02-overview-slides.html#mitchell",
+    "href": "slides/02-overview-slides.html#mitchell",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "Machine Learning vs. Statistical Learning",
-    "text": "Machine Learning vs. Statistical Learning\n\n\nMachine learning (ML) is a field in Computer Science (CS).\n\n\n“A computer program is said to learn from experience(E) with respect to some class of tasks (T) and performance measure (P) if its performance at tasks in T, as measured by P, improves with experience E.” – Tom Mitchell, Professor of ML at Carnegie Mellon University\n\n\ncomputer programs = computing software and system\nexperience = data (objective and/or subjective)\ntasks = problems being solved by the computing system\n\n\n\nThe ML algorithms are mainly for predictive modeling problems, and many have been borrowed from Statistics, for example, linear regression.\nML is a CS perspective on modeling data with a focus on algorithmic methods.\n\n\n\n\nWait, I am a statistical modeler (computational statistician), and this is exactly what I am doing!\n\nMachine Learning is the study of computer algorithms that improve automatically through experience."
+    "text": "Machine Learning vs. Statistical Learning\nMachine learning has strong roots in computer science.\n\nA computer program is said to learn from experience E with respect to some class of tasks T and performance measure P, if its performance at tasks in T, as measured by P, improves with experience E.\n— Tom Mitchell, Machine Learning\n\n\n\nE is the experience, often data.\n\nT is the task we want the program to perform.\n\nP measures how well it performs that task.\n\n\n\nWhat would E, T and P be for our recommender system?"
   },
   {
-    "objectID": "slides/02-overview-slides.html#machine-learning-vs.-statistical-learning-1",
-    "href": "slides/02-overview-slides.html#machine-learning-vs.-statistical-learning-1",
+    "objectID": "slides/02-overview-slides.html#statistical",
+    "href": "slides/02-overview-slides.html#statistical",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "Machine Learning vs. Statistical Learning",
-    "text": "Machine Learning vs. Statistical Learning\n\n\nStatistical learning, used to be called Applied Statistics (what a “fancy” name, 🤣), arose as a subfield of Statistics.\n\n\n\nStatistical learning refers to a set of tools for modeling and understanding complex datasets. – An Introduction to Statistical Learning\n\n\n…to extract important patterns and trends, and understand “what the data says.” We call this learning from data. – The Elements of Statistical Learning\n\n\ntools = mathematics, computing hardware/software/architecture, programming languages, algorithms, etc.\nStatistical learning is a mathematical perspective on modeling data with a focus on goodness of fit.\n\nhttps://machinelearningmastery.com/relationship-between-applied-statistics-and-machine-learning/"
+    "text": "Machine Learning vs. Statistical Learning\n\nStatistical learning refers to a set of tools for modeling and understanding complex datasets.\n— An Introduction to Statistical Learning\n\n\nMachine learning often emphasizes algorithms and automation.\nStatistical learning often emphasizes modeling, interpretability and uncertainty.\n\n\nConsider a recommender system.\n\nHow quickly can we update recommendations when a new rating arrives?\nHow sure are we that the updated recommendations are better?\n\nBoth perspectives matter when we decide whether to use the system."
   },
   {
-    "objectID": "slides/02-overview-slides.html#machine-learning-vs.-statistical-learning-2",
-    "href": "slides/02-overview-slides.html#machine-learning-vs.-statistical-learning-2",
-    "title": "Overview of Statistical Machine Learning 💻",
-    "section": "Machine Learning vs. Statistical Learning",
-    "text": "Machine Learning vs. Statistical Learning\n\nMachine learning emphasizes algorithms and automation.\nStatistical learning emphasizes modeling, interpretability, and uncertainty.\n\n\n\nThe distinction is blur:\n\nA machine learner needs a well-built statistical model that quantifies uncertainty about prediction\nA statistical learner needs a computationally efficient algorithm to deal with large complex data.\n\n\n\n\n\n\nBUT, one thing for sure. Machine learning has the upper hand in marketing!"
-  },
-  {
-    "objectID": "slides/02-overview-slides.html#fancy-terms-and-larger-grant",
-    "href": "slides/02-overview-slides.html#fancy-terms-and-larger-grant",
-    "title": "Overview of Statistical Machine Learning 💻",
-    "section": "Fancy Terms and Larger Grant!",
-    "text": "Fancy Terms and Larger Grant!\n\nSource: http://statweb.stanford.edu/~tibs/stat315a/glossary.pdf"
-  },
-  {
-    "objectID": "slides/02-overview-slides.html#section-1",
-    "href": "slides/02-overview-slides.html#section-1",
-    "title": "Overview of Statistical Machine Learning 💻",
-    "section": "",
-    "text": "Source: All of Statistics"
-  },
-  {
-    "objectID": "slides/02-overview-slides.html#types-of-learning",
-    "href": "slides/02-overview-slides.html#types-of-learning",
+    "objectID": "slides/02-overview-slides.html#types",
+    "href": "slides/02-overview-slides.html#types",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "Types of Learning",
-    "text": "Types of Learning\n\nSource: https://towardsdatascience.com/machine-learning-algorithms-in-laymans-terms-part-1-d0368d769a7b"
+    "text": "Types of Learning\n\nSource: Machine Learning Algorithms in Layman’s Terms\nLook at the feedback available during learning. It can be a target, a reward for an action, or just the observations themselves."
   },
   {
-    "objectID": "slides/02-overview-slides.html#supervised-learning",
-    "href": "slides/02-overview-slides.html#supervised-learning",
+    "objectID": "slides/02-overview-slides.html#tasks",
+    "href": "slides/02-overview-slides.html#tasks",
+    "title": "Overview of Statistical Machine Learning 💻",
+    "section": "One Dataset, Three Questions",
+    "text": "One Dataset, Three Questions\nAt 6 p.m. we plan for tomorrow’s 8–9 a.m. bike pickups. Each row is one morning at one station.\n\n\n\nMorning\nForecast (°C)\nPrevious pickups\nPickups\n\n\n\nJan 11\n2\n14\n12\n\n\nJan 12\n4\n12\n18\n\n\nJan 13\n5\n18\n24\n\n\nJan 14\n1\n24\n16\n\n\n\n\n\nSynthetic data. The temperature forecast and the previous morning’s pickups are known by 6 p.m."
+  },
+  {
+    "objectID": "slides/02-overview-slides.html#supervised",
+    "href": "slides/02-overview-slides.html#supervised",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "Supervised Learning",
-    "text": "Supervised Learning\n\nResponse \\(Y\\) (output, outcome, target, label, dependent/endogenous variable)\nVector of \\(p\\) predictors \\(X = (X_1, X_2, \\dots, X_p)\\) (inputs, features, regressors, covariates, explanatory/exogenous/independent variable).\n\n\n\nRegression: \\(Y\\) is numeric (e.g price, blood pressure). (if \\(p\\) = 1, simple regression; if \\(p\\) &gt; 1, multiple regression)\nClassification: \\(Y\\) is categorical (e.g survived/died, digit 0-9 (MNIST), cancer class of tissue sample).\n\n\n\n\nTraining data \\(\\mathcal{D} = \\{(x_1, y_1), \\dots ,(x_n , y_n)\\} =\\{(x_i, y_i)\\}_{i=1}^n\\), \\(x_i \\in \\mathbf{R}^p\\), \\(y_i \\in \\mathbf{R}^d\\).\n\n\n\nGoal: Use training data (E) to train our model for better (w.r.t. P) inference/prediction (T) on the response.\n\nLearn a mapping from inputs to outputs \\(Y = f(X)\\)."
+    "text": "Supervised Learning\n\nResponse \\(Y\\) (output, outcome, target, label or dependent variable).\nVector of \\(p\\) predictors \\(X=(X_1,\\ldots,X_p)\\) (inputs, features, regressors or covariates).\n\n\n\n\nRegression predicts a numerical outcome, such as price or blood pressure.\n\nClassification predicts a category, such as spam or ordinary email, or a handwritten digit.\n\n\n\n\nTraining data \\(\\mathcal{D}=\\{(x_i,y_i)\\}_{i=1}^n\\), with \\(x_i \\in \\mathbf{R}^p\\).\nLearn \\(\\hat f\\) from training data (E) to predict \\(Y\\) (T). Measure performance on new cases (P).\n\n\nOn Jan 13, the same inputs \\((5,18)\\) give us two possible labels, \\(24\\) pickups or “busy,” depending on the task."
   },
   {
-    "objectID": "slides/02-overview-slides.html#regression-example",
-    "href": "slides/02-overview-slides.html#regression-example",
+    "objectID": "slides/02-overview-slides.html#wage",
+    "href": "slides/02-overview-slides.html#wage",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "Regression Example",
-    "text": "Regression Example\n\nGoal: Establish the relationship between salary and demographic variables.\n\n\nSource: ISL Fig. 1.1"
+    "text": "Regression Example\n\nGoal: Establish the relationship between wage and demographic variables.\n\n\nSource: ISL, Figure 1.1\nLook at workers aged 40. Why can’t the fitted curve predict everyone’s wage exactly?"
   },
   {
-    "objectID": "slides/02-overview-slides.html#statistics-nah-machine-learning-neat",
-    "href": "slides/02-overview-slides.html#statistics-nah-machine-learning-neat",
+    "objectID": "slides/02-overview-slides.html#same-line",
+    "href": "slides/02-overview-slides.html#same-line",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "Statistics Nah… Machine Learning Neat!",
-    "text": "Statistics Nah… Machine Learning Neat!\n\nSource: https://towardsdatascience.com/the-actual-difference-between-statistics-and-machine-learning-64b49f07ea3"
+    "text": "Statistics Nah… Machine Learning Neat!\n\nSource: The Actual Difference Between Statistics and Machine Learning\nThe fitted line is our model. A learning algorithm uses data to choose its slope and intercept."
   },
   {
-    "objectID": "slides/02-overview-slides.html#statistics-nah-machine-learning-neat-1",
-    "href": "slides/02-overview-slides.html#statistics-nah-machine-learning-neat-1",
-    "title": "Overview of Statistical Machine Learning 💻",
-    "section": "Statistics Nah… Machine Learning Neat!",
-    "text": "Statistics Nah… Machine Learning Neat!"
-  },
-  {
-    "objectID": "slides/02-overview-slides.html#classification-example",
-    "href": "slides/02-overview-slides.html#classification-example",
+    "objectID": "slides/02-overview-slides.html#filter",
+    "href": "slides/02-overview-slides.html#filter",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "Classification Example",
-    "text": "Classification Example\n\nGoal: Build a customized spam filtering system\n\n\nSource: http://penplusbytes.org/strategies-for-dealing-with-e-mail-spam/"
+    "text": "Classification Example\n\nGoal: Build a customized spam filtering system.\n\n\nSource: Penplusbytes\nWhich error costs you more, letting spam through or hiding a legitimate email?"
   },
   {
-    "objectID": "slides/02-overview-slides.html#classification-example-1",
-    "href": "slides/02-overview-slides.html#classification-example-1",
+    "objectID": "slides/02-overview-slides.html#spam",
+    "href": "slides/02-overview-slides.html#spam",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "Classification Example",
-    "text": "Classification Example\n\n\n\n\nSource: https://www.yesware.com/blog/email-spam/\n\n\n\n\nData: 4601 emails sent to George at HP, before 2000. Each is labeled as spam or email.\nInputs: relative frequencies of 57 of the commonly occurring words and punctuation marks.\n\n\n\n\n\nSource: ESL Tbl. 1.1"
+    "text": "Classification Example\n\n\n\n\nSource: Yesware\n\n\n\n\n\nSpambase has 4,601 messages labeled spam or ordinary email.\nIts 57 inputs include word and character frequencies and runs of capital letters.\n\n\n\n\n\nSource: ESL, Table 1.1\n\n\n\n\nIf 5 of 100 messages are spam, what accuracy do we get by sending everything to the inbox?"
   },
   {
-    "objectID": "slides/02-overview-slides.html#objectives-of-supervised-learning",
-    "href": "slides/02-overview-slides.html#objectives-of-supervised-learning",
+    "objectID": "slides/02-overview-slides.html#objectives",
+    "href": "slides/02-overview-slides.html#objectives",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "Objectives of Supervised Learning",
-    "text": "Objectives of Supervised Learning\nBased on the training data (E) we’d like to :\n\n(T) Prediction: Accurately predict unseen test cases.\n\nGiven a new test input (age, year, education), what is predicted salary level?\nGiven a new bunch of words in the email, the email is a spam or normal message?\n\n\n\n\n\n(T) Inference Understand which inputs affect the outcome, and how.\n\nIf education is up one level, how much salary will increase on average?\nIf “!” increases one more time, how much percentage does the probability of being labeled as spam go up?\n\n\n\n\n\n\n(P) Assess the quality of our predictions and inferences.\n\nUse evalution metrics to assess the performance of a machine learning model/algorithm."
+    "text": "Objectives of Supervised Learning\nBased on the training data (E), we would like to pursue two goals.\n\n(T) Prediction · Accurately predict unseen test cases.\n\nGiven age, year and education, what wage would you predict for a new worker?\nGiven the words in a new email, is it spam?\n\n\n\n\n\n(T) Inference · Understand how inputs are related to the outcome.\n\nAt the same age and year, how do mean wages differ across education levels?\nHow does the probability of spam vary with the frequency of “!”?\n\n\n\n\n\n\n(P) Assess the quality of our predictions and inferences.\n\nMeasure prediction error on new cases. Quantify uncertainty in estimated associations.\n\n\n\n\nCan the education comparison alone tell us the effect of another year in school?"
   },
   {
-    "objectID": "slides/02-overview-slides.html#unsupervised-learning",
-    "href": "slides/02-overview-slides.html#unsupervised-learning",
+    "objectID": "slides/02-overview-slides.html#unsupervised",
+    "href": "slides/02-overview-slides.html#unsupervised",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "Unsupervised Learning",
-    "text": "Unsupervised Learning\n\nNo outcome variable, just a set of features measured on a set of samples.\nOur training sample is \\(\\mathcal{D} = \\{x_1, \\dots, x_n\\}\\), \\(x_i \\in \\mathbf{R}^p\\).\n\n\n\nObjective is more fuzzy\n\nfind groups of samples or features that behave similarly (Clustering)\n\nfind linear combinations of features with the most variation (Dimension Reduction).\n\n\n\n\n\n\nDifficult to know how well you are doing.\nCan be useful as a pre-processing step for supervised learning."
+    "text": "Unsupervised Learning\n\nWe work with a set of features and no designated outcome for the task.\nOur training sample is \\(\\mathcal{D}=\\{x_1,\\dots,x_n\\}\\), with \\(x_i\\in\\mathbf{R}^p\\).\n\n\n\nWe can learn structure in two ways.\n\nFind groups of observations or features that behave similarly (clustering).\nFind combinations of features that retain most of the variation (principal component analysis, a form of dimension reduction).\n\n\n\n\n\n\nIt can be difficult to know how well we are doing.\nA learned representation can also serve as input to supervised learning."
   },
   {
-    "objectID": "slides/02-overview-slides.html#clustering-example",
-    "href": "slides/02-overview-slides.html#clustering-example",
+    "objectID": "slides/02-overview-slides.html#clusters",
+    "href": "slides/02-overview-slides.html#clusters",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "Clustering Example",
-    "text": "Clustering Example\n\nCustomer Segmentation: dividing customers into groups or clusters on the basis of common characteristics.\n\n\nSource: https://www.datacamp.com/community/tutorials/introduction-customer-segmentation-python"
+    "text": "Clustering Example\n\nCustomer segmentation divides customers into groups based on common characteristics.\n\n\nSource: DataCamp\nWould you expect the same groups if we replaced income with spending?"
   },
   {
-    "objectID": "slides/02-overview-slides.html#deep-learning",
-    "href": "slides/02-overview-slides.html#deep-learning",
+    "objectID": "slides/02-overview-slides.html#deep",
+    "href": "slides/02-overview-slides.html#deep",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "Deep Learning",
-    "text": "Deep Learning\n\nAn (artifical) neural network is a machine learning model inspired by the biological neural networks that constitute animal brains.\n\n\n\n\n\nSource: Wiki"
+    "text": "Deep Learning\nNeural networks transform inputs through connected layers. A deep neural network has multiple hidden layers.\n\n\n\n\n\n\nSource: Glosser.ca\n\n\n\n\n\n\n\n\nSource: ISL, Chapter 10\n\n\n\n\n\nThe network on the right has an output for each digit. What would the outputs represent in a language model?"
   },
   {
-    "objectID": "slides/02-overview-slides.html#section-2",
-    "href": "slides/02-overview-slides.html#section-2",
-    "title": "Overview of Statistical Machine Learning 💻",
-    "section": "",
-    "text": "A neural network with several hidden layers is called a deep neural network, or deep learning.\n\nSource: ISL Ch 10"
-  },
-  {
-    "objectID": "slides/02-overview-slides.html#accuracy-and-interpretability-trade-off",
-    "href": "slides/02-overview-slides.html#accuracy-and-interpretability-trade-off",
+    "objectID": "slides/02-overview-slides.html#flexibility",
+    "href": "slides/02-overview-slides.html#flexibility",
     "title": "Overview of Statistical Machine Learning 💻",
     "section": "Accuracy and Interpretability Trade-Off",
-    "text": "Accuracy and Interpretability Trade-Off\n\n\n\nSource: ISL Fig. 2.7flexibility: a model is flexible if the model performs quite good for various types of data."
+    "text": "Accuracy and Interpretability Trade-Off\n\nSource: ISL, Figure 2.7\nThe horizontal axis is flexibility. Can we tell which method predicts most accurately on new data?"
+  },
+  {
+    "objectID": "slides/02-overview-slides.html#exit",
+    "href": "slides/02-overview-slides.html#exit",
+    "title": "Overview of Statistical Machine Learning 💻",
+    "section": "Your Turn · Lunch on Campus",
+    "text": "Your Turn · Lunch on Campus\nAt 10 a.m., a dining hall manager knows the weekday, reservation count and campus event schedule. Each row describes one lunch service.\n\n\n\n\n\n\nThe manager’s question\nDecision\n\n\n\nHow many meals will we serve?\nPlan quantities\n\n\nWill we serve more than 400 meals?\nOpen an extra line\n\n\nWhich days have similar reservation and event patterns?\nGroup comparable days\n\n\n\n\nChoose one question. Name the target, if any, and the learning task. How would you check the result?\n\n“I would use _____ because _____. I would switch to _____ if _____.”"
   },
   {
     "objectID": "course-syllabus.html",

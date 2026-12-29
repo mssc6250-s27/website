@@ -154,322 +154,748 @@ Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <
 </div>
 </div>
 
-</section><section><section id="imageobject-recognition" class="slide level2"><h2>Image/Object Recognition</h2>
-<div class="r-stack">
-<p><img data-src="./images/02-overview/maru1.JPG" class="absolute" style="top: 100px; left: 0px; width: 500px; "><img data-src="./images/02-overview/fatty2.JPG" class="absolute" style="top: 100px; left: 550px; width: 500px; "><img data-src="./images/02-overview/fatty3.JPG" class="absolute" style="top: 100px; left: 1150px; width: 500px; "><img data-src="./images/02-overview/maru5.JPG" class="absolute" style="bottom: 50px; right: 50px; width: 500px; "><img data-src="./images/02-overview/maru2.JPG" class="absolute" style="bottom: 10px; right: 650px; width: 500px; "><img data-src="./images/02-overview/fatty1.JPG" class="absolute" style="bottom: 10px; right: 1550px; height: 400px; "><img data-src="./images/02-overview/maru4.JPG" class="absolute" style="bottom: 10px; right: 1250px; height: 400px; "></p>
-<p><img data-src="./images/02-overview/cifar.png" class="fragment" width="1600"></p>
-<p><img data-src="./images/02-overview/traffic-recog.jpg" class="fragment" width="1600"></p>
+</section><section><section id="recognition" class="slide level2"><h2>Image/Object Recognition</h2>
+<div class="question">
+<p>How does the cost of a wrong label change from a photo album to a busy street?</p>
 </div>
-<aside class="notes"><ul>
-<li>Machine learning is everywhere.</li>
-<li>Can we train a machine to have an ability to recognize dogs and cats?</li>
-<li>hundreds of thousands of objects?</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section id="recommender-system" class="slide level2"><h2>Recommender System</h2>
-
-<img data-src="https://upload.wikimedia.org/wikipedia/commons/5/52/Collaborative_filtering.gif" class="quarto-figure quarto-figure-center r-stretch" width="1600"><aside class="notes"><ul>
-<li>watch one video on YouTube, then lots of other videos that never show up pop up.</li>
-<li>Check some items on Amazon, then it recommends some other items saying “you may also like XXX”</li>
-<li>This kind of recommendation relies on machine learning.</li>
-<li>How does the model know you may also like those items. Well the model learn this from other customer surfing and purchasing history.</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section id="covid-detection" class="slide level2"><h2>COVID Detection</h2>
-
-<img data-src="./images/02-overview/covid_lung.jpeg" class="quarto-figure quarto-figure-center r-stretch" style="width:50.0%"></section><section id="stock-price-forecasting" class="slide level2"><h2>Stock Price Forecasting</h2>
-
-<img data-src="./images/02-overview/stock.jpeg" class="quarto-figure quarto-figure-center r-stretch" width="480"></section><section id="risk-factors-for-cancer" class="slide level2"><h2>Risk Factors for Cancer</h2>
-<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/02-overview/cancer-risk.webp&quot;)">
+<div class="r-stack photos">
+<div class="pets">
+<div class="cell" data-layout-align="center" data-original.code="[&quot;knitr::include_graphics(file.path(&quot;images/02-overview&quot;,&quot;,&quot;  c(&quot;maru1.JPG&quot;, &quot;fatty2.JPG&quot;, &quot;fatty3.JPG&quot;, &quot;maru5.JPG&quot;,&quot;,&quot;    &quot;fatty1.JPG&quot;, &quot;maru2.JPG&quot;, &quot;maru4.JPG&quot;)))&quot;]">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><a href="https://www.verywellhealth.com/cancer-causes-513773"><img data-src="./images/02-overview/cancer-risk.webp" class="quarto-figure quarto-figure-center" style="width:70.0%"></a></p>
+<figure><p><img data-src="images/02-overview/maru1.JPG" class="quarto-figure quarto-figure-center" alt="The same cat and dog at different ages, in different poses and in a costume." width="152" height="315"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="images/02-overview/fatty2.JPG" class="quarto-figure quarto-figure-center" alt="The same cat and dog at different ages, in different poses and in a costume." width="60" height="315"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="images/02-overview/fatty3.JPG" class="quarto-figure quarto-figure-center" alt="The same cat and dog at different ages, in different poses and in a costume." width="299" height="315"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="images/02-overview/maru5.JPG" class="quarto-figure quarto-figure-center" alt="The same cat and dog at different ages, in different poses and in a costume." width="341" height="315"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="images/02-overview/fatty1.JPG" class="quarto-figure quarto-figure-center" alt="The same cat and dog at different ages, in different poses and in a costume." width="142" height="315"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="images/02-overview/maru2.JPG" class="quarto-figure quarto-figure-center" alt="The same cat and dog at different ages, in different poses and in a costume." width="240" height="315"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="images/02-overview/maru4.JPG" class="quarto-figure quarto-figure-center" alt="The same cat and dog at different ages, in different poses and in a costume." width="102" height="315"></p>
 </figure>
 </div>
 </div>
 </div>
-<!-- ## Credit Card Fraud Detection -->
-</section><section id="how-we-solve-real-life-problems" class="slide level2"><h2>How We Solve Real-Life Problems</h2>
-<ul>
-<li>We describe and formulate our problems/questions by <strong>models</strong>.</li>
-</ul>
+</div>
+<div class="fragment photo-overlay">
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/02-overview/cifar.png&quot;)">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="./images/02-overview/cifar.png" alt="Images grouped into ten classes, including cats and dogs." width="163" height="605"></p>
+<figcaption>Source: <a href="https://www.cs.toronto.edu/~kriz/cifar.html">CIFAR-10</a></figcaption></figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment photo-overlay">
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/02-overview/traffic-recog.jpg&quot;)">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="./images/02-overview/traffic-recog.jpg" class="quarto-figure quarto-figure-center" style="width:81.0%" alt="A street scene with bounding boxes around pedestrians, vehicles and traffic lights."></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><section id="recommender" class="slide level2"><h2>Recommender System</h2>
+<div class="columns">
+<div class="column" style="width:51%;">
+<div class="ratings-window">
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/02-overview/ratings.webp&quot;)">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="./images/02-overview/ratings.webp" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Users rate four items. The last user's rating of a video is missing."></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="source-line">
+<p>Source: <a href="https://commons.wikimedia.org/wiki/File:Collaborative_filtering.gif">Moshanin, Collaborative filtering</a></p>
+</div>
+</div><div class="column" style="width:49%;">
+<p>You watch one video on YouTube. A few minutes later, several related videos appear in your recommendations.</p>
+<div class="question">
+<p>Would the last user like this video? Whose ratings would you use?</p>
+</div>
+<div id="ratings" class="ml-demo">
+<p>Watch how the same ratings appear in a network and in a table.</p>
+</div>
+</div></div>
+</section><section id="applications" class="slide level2"><h2>Applications of Statistical Learning</h2>
+<div class="columns">
+<div class="column" style="width:33%;">
+<p><strong>COVID Detection</strong></p>
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/02-overview/covid_lung.jpeg&quot;)">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="./images/02-overview/covid_lung.jpeg" style="width:95.0%" alt="Three example chest images with supplied labels. The examples do not establish diagnostic accuracy."></p>
+<figcaption>Source: Panagis Galiatsatos</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Classify a new patient’s image using a labeled training sample.</p>
+</div><div class="column" style="width:34%;">
+<p><strong>Stock Price Forecasting</strong></p>
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/02-overview/stock.jpeg&quot;)">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="./images/02-overview/stock.jpeg" class="quarto-figure quarto-figure-center" style="width:95.0%" alt="Illustrative financial time series with several curves changing over time."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Predict the next closing price using information available today.</p>
+</div><div class="column" style="width:33%;">
+<p><strong>Risk Factors for Cancer</strong></p>
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/02-overview/cancer-risk.webp&quot;)">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="./images/02-overview/cancer-risk.webp" style="width:95.0%" alt="An illustration of factors researchers might consider in an observational study of cancer risk."></p>
+<figcaption>Source: <a href="https://www.verywellhealth.com/cancer-causes-513773">Verywell Health</a></figcaption></figure>
+</div>
+</div>
+</div>
+<p>Estimate how risk varies across groups in an observational study.</p>
+</div></div>
 <div class="fragment">
-<ul>
-<li>Solve problems/Answer questions by doing <strong>inference</strong> and/or <strong>predictions</strong> from the built model using the information from the data and computer algorithms.</li>
-</ul>
+<div class="takeaway">
+<p>The first two tasks predict new outcomes. The third asks about an association.</p>
+</div>
+</div>
+</section><section id="next-token" class="slide level2"><h2>What Comes Next?</h2>
+<div class="question">
+<p>Which word would you put in the blank? Try both sentences.</p>
+</div>
+<div id="tokens" class="ml-demo">
+<p>I left my bike at the _____</p>
+<p>I borrowed a book from the _____</p>
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Next token</th>
+<th style="text-align: right;">Bike</th>
+<th style="text-align: right;">Book</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">rack</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">station</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">library</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">17</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="source-line">
+<p>Toy model with 20 invented examples for each sentence. Here each word is a token. In a real language model, a token can be part of a word.</p>
+</div>
+</section><section id="llm" class="slide level2"><h2>How Does a Language Model Learn?</h2>
+<p>A <strong>large language model (LLM)</strong>, like those behind ChatGPT, uses a neural network as a statistical model. It assigns probabilities to possible next tokens.</p>
+<div class="example-line">
+<p>I borrowed a book from the <span class="blue">library</span></p>
 </div>
 <div class="fragment">
-<div class="r-fit-text">
-<p><span class="highlight-red">So what is (Statistical) Machine Learning?</span></p>
-</div>
-<aside class="notes"><ul>
-<li>Mathematical/statistical or machine learning models.</li>
-<li>we know the eating habits from a data of 100 american people. How do we know the the eating habits of all the people in the united states.</li>
-<li>If we know someone’s GPA and major, how can we predict his salary after graduation?</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</div>
-</section><section id="machine-learning-vs.-statistical-learning" class="slide level2"><h2>Machine Learning vs.&nbsp;Statistical Learning</h2>
 <ul>
 <li>
-<strong>Machine learning</strong> (ML) is a field in Computer Science (CS).</li>
-</ul>
-<blockquote>
-<p><em>“A <strong>computer program</strong> is said to learn from <strong>experience</strong><span class="red">(E</span></em><span class="red">)</span> with respect to some class of <strong>tasks</strong> <span class="red">(<em>T</em>)</span> and performance measure <span class="red">(<em>P</em>)</span> if its performance at tasks in <em>T</em>, as measured by <em>P</em>, <span style="color: red;">improves with experience</span> <em>E</em>.” – <a href="http://www.cs.cmu.edu/~tom/mlbook.html">Tom Mitchell</a>, Professor of ML at Carnegie Mellon University</p>
-</blockquote>
-<ul>
-<li><p><em>computer programs = computing software and system</em></p></li>
-<li><p><em>experience = data (objective and/or subjective)</em></p></li>
-<li><p><em>tasks = problems being solved by the computing system</em></p></li>
-</ul>
-<div class="fragment">
-<ul>
-<li><p>The ML algorithms are mainly for predictive modeling problems, and many have been borrowed from Statistics, for example, linear regression.</p></li>
-<li><p>ML is a CS perspective on modeling data with a focus on algorithmic methods.</p></li>
+<strong>Training data.</strong> The text itself supplies the label, here <em>library</em>.</li>
+<li>
+<strong>Learning algorithm.</strong> A low probability for the observed token gives a large loss. A gradient-based algorithm updates weights shared across contexts.</li>
+<li>
+<strong>Generation.</strong> Use the learned weights to choose or sample a token, append it and repeat.</li>
 </ul>
 </div>
 <div class="fragment">
-<ul>
-<li>Wait, I am a statistical modeler (computational statistician), and this is exactly what I am doing!</li>
-</ul>
-<aside class="notes"><p>Machine Learning is the study of computer algorithms that improve automatically through experience.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<div class="question">
+<p>Our toy model gave <em>library</em> 85%. Does that verify where I got the book?</p>
 </div>
-</section><section id="machine-learning-vs.-statistical-learning-1" class="slide level2"><h2>Machine Learning vs.&nbsp;Statistical Learning</h2>
+<div class="source-line">
+<p>Source: <a href="https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf">Jurafsky and Martin, <em>Speech and Language Processing</em></a></p>
+</div>
+</div>
+</section><section id="problems" class="slide level2"><h2>How We Solve Real-Life Problems</h2>
+<p><strong>Statistical machine learning</strong> uses data to learn patterns. The question determines what we want to learn and how we check the result.</p>
+<div class="fragment">
+<p>Suppose we have GPA, major and starting salary for recent graduates.</p>
 <ul>
 <li>
-<strong>Statistical learning</strong>, used to be called Applied Statistics (what a “fancy” name, 🤣), arose as a subfield of Statistics.</li>
+<strong>Prediction</strong> · Given a new graduate’s GPA and major, what starting salary would you predict?</li>
+<li>
+<strong>Inference</strong> · Among graduates with the same major, how does average salary vary with GPA?</li>
 </ul>
+</div>
 <div class="fragment">
+<div class="takeaway">
+<p>We can fit one model to address both questions. What would count as a good answer in each case?</p>
+</div>
+</div>
+</section><section id="mitchell" class="slide level2"><h2>Machine Learning vs.&nbsp;Statistical Learning</h2>
+<p><strong>Machine learning</strong> has strong roots in computer science.</p>
 <blockquote>
-<p><em>Statistical learning refers to a set of <strong>tools for modeling and understanding complex datasets</strong>.</em> – <a href="https://www.statlearning.com/">An Introduction to Statistical Learning</a></p>
+<p>A computer program is said to learn from experience <span class="red"><em>E</em></span> with respect to some class of tasks <span class="red"><em>T</em></span> and performance measure <span class="red"><em>P</em></span>, if its performance at tasks in <em>T</em>, as measured by <em>P</em>, <span class="red">improves with experience</span> <em>E</em>.<br>
+— <a href="https://www.cs.cmu.edu/~tom/mlbook.html">Tom Mitchell, <em>Machine Learning</em></a></p>
 </blockquote>
+<ul>
+<li>
+<span class="red"><em>E</em></span> is the experience, often data.</li>
+<li>
+<span class="red"><em>T</em></span> is the task we want the program to perform.</li>
+<li>
+<span class="red"><em>P</em></span> measures how well it performs that task.</li>
+</ul>
+<div class="fragment">
+<div class="question">
+<p>What would <em>E</em>, <em>T</em> and <em>P</em> be for our recommender system?</p>
+</div>
+</div>
+</section><section id="statistical" class="slide level2"><h2>Machine Learning vs.&nbsp;Statistical Learning</h2>
 <blockquote>
-<p><em>…to extract important patterns and trends, and understand “what the data says.” We call this <strong>learning from data</strong>.</em> – <a href="https://hastie.su.domains/ElemStatLearn/">The Elements of Statistical Learning</a></p>
+<p>Statistical learning refers to a set of <strong>tools for modeling and understanding complex datasets</strong>.<br>
+— <a href="https://www.statlearning.com/"><em>An Introduction to Statistical Learning</em></a></p>
 </blockquote>
 <ul>
-<li><p><em>tools = mathematics, computing hardware/software/architecture, programming languages, algorithms, etc.</em></p></li>
-<li><p>Statistical learning is a mathematical perspective on modeling data with a focus on goodness of fit.</p></li>
+<li>Machine learning often emphasizes <strong>algorithms</strong> and <strong>automation</strong>.</li>
+<li>Statistical learning often emphasizes <strong>modeling</strong>, <strong>interpretability</strong> and <strong>uncertainty</strong>.</li>
 </ul>
-<aside class="notes"><p>https://machinelearningmastery.com/relationship-between-applied-statistics-and-machine-learning/</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</div>
-</section><section id="machine-learning-vs.-statistical-learning-2" class="slide level2"><h2>Machine Learning vs.&nbsp;Statistical Learning</h2>
+<div class="fragment">
+<p>Consider a recommender system.</p>
 <ul>
-<li><p>Machine learning emphasizes <strong>algorithms</strong> and <strong>automation</strong>.</p></li>
-<li><p>Statistical learning emphasizes <strong>modeling</strong>, <strong>interpretability</strong>, and <strong>uncertainty</strong>.</p></li>
+<li>How quickly can we update recommendations when a new rating arrives?</li>
+<li>How sure are we that the updated recommendations are better?</li>
+</ul>
+<p>Both perspectives matter when we decide whether to use the system.</p>
+</div>
+</section><section id="types" class="slide level2"><h2>Types of Learning</h2>
+
+<img data-src="./images/02-overview/ml_type.png" style="width:51.0%" alt="Supervised learning uses labels, unsupervised learning seeks structure and reinforcement learning uses rewards." class="r-stretch quarto-figure-center"><p class="caption">Source: <a href="https://towardsdatascience.com/machine-learning-algorithms-in-laymans-terms-part-1-d0368d769a7b">Machine Learning Algorithms in Layman’s Terms</a></p><div class="takeaway">
+<p>Look at the feedback available during learning. It can be a target, a reward for an action, or just the observations themselves.</p>
+</div>
+</section><section id="tasks" class="slide level2"><h2>One Dataset, Three Questions</h2>
+<p>At 6 p.m. we plan for tomorrow’s 8–9 a.m. bike pickups. Each row is one morning at one station.</p>
+<div id="task-switch" class="ml-demo">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Morning</th>
+<th style="text-align: right;">Forecast (°C)</th>
+<th style="text-align: right;">Previous pickups</th>
+<th style="text-align: right;">Pickups</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Jan 11</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jan 12</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Jan 13</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jan 14</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="source-line">
+<p>Synthetic data. The temperature forecast and the previous morning’s pickups are known by 6 p.m.</p>
+</div>
+</section><section id="supervised" class="slide level2"><h2>Supervised Learning</h2>
+<ul>
+<li>Response <span class="math inline">\(Y\)</span> (output, outcome, target, label or dependent variable).</li>
+<li>Vector of <span class="math inline">\(p\)</span> predictors <span class="math inline">\(X=(X_1,\ldots,X_p)\)</span> (inputs, features, regressors or covariates).</li>
 </ul>
 <div class="fragment">
 <ul>
-<li>The distinction is blur:
-<ul>
-<li>A machine learner needs a well-built statistical model that quantifies uncertainty about prediction</li>
-<li>A statistical learner needs a computationally efficient algorithm to deal with large complex data.</li>
-</ul>
-</li>
+<li>
+<strong>Regression</strong> predicts a numerical outcome, such as price or blood pressure.</li>
+<li>
+<strong>Classification</strong> predicts a category, such as spam or ordinary email, or a <a href="https://yann.lecun.com/exdb/mnist/">handwritten digit</a>.</li>
 </ul>
 </div>
 <div class="fragment">
 <ul>
-<li>BUT, one thing for sure. Machine learning has the upper hand in marketing!</li>
+<li>Training data <span class="math inline">\(\mathcal{D}=\{(x_i,y_i)\}_{i=1}^n\)</span>, with <span class="math inline">\(x_i \in \mathbf{R}^p\)</span>.</li>
+<li>Learn <span class="math inline">\(\hat f\)</span> from training data (<span class="red"><em>E</em></span>) to predict <span class="math inline">\(Y\)</span> (<span class="red"><em>T</em></span>). Measure performance on new cases (<span class="red"><em>P</em></span>).</li>
 </ul>
+<div class="example-line">
+<p>On Jan 13, the same inputs <span class="math inline">\((5,18)\)</span> give us two possible labels, <span class="math inline">\(24\)</span> pickups or “busy,” depending on the task.</p>
 </div>
-</section><section id="fancy-terms-and-larger-grant" class="slide level2"><h2>Fancy Terms and Larger Grant!</h2>
-
-<img data-src="./images/02-overview/glossary.png" class="r-stretch quarto-figure-center"><p class="caption">Source: http://statweb.stanford.edu/~tibs/stat315a/glossary.pdf</p></section><section id="section-1" class="slide level2"><h2></h2>
-
-<img data-src="./images/02-overview/dictionary.png" style="width:100.0%" class="r-stretch quarto-figure-center"><p class="caption">Source: All of Statistics</p></section><section id="types-of-learning" class="slide level2"><h2>Types of Learning</h2>
-
-<img data-src="./images/02-overview/ml_type.png" style="width:78.0%" class="r-stretch quarto-figure-center"><p class="caption">Source: https://towardsdatascience.com/machine-learning-algorithms-in-laymans-terms-part-1-d0368d769a7b</p></section><section id="supervised-learning" class="slide level2"><h2>Supervised Learning</h2>
-<ul>
-<li><p>Response <span class="math inline">\(Y\)</span> (output, outcome, target, label, dependent/endogenous variable)</p></li>
-<li><p>Vector of <span class="math inline">\(p\)</span> predictors <span class="math inline">\(X = (X_1, X_2, \dots, X_p)\)</span> (inputs, features, regressors, covariates, explanatory/exogenous/independent variable).</p></li>
-</ul>
-<div class="fragment">
-<ul>
-<li><p><strong>Regression</strong>: <span class="math inline">\(Y\)</span> is numeric (e.g price, blood pressure). (if <span class="math inline">\(p\)</span> = 1, simple regression; if <span class="math inline">\(p\)</span> &gt; 1, multiple regression)</p></li>
-<li><p><strong>Classification</strong>: <span class="math inline">\(Y\)</span> is categorical (e.g survived/died, digit 0-9 (<a href="https://yann.lecun.com/exdb/mnist/">MNIST</a>), cancer class of tissue sample).</p></li>
-</ul>
 </div>
-<div class="fragment">
+</section><section id="wage" class="slide level2"><h2>Regression Example</h2>
 <ul>
-<li>Training data <span class="math inline">\(\mathcal{D} = \{(x_1, y_1), \dots ,(x_n , y_n)\} =\{(x_i, y_i)\}_{i=1}^n\)</span>, <span class="math inline">\(x_i \in \mathbf{R}^p\)</span>, <span class="math inline">\(y_i \in \mathbf{R}^d\)</span>.</li>
+<li>Goal: Establish the relationship between wage and demographic variables.</li>
 </ul>
+
+<img data-src="./images/02-overview/regression_wage.png" style="width:71.0%" alt="Wage plotted against age, year and education level. Wages vary considerably at the same age." class="r-stretch quarto-figure-center"><p class="caption">Source: ISL, Figure 1.1</p><div class="question">
+<p>Look at workers aged 40. Why can’t the fitted curve predict everyone’s wage exactly?</p>
 </div>
-<div class="fragment">
-<p>Goal: Use training data (<span class="red"><em>E</em></span>) to <em>train</em> our model for better (w.r.t. <span class="red"><em>P</em></span>) inference/prediction (<span class="red"><em>T</em></span>) on the response.</p>
-<ul>
-<li>Learn a <strong>mapping</strong> from inputs to outputs <span class="math inline">\(Y = f(X)\)</span>.</li>
-</ul>
+</section><section id="same-line" class="slide level2"><h2>Statistics Nah… Machine Learning Neat!</h2>
+
+<img data-src="./images/02-overview/regression2019.jpeg" style="width:41.0%" alt="A ten-year challenge joke shows the same linear equation under two different names." class="r-stretch quarto-figure-center"><p class="caption">Source: <a href="https://towardsdatascience.com/the-actual-difference-between-statistics-and-machine-learning-64b49f07ea3">The Actual Difference Between Statistics and Machine Learning</a></p><div class="takeaway">
+<p>The fitted line is our <strong>model</strong>. A <strong>learning algorithm</strong> uses data to choose its slope and intercept.</p>
 </div>
-</section><section id="regression-example" class="slide level2"><h2>Regression Example</h2>
+</section><section id="filter" class="slide level2"><h2>Classification Example</h2>
 <ul>
-<li>Goal: Establish the relationship between salary and demographic variables.</li>
+<li>Goal: Build a customized spam filtering system.</li>
 </ul>
 
-<img data-src="./images/02-overview/regression_wage.png" width="104" class="r-stretch quarto-figure-center"><p class="caption">Source: ISL Fig. 1.1</p></section><section id="statistics-nah-machine-learning-neat" class="slide level2"><h2>Statistics Nah… Machine Learning Neat!</h2>
-
-<img data-src="./images/02-overview/regression2019.jpeg" style="width:78.0%" class="r-stretch quarto-figure-center"><p class="caption">Source: https://towardsdatascience.com/the-actual-difference-between-statistics-and-machine-learning-64b49f07ea3</p></section><section id="statistics-nah-machine-learning-neat-1" class="slide level2"><h2>Statistics Nah… Machine Learning Neat!</h2>
-
-<img data-src="./images/02-overview/regression_tweet.png" class="quarto-figure quarto-figure-center r-stretch" style="width:80.0%"></section><section id="classification-example" class="slide level2"><h2>Classification Example</h2>
-<ul>
-<li>Goal: Build a customized spam filtering system</li>
-</ul>
-
-<img data-src="./images/02-overview/spam_filter.jpg" style="width:55.0%" class="r-stretch quarto-figure-center"><p class="caption">Source: http://penplusbytes.org/strategies-for-dealing-with-e-mail-spam/</p></section><section id="classification-example-1" class="slide level2"><h2>Classification Example</h2>
+<img data-src="./images/02-overview/spam_filter.jpg" style="width:36.0%" alt="An email filter directs a message either to the inbox or the spam folder." class="r-stretch quarto-figure-center"><p class="caption">Source: <a href="http://penplusbytes.org/strategies-for-dealing-with-e-mail-spam/">Penplusbytes</a></p><div class="question">
+<p>Which error costs you more, letting spam through or hiding a legitimate email?</p>
+</div>
+</section><section id="spam" class="slide level2"><h2>Classification Example</h2>
 <div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/02-overview/spam.png&quot;)">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="./images/02-overview/spam.png" style="width:50.0%"></p>
-<figcaption>Source: https://www.yesware.com/blog/email-spam/</figcaption></figure>
+<figure><p><img data-src="./images/02-overview/spam.png" style="width:44.0%" alt="A promotional email with punctuation, prices and capital letters highlighted."></p>
+<figcaption>Source: <a href="https://www.yesware.com/blog/email-spam/">Yesware</a></figcaption></figure>
 </div>
 </div>
 </div>
 <ul>
-<li>Data: 4601 emails sent to George at HP, before 2000. Each is labeled as spam or email.</li>
-<li>Inputs: relative frequencies of 57 of the commonly occurring words and punctuation marks.</li>
+<li>
+<a href="https://archive.ics.uci.edu/dataset/94/spambase">Spambase</a> has 4,601 messages labeled spam or ordinary email.</li>
+<li>Its 57 inputs include word and character frequencies and runs of capital letters.</li>
 </ul>
 <div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/02-overview/spam_data.png&quot;)">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="./images/02-overview/spam_data.png" style="width:50.0%"></p>
-<figcaption>Source: ESL Tbl. 1.1</figcaption></figure>
+<figure><p><img data-src="./images/02-overview/spam_data.png" style="width:56.0%" alt="Average frequencies of selected words in spam and ordinary email."></p>
+<figcaption>Source: ESL, Table 1.1</figcaption></figure>
 </div>
 </div>
 </div>
-</section><section id="objectives-of-supervised-learning" class="slide level2"><h2>Objectives of Supervised Learning</h2>
-<p>Based on the training data (<span class="red"><em>E</em></span>) we’d like to :</p>
+<div class="question">
+<p>If 5 of 100 messages are spam, what accuracy do we get by sending everything to the inbox?</p>
+</div>
+</section><section id="objectives" class="slide level2"><h2>Objectives of Supervised Learning</h2>
+<p>Based on the training data (<span class="red"><em>E</em></span>), we would like to pursue two goals.</p>
 <ul>
-<li>(<span class="red"><em>T</em></span>) <strong>Prediction</strong>: <span style="color:green">Accurately predict unseen test cases.</span>
+<li>(<span class="red"><em>T</em></span>) <strong>Prediction</strong> · <span class="green">Accurately predict unseen test cases.</span>
 <ul>
-<li><span style="color:blue">Given a new test input (age, year, education), what is predicted salary level?</span></li>
-<li><span style="color:blue">Given a new bunch of words in the email, the email is a spam or normal message?</span></li>
+<li><span class="blue">Given age, year and education, what wage would you predict for a new worker?</span></li>
+<li><span class="blue">Given the words in a new email, is it spam?</span></li>
 </ul>
 </li>
 </ul>
 <div class="fragment">
 <ul>
-<li>(<span class="red"><em>T</em></span>) <strong>Inference</strong> <span style="color:green">Understand which inputs affect the outcome, and how.</span>
+<li>(<span class="red"><em>T</em></span>) <strong>Inference</strong> · <span class="green">Understand how inputs are related to the outcome.</span>
 <ul>
-<li><span style="color:blue">If education is up one level, how much salary will increase on average?</span></li>
-<li><span style="color:blue">If “!” increases one more time, how much percentage does the probability of being labeled as spam go up?</span></li>
-</ul>
-</li>
-</ul>
-</div>
-<div class="fragment">
-<ul>
-<li>(<span class="red"><em>P</em></span>) <span style="color:green">Assess the quality of our predictions and inferences.</span>
-<ul>
-<li>Use evalution metrics to assess the performance of a machine learning model/algorithm.</li>
-</ul>
-</li>
-</ul>
-</div>
-</section><section id="unsupervised-learning" class="slide level2"><h2>Unsupervised Learning</h2>
-<ul>
-<li>No outcome variable, just a set of features measured on a set of samples.</li>
-<li>Our training sample is <span class="math inline">\(\mathcal{D} = \{x_1, \dots, x_n\}\)</span>, <span class="math inline">\(x_i \in \mathbf{R}^p\)</span>.</li>
-</ul>
-<div class="fragment">
-<ul>
-<li>Objective is more fuzzy
-<ul>
-<li>find groups of samples or features that behave similarly <strong>(Clustering)</strong>
-</li>
-<li>find linear combinations of features with the most variation <strong>(Dimension Reduction)</strong>.</li>
+<li><span class="blue">At the same age and year, how do mean wages differ across education levels?</span></li>
+<li><span class="blue">How does the probability of spam vary with the frequency of “!”?</span></li>
 </ul>
 </li>
 </ul>
 </div>
 <div class="fragment">
 <ul>
-<li>Difficult to know how well you are doing.</li>
-<li>Can be useful as a pre-processing step for supervised learning.</li>
+<li>(<span class="red"><em>P</em></span>) <span class="green">Assess the quality of our predictions and inferences.</span>
+<ul>
+<li>Measure prediction error on new cases. Quantify uncertainty in estimated associations.</li>
+</ul>
+</li>
+</ul>
+<div class="question">
+<p>Can the education comparison alone tell us the effect of another year in school?</p>
+</div>
+</div>
+</section><section id="unsupervised" class="slide level2"><h2>Unsupervised Learning</h2>
+<ul>
+<li>We work with a set of features and no designated outcome for the task.</li>
+<li>Our training sample is <span class="math inline">\(\mathcal{D}=\{x_1,\dots,x_n\}\)</span>, with <span class="math inline">\(x_i\in\mathbf{R}^p\)</span>.</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>We can learn structure in two ways.
+<ul>
+<li>Find groups of observations or features that behave similarly (<strong>clustering</strong>).</li>
+<li>Find combinations of features that retain most of the variation (<strong>principal component analysis</strong>, a form of dimension reduction).</li>
+</ul>
+</li>
 </ul>
 </div>
-</section><section id="clustering-example" class="slide level2"><h2>Clustering Example</h2>
+<div class="fragment">
 <ul>
-<li>Customer Segmentation: dividing customers into groups or clusters on the basis of common characteristics.</li>
+<li>It can be difficult to know how well we are doing.</li>
+<li>A learned representation can also serve as input to supervised learning.</li>
+</ul>
+</div>
+</section><section id="clusters" class="slide level2"><h2>Clustering Example</h2>
+<ul>
+<li>Customer segmentation divides customers into groups based on common characteristics.</li>
 </ul>
 
-<img data-src="./images/02-overview/clustering.png" style="width:56.0%" class="r-stretch quarto-figure-center"><p class="caption">Source: https://www.datacamp.com/community/tutorials/introduction-customer-segmentation-python</p></section><section id="deep-learning" class="slide level2"><h2>Deep Learning</h2>
-<ul>
-<li>An (artifical) <strong>neural network</strong> is a machine learning model inspired by the biological neural networks that constitute animal brains.</li>
-</ul>
+<img data-src="./images/02-overview/clustering.png" style="width:39.0%" alt="A schematic groups customers by age and income." class="r-stretch quarto-figure-center"><p class="caption">Source: <a href="https://www.datacamp.com/community/tutorials/introduction-customer-segmentation-python">DataCamp</a></p><div class="question">
+<p>Would you expect the same groups if we replaced income with spending?</p>
+</div>
+</section><section id="deep" class="slide level2"><h2>Deep Learning</h2>
+<p>Neural networks transform inputs through connected layers. A <strong>deep neural network</strong> has multiple hidden layers.</p>
 <div class="columns">
-<div class="column" style="width:70%;">
+<div class="column" style="width:43%;">
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/02-overview/Colored_neural_network.svg&quot;)">
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="https://upload.wikimedia.org/wikipedia/commons/4/44/Neuron3.png" width="1000"></p>
-<figcaption>Source: Wiki</figcaption></figure>
+<figure><p><img data-src="./images/02-overview/Colored_neural_network.svg" style="width:94.0%" alt="Three inputs, one hidden layer and two output units."></p>
+<figcaption>Source: <a href="https://commons.wikimedia.org/wiki/File:Colored_neural_network.svg">Glosser.ca</a></figcaption></figure>
 </div>
-</div><div class="column" style="width:30%;">
-<p><img data-src="https://upload.wikimedia.org/wikipedia/commons/4/46/Colored_neural_network.svg" width="600"></p>
+</div>
+</div>
+</div><div class="column" style="width:57%;">
+<div class="cell" data-layout-align="center" data-original.code="knitr::include_graphics(&quot;./images/02-overview/deeplearning.png&quot;)">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="./images/02-overview/deeplearning.png" style="width:94.0%" alt="Several hidden layers connect pixel inputs to output scores for ten digits."></p>
+<figcaption>Source: ISL, Chapter 10</figcaption></figure>
+</div>
+</div>
+</div>
 </div></div>
-</section><section id="section-2" class="slide level2"><h2></h2>
-<p>A neural network with several hidden layers is called a deep neural network, or <strong>deep learning</strong>.</p>
+<div class="question">
+<p>The network on the right has an output for each digit. What would the outputs represent in a language model?</p>
+</div>
+</section><section id="flexibility" class="slide level2"><h2>Accuracy and Interpretability Trade-Off</h2>
 
-<img data-src="./images/02-overview/deeplearning.png" width="1600" class="r-stretch quarto-figure-center"><p class="caption">Source: ISL Ch 10</p></section><section id="accuracy-and-interpretability-trade-off" class="slide level2"><h2>Accuracy and Interpretability Trade-Off</h2>
-<!-- <iframe width="560" height="315" src="./images/02-overview/2_7.pdf"> -->
-<!-- </iframe> -->
+<img data-src="./images/02-overview/2_7.png" style="width:56.0%" alt="A schematic relates flexibility to interpretability. It does not plot test accuracy." class="r-stretch quarto-figure-center"><p class="caption">Source: ISL, Figure 2.7</p><div class="question">
+<p>The horizontal axis is flexibility. Can we tell which method predicts most accurately on new data?</p>
+</div>
+</section><section id="exit" class="slide level2"><h2>Your Turn · Lunch on Campus</h2>
+<p>At <strong>10 a.m.</strong>, a dining hall manager knows the weekday, reservation count and campus event schedule. Each row describes one lunch service.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">The manager’s question</th>
+<th style="text-align: left;">Decision</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">How many meals will we serve?</td>
+<td style="text-align: left;">Plan quantities</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Will we serve more than 400 meals?</td>
+<td style="text-align: left;">Open an extra line</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Which days have similar reservation and event patterns?</td>
+<td style="text-align: left;">Group comparable days</td>
+</tr>
+</tbody>
+</table>
+<div class="your-turn">
+<p>Choose <strong>one</strong> question. Name the target, if any, and the learning task. How would you check the result?</p>
+</div>
+<p>“I would use _____ because _____. I would switch to _____ if _____.”</p>
+<!-- Local to the Overview deck. Counts and outcomes come from the QMD tables.
+The artwork references remain clickable on the corresponding slides.
+Moshanin, Collaborative filtering (17 frames combined as a WebP sprite and retimed).
+https://commons.wikimedia.org/wiki/File:Collaborative_filtering.gif
+Adapted frames licensed under https://creativecommons.org/licenses/by-sa/3.0/
+Colored_neural_network.svg by Glosser.ca, https://creativecommons.org/licenses/by-sa/3.0/
+-->
+<style>
+/* Fix both the nested sections used by S27 and standalone sections. */
+.reveal .slides section.slide.level2 {font-weight:400;text-align:left}
+.reveal .slides section.slide.level2 strong {font-weight:700}
+.reveal .slides .slide.level2 .question,
+.reveal .slides .slide.level2 .your-turn {font-weight:400;padding:1px 23px}
+.reveal .slides .slide.level2 .question p,
+.reveal .slides .slide.level2 .your-turn p {margin:.44em 0}
+.reveal .slides .slide.level2 .your-turn {padding-top:12px}
+.reveal .slides .slide.level2 .your-turn:before {font-size:1em;color:#765100}
+.reveal .slides .source-line,.reveal .slides .slide.level2 figcaption,
+.reveal .slides .slide.level2 p.caption {font-size:25px;color:#515963;text-align:center;font-weight:400;line-height:1.3;margin:10px auto 12px}
+.reveal .source-line p {margin:0}
+.reveal .slides #tokens+.source-line,.reveal .slides #llm .source-line{text-align:left}
+.reveal .slides #llm .example-line {margin:28px auto;font-size:1.22em;text-align:center;border-bottom:2px solid #c7d2dc;border-top:2px solid #c7d2dc}
+.reveal .slides #llm .example-line p {margin:18px 0}
+.reveal .slides .level2 blockquote {width:94%;margin:30px auto;border-left:5px solid #036;background:#f5f7f9;box-shadow:none;padding:1px 26px;font-size:.95em;color:#222}
+.reveal .slides .level2 blockquote p {margin:18px 0}
+.reveal .slides #recognition .photos {height:672px;margin:18px 0}
+.reveal .photos>div {height:100%;width:100%;background:white;align-self:start}
+.reveal .photos .pets .cell {display:flex;justify-content:center;flex-wrap:wrap;gap:16px 22px}
+.reveal .photos :is(figure,p,.cell,.cell-output-display,.quarto-figure) {margin:0;padding:0}
+.reveal .photos .pets img {display:block;width:auto!important;height:317px!important;max-width:415px;max-height:none;object-fit:cover}
+.reveal .photos .photo-overlay img {width:auto!important;height:610px!important;display:block;max-height:none;max-width:100%;margin:auto;object-fit:contain}
+.reveal .photos .photo-overlay:last-child img {height:660px!important}
+.reveal #recommender .columns {align-items:center}
+.reveal #recommender .ratings-window {width:700px;height:675px;overflow:hidden;margin:6px auto}
+.reveal #recommender .ratings-window :is(figure,p,.cell,.cell-output-display,.quarto-figure) {margin:0;padding:0;width:100%}
+.reveal #recommender .ratings-window img {display:block;margin:0;max-width:none!important;max-height:none!important;width:500%!important;height:auto!important}
+.reveal .slides #recommender .column:nth-child(2) {padding:16px 12px;box-sizing:border-box}
+.reveal #recommender .frame-label {color:#036;font-size:.95em;min-height:148px;line-height:1.35}
+.reveal .slides .level2 .ml-demo button {font:600 33px/1.28 "Open Sans",sans-serif;padding:10px 24px;color:#036;background:white;border:2px solid #036;border-radius:6px;cursor:pointer;touch-action:manipulation}
+.reveal .ml-demo .actions {display:flex;align-items:center;gap:18px;margin:29px 0;flex-wrap:wrap}
+.reveal .slides .ml-demo button[aria-pressed=true],.reveal .slides .ml-demo button.primary {color:white;background:#036}
+.reveal .slides .ml-demo button[data-reset] {border-color:#98a8b9;color:#364858}
+.reveal .slides .ml-demo button:hover:not(:disabled) {box-shadow:0 0 0 3px #b5c3d3}
+.reveal .slides .ml-demo button:focus-visible {outline:5px solid #c58500;outline-offset:4px}
+.reveal .slides .ml-demo button:disabled {color:#546473;background:#edf1f4;border-color:#b4c3d2;cursor:default}
+.reveal .slides .ml-demo .status {font-size:33px;line-height:1.35;color:#036;flex:1;margin-left:10px}
+.reveal #tokens .sentence {font-size:1.43em;margin:25px 0 32px}
+.reveal #tokens .sentence span {color:#036;border-bottom:4px solid #fc0}
+.reveal #tokens .choice {display:grid;grid-template-columns:230px 1fr 335px;align-items:center;gap:26px;margin:16px 0}
+.reveal #tokens .choice .track {background:#f0f3f6;border-left:3px solid #708296;height:47px}
+.reveal #tokens .choice .track div {background:#315dee;height:100%;width:0;transition:width .32s}
+.reveal #tokens button[aria-pressed=true]+.track div {background:#036;box-shadow:inset 0 -6px #fc0}
+.reveal #tokens .choice output {font-size:36px;font-variant-numeric:tabular-nums}
+.reveal #tokens .actions:last-child {margin-top:37px}
+.reveal .slides .level2 table {width:100%;font-variant-numeric:tabular-nums;margin:25px auto}
+.reveal .slides .level2 table col {width:auto!important}
+.reveal .slides .level2 table tr>* {vertical-align:middle;padding:13px 24px;box-sizing:border-box}
+.reveal .slides .level2 table tr>th {font-weight:600}
+.reveal .slides #tasks table tr>* {text-align:center!important;width:25%}
+.reveal .slides #tasks table tr>:first-child {text-align:left!important}
+.reveal .slides #tasks table .target {color:#036;background:#fff5d2}
+.reveal .slides #tasks table [hidden] {display:none!important}
+.reveal .slides #tasks table colgroup {display:none}
+.reveal .slides #tasks .source-line {text-align:left}
+.reveal .slides #exit table tr>* {padding:18px}
+.reveal .slides #exit table {margin:44px 0}
+.reveal .slides #spam .cell {margin:8px auto}
+.reveal .slides #spam img {margin:0 auto}
+.reveal .slides #spam ul {margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){.reveal .slides .ml-demo *,.reveal .slides .fragment{transition:none!important}}
+/* Save room for the questions and the existing footer. */
+.reveal .slides section.slide.level2>img.r-stretch {max-height:602px!important;width:auto!important;max-width:95%!important;object-fit:contain;display:block;margin:20px auto 8px}
+.reveal .slides section.slide.level2:is(#filter,#clusters,#wage)>img.r-stretch {max-height:510px!important}
+.reveal .slides #spam figure p {line-height:0}
+.reveal .slides #spam figure figcaption {margin:6px 0}
+.reveal .slides #spam .quarto-figure,.reveal .slides #spam .quarto-figure figure,.reveal .slides #spam .cell-output-display {margin:0}
+.reveal .slides #spam ul li {margin-top:6px}
+.reveal .slides #spam .question {margin-top:10px}
+.reveal .slides #tasks .actions {margin:21px 0}
+.reveal .slides #tasks .ml-demo .status {font-size:32px}
+.reveal .slides .level2 .takeaway {margin:24px 0 0;border-left:5px solid #036;padding:1px 23px;background:#edf3f5;font-size:.93em}
+.reveal .slides .level2 .takeaway p {margin:14px 0}
+.reveal .slides #problems ul li,.reveal .slides #statistical ul li {margin-top:.5em}
+.reveal .slides #problems p:first-of-type {margin:24px 0}
+.reveal .slides #applications .columns {margin:38px 0 24px;align-items:flex-start}
+.reveal .slides #applications .column {box-sizing:border-box;padding-right:22px}
+.reveal .slides #applications .column + .column {padding-left:22px;border-left:1px solid #cbd4df}
+.reveal .slides #applications .column>p:first-child {color:#036;margin:0 0 12px;font-size:.98em;min-height:1.6em}
+.reveal .slides #applications .column>p:last-child {font-size:.96em;line-height:1.42;margin-top:14px}
+.reveal .slides #applications .cell {height:390px;margin:0;padding:0}
+.reveal .slides #applications :is(figure,.quarto-figure,figure p),.reveal .slides #deep :is(figure,.quarto-figure,figure p) {margin:0;padding:0}
+.reveal .slides #applications .cell img {display:block;height:325px!important;object-fit:contain;max-height:none!important;margin:0 auto}
+.reveal .slides #applications .column:nth-child(2) .cell p {margin:0}
+.reveal .slides #deep .column {box-sizing:border-box;text-align:center}
+.reveal .slides #deep .cell {margin:6px 0 18px}
+.reveal .slides #deep .cell img {display:block;object-fit:contain;height:472px!important;max-height:none!important;margin:0 auto}
+.reveal .slides #deep .column+.column {border-left:1px solid #cbd4df}
+.reveal .slides #supervised .example-line {padding:2px 26px;background:#fff9e5;border-left:5px solid #fc0;margin:28px auto}
+.reveal .slides #exit table {font-size:.97em;width:97%}
+.reveal .slides #exit table td:first-child {width:65%}
+.reveal .slides #exit table tr>* {padding:20px 26px;}
+.reveal .slides #exit>p:last-of-type {font-style:italic}
+.reveal .slides .level2>img.r-stretch {max-height:590px!important}
+</style>
+<script>
+(function () {
+  "use strict";
+  function start() {
+    const find = sel => document.querySelector(sel);
+    const make = (tag, name, text) => {
+      const el = document.createElement(tag);
+      if(name) el.className = name;
+      if(text) el.textContent = text;
+      return el;
+    };
+    const actions = () => make('div','actions');
+    const status = () => {
+      const s = make('span','status');
+      s.setAttribute('role','status');
+      return s;
+    };
+    function button(parent, text, run, type='') {
+      const b = make('button',type,text);
+      b.type = 'button';
+      b.addEventListener('click',e=>{e.stopPropagation();run()});
+      if(text==='Reset') b.dataset.reset='';
+      parent.append(b); return b;
+    }
+    const press = (buttons,i)=>buttons.forEach((b,j)=>b.setAttribute('aria-pressed', String(i===j)));
+    document.addEventListener('keydown',e=>{
+      if (!e.target.closest?.('.ml-demo button')) return;
+      if(e.key==='Escape'){e.target.blur();e.preventDefault();e.stopPropagation();}
+      if(e.key==='Enter'||e.key===' ')e.stopPropagation();
+    },true);
 
-<img data-src="./images/02-overview/2_7.png" width="1400" class="r-stretch quarto-figure-center"><p class="caption">Source: ISL Fig. 2.7</p><aside class="notes"><p>flexibility: a model is flexible if the model performs quite good for various types of data.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+    // A single local, tiled image avoids GIF autoplay and per-frame network requests.
+    const box=find('#ratings'), sprite=find('.ratings-window img');
+    const toolbar=actions(), caption=make('p','frame-label');
+    caption.setAttribute('aria-live','polite');
+    box.replaceChildren(toolbar,caption);
+    let frame=0, timer=null;
+    const play=button(toolbar,'Play',toggle,'primary');
+    const step=button(toolbar,'Step',()=>{show(Math.min(16,frame+1)); stop()});
+    button(toolbar,'Reset',()=>{show(0);stop()});
+    const labels={
+      0:'Start with four items.',
+      1:'Each user has rated some items. A thumb records a like or a dislike.',
+      6:'The last user has no video rating yet.',
+      7:'Each row is a user. Each column is an item. A blank is an unknown rating.',
+      13:'Pause here. Which users agree with the last user on the items they both rated?',
+      14:'Users 2 and 3 agree with the last user on every item they both rated.',
+      15:'Both disliked the video. We predict a dislike.',
+      16:'What future observation could we use to check this prediction?'
+    };
+    function show(i) {
+      frame=i;
+      sprite.style.transform='translate('+(-(i%5)*20)+'%,'+(-Math.floor(i/5)*25)+'%)';
+      if(labels[i]) {caption.textContent=labels[i];sprite.alt=labels[i]}
+      step.disabled=i===16;
+    }
+    function stop(){
+      clearTimeout(timer);timer=null;
+      play.textContent=frame===16?'Replay':frame?'Continue':'Play';
+    }
+    function run(){
+      play.textContent='Pause';
+      timer=setTimeout(()=>{
+        show(frame+1);
+        if(frame===13||frame===16)stop(); else run();
+      },({0:1000,6:1450,7:1250,13:380,14:2700,15:2300})[frame]||680);
+    }
+    function toggle(){
+      if(timer!==null){stop();return}
+      if(frame===16)show(0);
+      run();
+    }
+    show(0);
+    function listen(){
+      if(!window.Reveal?.on) return;
+      Reveal.on('slidechanged',e=>{
+        stop();if(e.previousSlide?.contains(document.activeElement))document.activeElement.blur();
+      });
+      Reveal.on('overviewshown',stop);
+    }
+    listen();
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+    window.addEventListener('pagehide',stop);
+    // Next-token probabilities are derived from the counts visible in the QMD.
+    {
+      const root=find('#tokens');
+      const prefixes=[...root.querySelectorAll('p')].map(p=>p.textContent.split('_____')[0]);
+      const table=root.querySelector('table');
+      const rows=[...table.tBodies[0].rows], words=rows.map(r=>r.cells[0].textContent);
+      const names=[...table.tHead.rows[0].cells].slice(1).map(c=>c.textContent);
+      const top=actions(), sentence=make('p','sentence'), bottom=actions(), info=status(), slot=make('span');
+      let ctx,choice,counts,n,open;
+      root.replaceChildren(top,sentence);
+      const modes=names.map((name,i)=>button(top,name,()=>set(i)));
+      button(top,'Reset',()=>set(0));
+      const lines=words.map((word,i)=>{
+        const row=make('div','choice'),track=make('div','track'),bar=make('div'),tag=make('output');
+        const b=button(row,word,()=>{choice=i;press(lines.map(d=>d.b),i);slot.textContent=word;
+          if(open) describe();else info.textContent='How many times do you expect to see “'+word+'”?';});
+        track.append(bar);row.append(track,tag);root.append(row);return {b,bar,tag};
+      });
+      function describe(){
+        const best=counts.indexOf(Math.max(...counts));
+        info.textContent=best===choice?'You picked the most frequent word. Must it come next?':
+          'The most frequent word was “'+words[best]+'”. Could another word follow?';
+      }
+      const reveal=button(bottom,'Reveal counts',()=>{
+        lines.forEach(({bar,tag},i)=>{
+          const pct=(100*counts[i]/n).toFixed(0)+'%';
+          bar.style.width=pct;tag.textContent=counts[i]+' / '+n+' = '+pct;
+        });
+        open=true;describe();sample.disabled=false;reveal.disabled=true;
+      },'primary');
+      const sample=button(bottom,'Sample one token',()=>{
+        let u=Math.random()*n;
+        const i=counts.findIndex(c=>(u-=c)<0);
+        slot.textContent=words[i];info.textContent='The model drew “'+words[i]+'”. Try another draw.';
+      });
+      bottom.append(info);root.append(bottom);
+      function set(i) {
+        ctx=i;choice=-1;open=false;counts=rows.map(r=>Number(r.cells[ctx+1].textContent));n=counts.reduce((a,b)=>a+b);
+        press(modes,i);slot.textContent='_____';sentence.replaceChildren(prefixes[i],slot);
+        lines.forEach(({b,bar,tag})=>{bar.style.width='0%';tag.textContent='';b.setAttribute('aria-pressed','false')});
+        reveal.disabled=false;sample.disabled=true;info.textContent='Choose a word, then reveal the counts.';
+      }
+      set(0);
+    }
+    // Keep the original rows in place when the response changes.
+    {
+      const root=find('#task-switch'),table=root.querySelector('table'),cells=[...table.rows].map(r=>r.cells[3]);
+      const counts=cells.map(c=>c.textContent),top=actions(),prompt=make('p'),bottom=actions(),feedback=status();
+      const cases=[
+        ['Plan bike supply','How many pickups should we expect?','Pickups','Regression · Predict a numerical count.'],
+        ['Staff a busy hour','Will there be at least 20 pickups?','Busy (≥ 20)?','Classification · Predict a yes or no label.'],
+        ['Group mornings','Which mornings had similar conditions?','','Clustering · Group the inputs without a response label.']
+      ];
+      let mode;
+      const modes=cases.map((c,i)=>button(top,c[0],()=>set(i)));
+      button(top,'Reset',()=>set(0));root.prepend(top,prompt);
+      const reveal=button(bottom,'Reveal task',()=>{feedback.textContent=cases[mode][3];reveal.disabled=true},'primary');
+      bottom.append(feedback);root.append(bottom);
+      function set(i){
+        mode=i;press(modes,i);prompt.textContent=cases[i][1];
+        cells.forEach((cell,j)=>{
+          cell.classList.add('target');cell.hidden=i===2;
+          cell.textContent=j===0?cases[i][2]:i===1?(+counts[j]>=20?'Yes':'No'):counts[j];
+        });
+        reveal.disabled=false;feedback.textContent='What is the response, if there is one?';
+      }
+      set(0);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
 
 <script type="ojs-module-contents">
 eyJjb250ZW50cyI6W119
