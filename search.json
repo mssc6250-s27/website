@@ -905,6 +905,300 @@
     "text": "gam::gam()\n\nlibrary(gam)\ngam.m3 &lt;- gam(wage ~ s(year, df = 4) + s(age , df = 5) + education, data = Wage)\n\n\ns() for smoothing splines\nCoefficients not that interesting; fitted functions are.\n\n\nupper and lower pointwise twice-standard-error curves are included\nThe left-hand panel indicates that holding age and education fixed, wage tends to increase slightly with year; this may be due to inflation. The center panel indicates that holding education and year fixed, wage tends to be highest for intermediate values of age, and lowest for the very young and very old.\n\nBecause the model is additive, we can examine the effect of each \\(X_j\\) on \\(Y\\) individually while holding all of the other variables fixed.\nAllow to fit a non-linear \\(f_j\\) to each \\(X_j\\), so that we can automatically model non-linear relationships that standard linear regression will miss.\nNo need to manually try out many different transformations on each variable individually.\nThe non-linear fits can potentially make more accurate predictions for the response.\nThe smoothness of the function \\(f_j\\) for the variable \\(X_j\\) can be summarized via degrees of freedom.\nThe model is additive. For fully general models, we look for more flexible approaches such as random forests and boosting."
   },
   {
+    "objectID": "slides/04-opt-slides.html#choice",
+    "href": "slides/04-opt-slides.html#choice",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Lower Training Error Can Mean Higher Test Error",
+    "text": "Lower Training Error Can Mean Higher Test Error\nRecall the quadratic example from last class. We fit each polynomial by least squares.\n\n\nPolynomial degree\nExpected training MSE\nExpected test MSE\n\n\n\n2\n0.880\n1.120\n\n\n9\n0.600\n1.400\n\n\n\n\nIf both fits minimize their training loss, why does one predict better?\n\n\nToday we fix the model and ask how to find its coefficients."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#advertising",
+    "href": "slides/04-opt-slides.html#advertising",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Joint Regression Can Adjust for Radio Spending",
+    "text": "Joint Regression Can Adjust for Radio Spending\nA company predicts sales in each market using its TV and radio budgets.\n\n\n\n\n\nSource: ISL, Advertising data. Sales in thousands of units, budgets in thousands of dollars.\n\n\n\n\n\nWhich plot compares TV budgets while holding the radio budget fixed?"
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#hyperplane",
+    "href": "slides/04-opt-slides.html#hyperplane",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "\nDemo Least Squares Minimizes Squared Vertical Gaps",
+    "text": "Demo Least Squares Minimizes Squared Vertical Gaps\n\\(\\hat y=b_0+b_1\\,\\mathrm{TV}+b_2\\,\\mathrm{Radio}\\). In this plot, residuals are vertical gaps.\n\nAdjust the intercept and slopes. Compare the residual sum of squares with the least-squares fit."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#features",
+    "href": "slides/04-opt-slides.html#features",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "A Curved Surface Can Be Linear in Its Coefficients",
+    "text": "A Curved Surface Can Be Linear in Its Coefficients\n\n\n\n\n\n\n\n\n\n\n\nWhich of these models can we fit by linear least squares?\n\n\n\nBoth are linear in the coefficients. The product \\(x_1x_2\\) lets the slope in \\(x_1\\) change with \\(x_2\\)."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#ols",
+    "href": "slides/04-opt-slides.html#ols",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Squaring Residuals Keeps Opposite Errors from Canceling",
+    "text": "Squaring Residuals Keeps Opposite Errors from Canceling\nFor our 12 cases, try a line \\(\\hat y_i=b_0+b_1x_i\\). We can score it one observation at a time.\n\n\n\n\n\n\n\n\n\n\n\\[\\underbrace{e_i=y_i-\\hat y_i}_{\\text{residual}}\\qquad\n\\underbrace{\\ell_i(\\mathbf b)=e_i^2}_{\\text{squared loss for case }i}\\qquad\n\\underbrace{\\mathrm{RSS}(\\mathbf b)=\\sum_{i=1}^n e_i^2}_{\\text{residual sum of squares}}\\]\n\nTwo observations have residuals \\(+2\\) and \\(-2\\). How much do they contribute to RSS?"
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#mse",
+    "href": "slides/04-opt-slides.html#mse",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Least Squares Minimizes the Training MSE",
+    "text": "Least Squares Minimizes the Training MSE\nUse \\(\\mathbf b=(b_0,b_1)^\\top\\) for trial values of \\((\\beta_0,\\beta_1)\\). Score this line by dividing RSS by the training sample size \\(n\\).\n\\[\\underbrace{\\ell(\\mathbf b)}_{\\text{training loss}}=\\mathrm{MSE}_{\\mathrm{Tr}}(\\mathbf b)\n=\\frac{1}{n}\\sum_{i=1}^n\\underbrace{(y_i-b_0-b_1x_i)^2}_{\\text{squared loss for case }i}.\\]\n\nFor the line \\(\\hat y=0.5+x\\), we found \\(\\mathrm{RSS}=2.94\\) on 12 cases. What is the training MSE?\n\n\nOrdinary least squares chooses the line with the lowest score.\n\\[\\underbrace{\\hat{\\mathbf b}=\\underset{\\mathbf b}{\\arg\\min}\\;\\ell(\\mathbf b)}_{\\text{Which line?}}\n=\\begin{pmatrix}0.5\\\\1\\end{pmatrix}\n\\qquad\n\\underbrace{\\min_{\\mathbf b}\\ell(\\mathbf b)}_{\\text{How small?}}=\\frac{2.94}{12}=0.245.\\]"
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#scale",
+    "href": "slides/04-opt-slides.html#scale",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Halving the MSE Preserves the Best Fit",
+    "text": "Halving the MSE Preserves the Best Fit\nFor the algorithms, we use \\(L(\\mathbf b)=\\tfrac12\\ell(\\mathbf b)\\). The factor of two cancels when we differentiate a square.\n\n\nCandidate line\nRSS\nTraining MSE \\(\\ell\\)\n\nObjective \\(L\\)\n\n\n\n\n\\(\\hat y=0.5\\)\n26.94\n2.245\n1.1225\n\n\n\\(\\hat y=0.5+x\\)\n2.94\n0.245\n0.1225\n\n\n\n\\[L(\\mathbf b)=\\frac{1}{n}\\sum_{i=1}^n\\frac{e_i^2}{2}\n\\qquad\\text{with}\\qquad e_i=y_i-b_0-b_1x_i.\\]\n\nDoes halving the loss change the best line? What happens to the gradient?\n\n\n\nBoth scores pick the same line. Halving the loss halves the gradient and the gradient descent step at the same learning rate."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#linked",
+    "href": "slides/04-opt-slides.html#linked",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "\nDemo Each Line Is a Point on the Loss Surface",
+    "text": "Demo Each Line Is a Point on the Loss Surface\nUse the same 12 observations throughout this experiment. A point \\((b_0,b_1)\\) specifies a line.\n\nChange the intercept and slope. Compare the fitted line with its point on a loss surface or contour map."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#projection",
+    "href": "slides/04-opt-slides.html#projection",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Least Squares Projects the Response onto a Plane",
+    "text": "Least Squares Projects the Response onto a Plane\n\n\nVideo\nA regression line and its vector of fitted values move together. The residual becomes orthogonal to the column space at the minimum.\n\n\n\nWhat does the right angle tell us about the residual vector at the best fit?"
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#normal",
+    "href": "slides/04-opt-slides.html#normal",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "OLS Makes the Residuals Orthogonal to Both Columns",
+    "text": "OLS Makes the Residuals Orthogonal to Both Columns\n\n\nIn the data plot\nEach case has a vertical residual \\(e_i\\).\nIn response space\nOne point represents the fitted values \\(X\\mathbf b\\). Each row of \\(X\\) is \\((1,x_i)\\). The residual vector at OLS is perpendicular to both columns of \\(X\\).\n\n\n\n\n\n\n\n\n\n\n\n\n\n\\[\\sum_i e_i=0,\\qquad \\sum_i x_i e_i=0\n\\quad\\Longleftrightarrow\\quad\n\\underbrace{X^\\top(\\mathbf y-X\\hat{\\mathbf b})=\\mathbf 0}_{\\text{normal equations}}.\\]\n\nFor our 12 cases, a direct least-squares solver gives \\(\\hat{\\mathbf b}=(0.5,1)^\\top\\). We can use this answer to check an iterative algorithm."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#why",
+    "href": "slides/04-opt-slides.html#why",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Many Models Can Be Fit by Minimizing a Loss",
+    "text": "Many Models Can Be Fit by Minimizing a Loss\nIn regression we can check the answer with a direct solver. For other losses we often need to improve the fit one step at a time.\n\n\n\n\n\n\n\nModel\nWhat do we minimize?\nWhat changes?\n\n\n\nLinear regression\nSquared error\nThe coefficients\n\n\nRidge regression\nSquared error plus a penalty\nThe coefficients, with shrinkage\n\n\nLogistic regression\nNegative log-likelihood\nThe log-odds coefficients\n\n\n\n\nIf a direct least-squares solver already works, what do we gain by studying iterative methods?"
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#bayes",
+    "href": "slides/04-opt-slides.html#bayes",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Bayesian Prediction Averages over Uncertainty",
+    "text": "Bayesian Prediction Averages over Uncertainty\nBayesian updating combines prior information and data. Suppose two parameter values remain possible.\n\n\n\n\n\n\n\n\n\n\n\nWhat probability would you report using only the posterior mode? What if you use both possibilities?\n\n\n\nThe posterior predictive probability is \\(0.75(0.10)+0.25(0.90)=0.30\\). For a continuous parameter, this weighted average becomes an integral."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#five",
+    "href": "slides/04-opt-slides.html#five",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "With One Slope, Squared Loss Is a Parabola",
+    "text": "With One Slope, Squared Loss Is a Parabola\nFix the intercept at zero. For five new observations, try \\(\\hat y_i=bx_i\\). Only the slope \\(b\\) can change.\n\\[\\begin{array}{c|rrrrr}\nx_i & -2 & -1 & 0 & 1 & 2\\\\\ny_i & -2.5 & -2 & 0 & 1 & 3.5\n\\end{array}\\]\nExpand each square and add the five contributions. Here \\(2n=10\\).\n\\[L(b)=\\frac{\\overbrace{\\sum_i y_i^2}^{23.5}-2b\\overbrace{\\sum_i x_i y_i}^{15}\n+b^2\\overbrace{\\sum_i x_i^2}^{10}}{10}\n=b^2-3b+2.35=0.10+(b-1.50)^2.\\]\n\nWhich \\(b\\) makes the final square zero? What is the slope of the loss curve there?\n\n\nThe fitted line rises with slope \\(1.50\\). The loss curve is flat there, since \\(L'(b)=2(b-1.50)=0\\)."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#slopes",
+    "href": "slides/04-opt-slides.html#slopes",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "\nDemo A Rising Line Can Have Falling Loss",
+    "text": "Demo A Rising Line Can Have Falling Loss\nMove the slope \\(b\\) in \\(\\hat y=bx\\). Compare the direction of the line with the sign of \\(L'(b)\\).\n\nMove b to change the line and the tangent to the loss curve. Can a rising line have a negative loss derivative?"
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#stationary",
+    "href": "slides/04-opt-slides.html#stationary",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "A Zero Gradient Can Occur Away from a Minimum",
+    "text": "A Zero Gradient Can Occur Away from a Minimum\nAt an interior minimum of a smooth function, every first derivative is zero.\n\n\n\n\n\n\n\n\n\n\n\nAt the origin, all three gradients vanish. Which point is a minimum?\n\n\n\nA zero gradient and positive curvature in every direction give a strict local minimum. For convex loss, a zero gradient alone guarantees a global minimum."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#taylor",
+    "href": "slides/04-opt-slides.html#taylor",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "The Tangent Predicts the Effect of a Small Step",
+    "text": "The Tangent Predicts the Effect of a Small Step\nAt \\(b=-0.50\\), the loss is \\(4.10\\) and its derivative is \\(-4\\). Let \\(s\\) be the change in \\(b\\).\n\n\n\n\n\n\n\n\n\n\nThe first-order Taylor approximation replaces the curve nearby with its tangent.\n\\[\\underbrace{L(b+s)}_{\\text{new loss}}\\approx\n\\underbrace{L(b)}_{\\text{current loss}}+\n\\underbrace{L'(b)s}_{\\text{predicted change}}=4.10-4s.\\]\n\nShould we try \\(s=+0.10\\) or \\(s=-0.10\\) to reduce the loss? By how much does the tangent predict it will fall?"
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#negative",
+    "href": "slides/04-opt-slides.html#negative",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Gradient Descent Steps Against the Derivative",
+    "text": "Gradient Descent Steps Against the Derivative\nThe tangent predicts a change of \\(L'(b)s\\). We want this product to be negative.\n\n\nIf the derivative is…\nMove the coefficient…\nChoose…\n\n\n\nNegative\nRight\n\\(s&gt;0\\)\n\n\nPositive\nLeft\n\\(s&lt;0\\)\n\n\n\nWith a learning rate \\(\\delta&gt;0\\), one rule covers both cases.\n\\[\\underbrace{s=-\\delta L'(b)}_{\\text{signed step}}\\qquad\n\\underbrace{b_{\\rm new}=b+s}_{\\text{updated slope}}\\qquad\n\\underbrace{L'(b)s=-\\delta [L'(b)]^2}_{\\text{predicted change in loss}}.\\]\n\nStart at \\(b=-0.50\\), where \\(L'(b)=-4\\). If \\(\\delta=0.20\\), what are \\(s\\) and the new \\(b\\)?\n\n\n\\(s=-0.20(-4)=+0.80\\), so \\(b_{\\rm new}=-0.50+0.80=0.30\\). How accurate is the tangent now?"
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#predict",
+    "href": "slides/04-opt-slides.html#predict",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "\nDemo Longer Steps Widen the Gap Here",
+    "text": "Demo Longer Steps Widen the Gap Here\nFrom \\(b=-0.50\\), compare \\(4.10-4s\\) with \\(L(-0.50+s)\\) for the same step \\(s=4\\delta\\).\n\nVary the learning rate and compare the tangent prediction with the actual loss after one update. Add the second-order term to explain the difference."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#crossing",
+    "href": "slides/04-opt-slides.html#crossing",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "\nDemo Crossing the Minimum Can Still Lower Loss",
+    "text": "Demo Crossing the Minimum Can Still Lower Loss\nStart at \\(b=-0.50\\). Compare the slope \\(b^{(k)}(\\delta)\\) and loss \\(L^{(k)}(\\delta)\\) after \\(k\\) updates.\n\nChoose learning rates. Trace the slope and loss against the number of updates for each rate."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#units",
+    "href": "slides/04-opt-slides.html#units",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Changing Units Can Destabilize Gradient Descent",
+    "text": "Changing Units Can Destabilize Gradient Descent\nA colleague replaces \\(x\\) by \\(2x\\) and keeps the learning rate at \\(0.30\\). Both fits start with the same horizontal line.\n\n\n\n\n\n\n\n\n\n\n\nThe data contain the same information. Will the algorithm behave the same way? Suggest a learning rate that restores the original behavior."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#partials",
+    "href": "slides/04-opt-slides.html#partials",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "The Gradient Averages Each Case’s Contribution",
+    "text": "The Gradient Averages Each Case’s Contribution\nReturn to the 12 cases. One row contributes \\(\\tfrac12 e_i^2\\) to the average, where \\(e_i=y_i-b_0-b_1x_i\\).\n\n\n\n\n\n\n\nMove one coefficient\nChange in \\(e_i\\) per unit\nDerivative of \\(\\tfrac12 e_i^2\\)\n\n\n\n\nIntercept \\(b_0\\)\n\n\\(-1\\)\n\\(-e_i\\)\n\n\nSlope \\(b_1\\)\n\n\\(-x_i\\)\n\\(-x_i e_i\\)\n\n\n\nAverage each derivative over all \\(n\\) rows. Stack the answers to get the gradient.\n\\[\\mathbf g=\\nabla L(\\mathbf b)=\n\\begin{pmatrix}\\partial L/\\partial b_0\\\\ \\partial L/\\partial b_1\\end{pmatrix}\n=\\frac1n\\sum_{i=1}^n\\begin{pmatrix}-e_i\\\\-x_i e_i\\end{pmatrix}.\\]\n\nAt \\((0,0)\\), each \\(e_i=y_i\\). Given \\(\\sum_i y_i=18\\) and \\(\\sum_i x_i y_i=30\\), what is \\(\\mathbf g\\)?\n\n\n\\(\\mathbf g=(-18/12,-30/12)^\\top=(-1.50,-2.50)^\\top\\). Both partial derivatives are negative."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#gradient",
+    "href": "slides/04-opt-slides.html#gradient",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Downhill May Not Point Straight to the Minimum",
+    "text": "Downhill May Not Point Straight to the Minimum\n\n\n\n\n\n\n\n\n\n\n\n\n\nFor the 12 cases, both coefficients can move.\n\\[\\nabla L(\\mathbf b)=-X^\\top\\mathbf e/n\\]\n\nEach contour joins points of equal loss.\nThe gradient points uphill, perpendicular to the contour.\nThe negative gradient gives the steepest local descent in Euclidean distance.\n\n\n\nMust the steepest downhill direction point directly at the minimum?"
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#vector",
+    "href": "slides/04-opt-slides.html#vector",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "The Tangent Plane Adds Two Predicted Changes",
+    "text": "The Tangent Plane Adds Two Predicted Changes\nAt \\((0,0)\\), the gradient is \\(\\mathbf g=(-1.5,-2.5)^\\top\\). Try increasing the intercept by \\(p_0=0.30\\) and the slope by \\(p_1=0.50\\).\n\\[\\underbrace{\\Delta L}_{\\text{loss change}}\\approx\n\\underbrace{(-1.5)(0.30)}_{\\text{intercept contribution}}+\n\\underbrace{(-2.5)(0.50)}_{\\text{slope contribution}}\n=-0.45-1.25=-1.70.\\]\nThe same first-order Taylor calculation works for any proposed step \\(\\mathbf p=(p_0,p_1)^\\top\\).\n\\[L(\\mathbf b+\\mathbf p)-L(\\mathbf b)\\approx\n\\frac{\\partial L}{\\partial b_0}p_0+\\frac{\\partial L}{\\partial b_1}p_1\n=\\mathbf g^\\top\\mathbf p.\\]\n\nFor a fixed step length and nonzero gradient, which direction gives the largest predicted decrease?\n\n\nChoose \\(\\mathbf p=-\\delta\\mathbf g\\). Its dot product with \\(\\mathbf g\\) is \\(-\\delta\\|\\mathbf g\\|^2&lt;0\\) for \\(\\delta&gt;0\\)."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#algorithm",
+    "href": "slides/04-opt-slides.html#algorithm",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Each GD Update Uses the Current Gradient",
+    "text": "Each GD Update Uses the Current Gradient\nIn gradient descent (GD), use the same line for both partial derivatives. Set \\(\\delta=0.20\\).\n\n\n\n\n\n\n\nOperation at step \\(k\\)\n\nRule\nFirst update\n\n\n\nStart with the current line\n\\(\\mathbf b^{(k)}\\)\n\\((0,0)\\)\n\n\nAverage the derivatives\n\\(\\mathbf g_k=\\nabla L(\\mathbf b^{(k)})\\)\n\\((-1.5,-2.5)\\)\n\n\nChoose the change\n\\(\\mathbf p_k=-\\delta\\mathbf g_k\\)\n\\((0.30,0.50)\\)\n\n\nAdd it to the current line\n\\(\\mathbf b^{(k+1)}=\\mathbf b^{(k)}+\\mathbf p_k\\)\n\\((0.30,0.50)\\)\n\n\n\nRecompute the gradient at the new line. Repeat until the gradient is small enough or the step budget runs out.\n\nWe start at \\(L=1.7475\\). If the tangent plane predicts a change of \\(-1.70\\), what loss should we expect?\n\n\nThe prediction is \\(1.7475-1.70=0.0475\\). Watch the actual loss after one step."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#descent",
+    "href": "slides/04-opt-slides.html#descent",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "\nDemo Moving the Line Changes Its Gradient",
+    "text": "Demo Moving the Line Changes Its Gradient\n\n\nVideo\nGradient descent on the two-coefficient regression objective, starting at the origin with learning rate 0.20.\n\n\n\nWhy does the algorithm recompute the gradient after each step?"
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#hand",
+    "href": "slides/04-opt-slides.html#hand",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Reusing the Old Gradient Gives a Different Step",
+    "text": "Reusing the Old Gradient Gives a Different Step\nStart each update with the gradient at the current point.\n\\[\\mathbf b^{(k+1)}=\\mathbf b^{(k)}-\\delta\\,\\nabla L(\\mathbf b^{(k)})\\]\n\n\nStep \\(k\\)\n\n\\((b_0,b_1)\\)\nGradient\nLoss\n\n\n\n0\n\\((0,0)\\)\n\\((-1.5,-2.5)\\)\n1.7475\n\n\n1\n\\((0.30,0.50)\\)\n\\((-0.70,-1.20)\\)\n0.4925\n\n\n\n\nKeep \\(\\delta=0.20\\). Compute both coefficients at step 2. What would go wrong if you reused the gradient from step 0?\n\n\nAdding \\((0.14,0.24)\\) gives \\((0.44,0.74)\\). After step 1, the actual \\(L\\) was \\(0.4925\\). Our tangent plane predicted \\(0.0475\\)."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#steps",
+    "href": "slides/04-opt-slides.html#steps",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "\nLab The Last Steps Shrink Near the Minimum",
+    "text": "Lab The Last Steps Shrink Near the Minimum\nWatch the scale change as the steps shrink. Turn off Auto zoom to see the full path.\n\nStep through the gradient calculation, scale the downhill direction and update the two coefficients."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#center",
+    "href": "slides/04-opt-slides.html#center",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Centering Can Speed Up Gradient Descent",
+    "text": "Centering Can Speed Up Gradient Descent\nThe same lines can be written using \\(x\\) or \\(z=x-\\bar x\\). Start each fit at zero and use \\(\\delta=0.60\\).\n\n\n\n\n\n\n\n\n\n\n\nIf both models can draw exactly the same lines, why can one converge faster?"
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#stop",
+    "href": "slides/04-opt-slides.html#stop",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Tiny Steps Can Hide a Large Gradient",
+    "text": "Tiny Steps Can Hide a Large Gradient\nAt \\(\\delta=0.20\\), the following values come from the same run on the 12 cases.\n\n\nStep\nLoss\nGradient length\n\n\n\n5\n0.124347\n0.07603\n\n\n10\n0.122893\n0.01741\n\n\n20\n0.122580\n0.00783\n\n\n40\n0.122503\n0.00160\n\n\n\n\nWith a gradient tolerance of 0.01, which displayed step first passes? Could a tiny learning rate make updates look deceptively small?\n\n\n\nCheck the gradient and the change in loss. Set an iteration limit and report why the algorithm stopped."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#explore",
+    "href": "slides/04-opt-slides.html#explore",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "\nLab Centering Can Stabilize the Same Learning Rate",
+    "text": "Lab Centering Can Stabilize the Same Learning Rate\nOpen the Optimization Playground and select Learning rates. Use the same starting line in every run.\n\n\n\n\n\n\n\nExperiment\nLearning rates\nWhat to record at step 5\n\n\n\nOriginal predictor\n0.05, 0.60, 0.85\nWhich has the smallest loss?\n\n\nCentered predictor\n0.85\nDoes the same rate still fail?\n\n\n\n\nPredict the result before changing the coordinates. Explain any reversal using the shapes of the contours."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#exit",
+    "href": "slides/04-opt-slides.html#exit",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "More Iterations Cannot Fix Every Poor Prediction",
+    "text": "More Iterations Cannot Fix Every Poor Prediction\nA colleague suggests running more iterations on each fit.\n\n\nEvidence\nRun A\nRun B\n\n\n\nTraining loss\nRising rapidly\nFlat near the OLS minimum\n\n\nGradient length\nGrowing\nAlmost zero\n\n\nValidation error\nRising\nHigher than you need\n\n\n\n\n\nWhat would you check first in each run?\nWould more iterations at the same learning rate help?\n\n\n\n\nA better optimizer can help reach a training objective. New data tell us how well the fitted model predicts."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#gap",
+    "href": "slides/04-opt-slides.html#gap",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Curvature Explains the Gap in the Tangent Prediction",
+    "text": "Curvature Explains the Gap in the Tangent Prediction\nReturn to the five cases. At \\(b=-0.50\\), a GD step with \\(\\delta=0.20\\) moved us to \\(0.30\\).\n\n\n\n\n\n\n\n\n\n\n\n\n\nHere \\(L(b)=0.10+(b-1.50)^2\\). Expand \\(L(b+s)\\) about \\(b=-0.50\\).\n\\[\\begin{aligned}\nL(b+s)&=0.10+(b-1.50+s)^2\\\\\n&=L(b)+2(b-1.50)s+s^2\\\\\n&=L(b)+L'(b)s+\\tfrac12 L''(b)s^2.\n\\end{aligned}\\]\nSince \\(L''(b)=2\\), the correction is \\(s^2\\). With \\(s=0.80\\), the loss is \\(0.90+0.64=1.54\\).\n\n\nWhy does the second-order approximation give the exact loss for every step in this example?"
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#scalar",
+    "href": "slides/04-opt-slides.html#scalar",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Newton Uses Curvature to Choose the Step",
+    "text": "Newton Uses Curvature to Choose the Step\nAt \\(b=-0.50\\), the derivative is \\(g=-4\\) and the curvature is \\(h=2\\). Which step \\(s\\) takes the loss to the bottom of the parabola?\n\\[q(s)=4.10-4s+s^2\\qquad\\Longrightarrow\\qquad q'(s)=-4+2s.\\]\nIn general, use the second-order Taylor model at the current \\(b\\). Treat \\(g=L'(b)\\) and \\(h=L''(b)&gt;0\\) as fixed.\n\\[q(s)=L(b)+gs+\\tfrac12 hs^2\\quad\\Longrightarrow\\quad\nq'(s)=g+hs=0\\quad\\Longrightarrow\\quad s_{\\rm N}=-\\frac{g}{h}.\\]\n\nFind the step that makes \\(q'(s)=0\\). What is the new slope \\(b_{\\rm new}=b+s_{\\rm N}\\)?\n\n\nHere \\(s_{\\rm N}=-(-4)/2=2\\) and \\(b_{\\rm new}=-0.50+2=1.50\\). GD also gets there with \\(\\delta=0.50\\)."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#curvature",
+    "href": "slides/04-opt-slides.html#curvature",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "More Curvature Shortens Newton’s Step at a Fixed Slope",
+    "text": "More Curvature Shortens Newton’s Step at a Fixed Slope\nBoth curves have derivative \\(g=-2\\) at zero. Their second derivatives \\(h\\) are different.\n\n\n\n\n\n\n\n\n\n\n\nUse \\(\\delta=0.20\\) for GD. As curvature increases, how do the GD and Newton steps change?\n\n\n\nGD proposes \\(s=-\\delta g=0.40\\) on both. Newton uses \\(s=-g/h\\), giving \\(2\\) on the left and \\(0.50\\) on the right."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#hess",
+    "href": "slides/04-opt-slides.html#hess",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "The Hessian Measures How the Gradient Changes",
+    "text": "The Hessian Measures How the Gradient Changes\nFor the 12 cases, \\(\\bar x=1\\), \\(\\overline{x^2}=2\\), \\(\\bar y=1.5\\) and \\(\\overline{xy}=2.5\\). Average the derivatives from slide 22.\n\\[g_0=-\\frac1n\\sum_i e_i=b_0+b_1-1.5,\\quad g_1=-\\frac1n\\sum_i x_i e_i=b_0+2b_1-2.5.\\]\nThe Hessian records how each derivative responds to a change in each coefficient.\n\\[H=\\begin{pmatrix}\n\\partial g_0/\\partial b_0&\\partial g_0/\\partial b_1\\\\\n\\partial g_1/\\partial b_0&\\partial g_1/\\partial b_1\n\\end{pmatrix}\n=\\begin{pmatrix}1&\\bar x\\\\\\bar x&\\frac1n\\sum_i x_i^2\\end{pmatrix}\n=\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}.\\]\n\nIf the slope alone increases by \\(0.10\\), what happens to the two gradient components?\n\n\nRead the second column of \\(H\\). The intercept derivative rises by \\(0.10\\), and the slope derivative rises by \\(0.20\\)."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#newton",
+    "href": "slides/04-opt-slides.html#newton",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Newton Minimizes a Local Quadratic Model",
+    "text": "Newton Minimizes a Local Quadratic Model\nFor the 12 cases, a step \\(\\mathbf p=(p_0,p_1)^\\top\\) changes the gradient by\n\\[\\begin{pmatrix}p_0+p_1\\\\p_0+2p_1\\end{pmatrix}\n=\\underbrace{\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}}_{H}\n\\begin{pmatrix}p_0\\\\p_1\\end{pmatrix}\n=H\\mathbf p.\\]\nTo reach the bottom, the new gradient must be zero. This gives the same rule as minimizing the second-order Taylor model.\n\n\\[q(\\mathbf p)=L(\\mathbf b)+\\mathbf g^\\top\\mathbf p+\\tfrac12\\mathbf p^\\top H\\mathbf p\n\\quad\\Longrightarrow\\quad\n\\nabla_{\\mathbf p}q=\\underbrace{\\mathbf g}_{\\text{current gradient}}+\n\\underbrace{H\\mathbf p}_{\\text{change}}=\\mathbf 0.\\]\n\nFor positive definite \\(H\\), solve \\(H\\mathbf p=-\\mathbf g\\) for the step. Add it to the current coefficients to obtain \\(\\mathbf b_{\\rm new}=\\mathbf b+\\mathbf p\\)."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#newton-hand",
+    "href": "slides/04-opt-slides.html#newton-hand",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Newton Can Move Both Coefficients Together",
+    "text": "Newton Can Move Both Coefficients Together\nAt \\((b_0,b_1)=(2,-0.5)\\), the two derivatives are \\(2-0.5-1.5=0\\) and \\(2-1-2.5=-1.5\\).\n\\[\\mathbf g=\\begin{pmatrix}0\\\\-1.5\\end{pmatrix},\n\\qquad H=\\frac{X^\\top X}{n}=\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}.\\]\n\nSolve \\(H\\mathbf p=-\\mathbf g\\). Will the intercept change even though its partial derivative is zero?\n\n\n\\[\\begin{aligned}\np_0+p_1&=0\\\\\np_0+2p_1&=1.5\n\\end{aligned}\n\\quad\\Longrightarrow\\quad\n\\begin{pmatrix}2\\\\-0.5\\end{pmatrix}+\n\\begin{pmatrix}-1.5\\\\1.5\\end{pmatrix}=\n\\begin{pmatrix}0.5\\\\1\\end{pmatrix}.\\]\n\nThe off-diagonal terms couple the coefficients. We reached the OLS fit in one step. Did we just pick a lucky starting point?"
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#exact-ols",
+    "href": "slides/04-opt-slides.html#exact-ols",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "One Newton Step Solves Full-Rank Least Squares",
+    "text": "One Newton Step Solves Full-Rank Least Squares\n\n\n\n\n\n\n\n\n\n\n\n\n\nRecall the five cases. Every green circle lies on the blue curve, even far from the starting point.\nWith two coefficients, squaring \\(e_i=y_i-b_0-b_1x_i\\) gives terms of degree at most two. The quadratic loss has a constant Hessian \\(H=X^\\top X/n\\).\n\nFor every step \\(\\mathbf p\\), the second-order Taylor model is exact.\n\\[L(\\mathbf b+\\mathbf p)\n= L(\\mathbf b)+\\mathbf g^\\top\\mathbf p+\\tfrac12\\mathbf p^\\top H\\mathbf p\n= q(\\mathbf p).\\]\n\n\nNewton minimizes \\(q\\). Since \\(q\\) gives the true loss and \\(X\\) has full column rank, one full Newton step reaches the unique OLS fit from any starting point."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#both",
+    "href": "slides/04-opt-slides.html#both",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Curvature Can Change the Direction of a Step",
+    "text": "Curvature Can Change the Direction of a Step\nUse the same 12 observations, \\(\\mathbf b^{(0)}=(2,-0.5)^\\top\\) and \\(\\mathbf g_0=(0,-1.5)^\\top\\).\n\n\n\n\n\n\n\n\n\nMethod\nHow we choose \\(\\mathbf p\\)\n\nStep\nNew coefficients\nNew \\(L\\)\n\n\n\n\nGD\n\\(-0.60\\,\\mathbf g_0\\)\n\\((0,0.9)\\)\n\\((2,0.4)\\)\n0.7075\n\n\nNewton\nSolve \\(H\\mathbf p=-\\mathbf g_0\\)\n\n\\((-1.5,1.5)\\)\n\\((0.5,1)\\)\n0.1225\n\n\n\n\nCould any positive learning rate make this GD step equal the Newton step?\n\n\n\nNo. The first component of \\(-\\delta\\mathbf g_0\\) is always zero. Curvature can change the direction as well as the length of a step."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#bfgs",
+    "href": "slides/04-opt-slides.html#bfgs",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "BFGS Learns Curvature from Past Steps",
+    "text": "BFGS Learns Curvature from Past Steps\n\n\n\n\n\n\n\n\n\n\n\nRecord the step \\(\\Delta\\mathbf b\\) and the change in gradient \\(\\Delta\\mathbf g\\).\nUpdate an approximation to the inverse Hessian.\nChoose a new direction and use a line search to set its length.\n\n\nFor OLS, \\(\\Delta\\mathbf g=H\\,\\Delta\\mathbf b\\). What does one step reveal about \\(H\\)?"
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#race",
+    "href": "slides/04-opt-slides.html#race",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "\nDemo Three Different Paths Reach the Same OLS Fit",
+    "text": "Demo Three Different Paths Reach the Same OLS Fit\nAll three methods minimize \\(L=\\mathrm{RSS}/(2n)\\). GD uses \\(\\delta=0.60\\). BFGS uses exact line searches.\n\nChoose a common start. Advance the three methods together. Try a different start and check whether Newton still reaches the OLS fit in one full step."
+  },
+  {
+    "objectID": "slides/04-opt-slides.html#decision",
+    "href": "slides/04-opt-slides.html#decision",
+    "title": "Numerical Optimization in Regression The loss defines the best fit 📈",
+    "section": "Fewer Steps Can Cost More",
+    "text": "Fewer Steps Can Cost More\n\n\n\n\n\n\n\nMethod\nAdvantage\nCost or limitation\n\n\n\nGradient descent\nSimple updates, little memory\nSensitive to rate and scaling\n\n\nNewton\nUses local curvature\nHessian and linear solve can be expensive\n\n\nBFGS\nApproximates curvature with gradients\nDense matrix storage and line searches\n\n\n\n\nWith millions of parameters, would you pick the method that took the fewest steps on our two-parameter example?\n\n\n\nSo far every gradient used all the observations. What if we could take a useful step after looking at only a small batch?"
+  },
+  {
     "objectID": "slides/03-bias-var-slides.html#supervised",
     "href": "slides/03-bias-var-slides.html#supervised",
     "title": "Bias-Variance Tradeoff 🎯",
@@ -3432,6 +3726,160 @@
     "title": "Generative Models \n",
     "section": "Which Method to Use",
     "text": "Which Method to Use\n\nQDA is more flexible than LDA (more parameters to be estimated), and hence low bias and high variance.\nLDA tends to be better than QDA if \\(n\\) is relatively small, and so reducing variance is crucial.\nQDA is recommended if \\(n\\) is relatively large so that the variance of the classifier is not a major concern.\nNaive Bayes works when \\(n\\) is not large enough relative to \\(p\\).\n\n\\(n\\) small more bias; \\(p\\) small less bias small \\(n\\) large \\(p\\): low bias high variance, so reducing variance by using less flexible method"
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#recall",
+    "href": "slides/04b-sgd-slides.html#recall",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "GD and SGD Aim to Minimize the Same Training Loss",
+    "text": "GD and SGD Aim to Minimize the Same Training Loss\n\n\n\n\n\n\n\n\n\n\n\n\n\nFit \\(\\hat y_i=b_0+b_1x_i\\) with \\(\\mathbf b=(b_0,b_1)^\\top\\). Each residual is \\(e_i=y_i-\\hat y_i\\). Use the Jan 26 loss\n\\[L(\\mathbf b)=\\frac{1}{2n}\\sum_{i=1}^n e_i^2\n=\\tfrac12\\mathrm{MSE}_{\\mathrm{Tr}}.\\]\nFrom \\((0,0)\\), full GD uses all 12 rows. Its gradient is \\(\\mathbf g=(-1.5,-2.5)^\\top\\). With \\(\\delta=0.20\\) we reach \\((0.30,0.50)\\).\n\n\nCould three rows give us a useful first step? We will still score the line on all twelve."
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#batch",
+    "href": "slides/04b-sgd-slides.html#batch",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "Each Residual Tells Us How to Adjust the Line",
+    "text": "Each Residual Tells Us How to Adjust the Line\nTake case 12. At \\(x_i=2.5\\), the line predicts \\(0\\) and the response is \\(3.6\\). Its residual is \\(e_i=3.6-0=3.6\\).\n\n\n\n\n\n\n\nCoefficient\nWhat raises this prediction?\nDirection and size before scaling\n\n\n\nIntercept \\(b_0\\)\n\nRaise the whole line.\n\\(e_i=3.6\\)\n\n\nSlope \\(b_1\\)\n\nTilt the line up at this positive \\(x_i\\).\n\\(x_i e_i=9.0\\)\n\n\n\n\nThe gradient of half squared error is \\((-e_i,-x_i e_i)^\\top\\). For one row, subtracting this gradient times \\(\\delta\\) gives\n\\[b_0^{\\rm new}=b_0^{\\rm old}+\\delta e_i,\\qquad\nb_1^{\\rm new}=b_1^{\\rm old}+\\delta x_i e_i.\\]\n\nIf the prediction is too low at a negative \\(x_i\\), which way should the slope move?"
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#hand",
+    "href": "slides/04b-sgd-slides.html#hand",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "A Batch Averages the Corrections, Then Updates Once",
+    "text": "A Batch Averages the Corrections, Then Updates Once\nHold the line at \\((0,0)\\) for all \\(m\\) rows in batch \\(B\\). Here \\(e_i=y_i\\). Use the same learning rate \\(\\delta=0.20\\).\n\n\n\n\n\n\n\n\nCase\n\\(x_i\\)\nIntercept correction \\(e_i\\)\n\nSlope correction \\(x_ie_i\\)\n\n\n\n\n12\n2.5\n3.6\n9.0\n\n\n2\n−0.5\n−0.4\n0.2\n\n\n6\n1.0\n0.8\n0.8\n\n\n\n\nUse case 12 alone. Then restart at zero and average each correction column over all three rows. Where does each update land?\n\n\n\\[\\Delta b_0=\\delta\\times\\mathrm{mean}_B(e_i),\\qquad\n\\Delta b_1=\\delta\\times\\mathrm{mean}_B(x_i e_i).\\]\n\\[\\begin{aligned}\nm=1:\\qquad &(0,0)+0.20\\,(3.6,9)=(0.72,1.80),\\\\\nm=3:\\qquad &(0,0)+0.20\\, (4/3,10/3)\\approx(0.267,0.667).\n\\end{aligned}\\]"
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#line-demo",
+    "href": "slides/04b-sgd-slides.html#line-demo",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "\nDemo Batch Choice Changes the First Fitted Line",
+    "text": "Demo Batch Choice Changes the First Fitted Line\nKeep the starting line and \\(\\delta=0.20\\) fixed. Fit with the highlighted rows, then evaluate the new line on all 12.\n\nChoose one, three or all twelve rows. Each setting starts from the same horizontal line."
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#epoch",
+    "href": "slides/04b-sgd-slides.html#epoch",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "Smaller Batches Give More Updates per Epoch",
+    "text": "Smaller Batches Give More Updates per Epoch\nAn epoch visits all \\(n\\) training rows once. Split the shuffled rows into batches of up to \\(m\\) rows. Each completed batch gives one update.\n\n\nMethod\nBatch size \\(m\\)\n\nBatches in one epoch with \\(n=12\\)\n\nUpdates\n\n\n\nFull-batch GD\n\\(n\\)\nOne group of 12\n1\n\n\nMini-batch SGD\n3\nFour groups of 3\n4\n\n\nSingle-example SGD\n1\nTwelve groups of 1\n12\n\n\n\n\nKeep the last batch even if it is short. Divide its sum by the number of rows it actually contains.\n\\[K=\\left\\lceil n/m\\right\\rceil \\text{ updates per epoch},\\qquad\nE\\text{ epochs}\\ \\Longrightarrow\\ EK\\text{ updates and }En\\text{ row visits}.\\]\n\nWith \\(n=12\\) and \\(m=5\\), how many rows go into the last update?"
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#counts",
+    "href": "slides/04b-sgd-slides.html#counts",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "\nDemo Each Pass Reuses the Same Training Rows",
+    "text": "Demo Each Pass Reuses the Same Training Rows\nChoose the sample size \\(n\\), batch size \\(m\\) and number of epochs \\(E\\). One Step finishes one batch. Try \\(12\\) rows in batches of \\(5\\), then repeat for three epochs.\n\nBatch sizes 5, 5 and 2 cover all 12 cases. Each group triggers one update."
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#movie",
+    "href": "slides/04b-sgd-slides.html#movie",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "\nDemo The Same 12 Rows Give 1, 4 or 12 Updates",
+    "text": "Demo The Same 12 Rows Give 1, 4 or 12 Updates\n\n\nVideo\nAll three models see the same twelve examples in the same order. At each batch boundary, the corresponding line moves.\n\n\n\nAfter the third case, how many times has each line moved? Why do three single steps differ from one batch of three?"
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#noise",
+    "href": "slides/04b-sgd-slides.html#noise",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "\nDemo Larger Batches Reduce Gradient Variability",
+    "text": "Demo Larger Batches Reduce Gradient Variability\nFreeze the line at \\((0,0)\\). For each equally likely batch, the slope derivative is the average of \\(-x_i e_i\\). The full-data value is \\(-2.50\\).\n\nChange the sample size, inspect the distribution of the estimated derivative and draw a new batch."
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#ols",
+    "href": "slides/04b-sgd-slides.html#ols",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "A Better Fit to One Row Can Raise the Full Loss",
+    "text": "A Better Fit to One Row Can Raise the Full Loss\nAt OLS, \\((b_0,b_1)=(0.50,1.00)\\). Case 12 has \\(e_{12}=0.60\\). Its step adds \\(0.20\\,(0.60,1.50)=(0.12,0.30)\\) to the coefficients.\n\n\n\n\n\n\n\n\n\n\n\nThe selected case fits better after one step. What happened to the other eleven cases as a group?\n\n\nThe full loss rose from \\(0.1225\\) to \\(0.2557\\). At OLS the individual gradients cancel, even though many are nonzero."
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#contour",
+    "href": "slides/04b-sgd-slides.html#contour",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "Every Point on a Contour Has the Same Training Loss",
+    "text": "Every Point on a Contour Has the Same Training Loss\n\n\n\n\n\n\n\n\n\n\n\n\n\nNow use 200 observations and two correlated predictors. This model has two slopes and no intercept.\n\\[\\hat y_i=b_1x_{i1}+b_2x_{i2}.\\]\n\nStart at \\((0,1)\\) with \\(\\delta=0.20\\).\nEach contour joins fits with equal RSS.\nThe blue point minimizes both RSS and \\(L=\\mathrm{RSS}/400\\).\n\n\n\nAfter three epochs, which path will contain more updates, \\(m=20\\) or \\(m=5\\)?"
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#legacy",
+    "href": "slides/04b-sgd-slides.html#legacy",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "\nDemo Batches of Five Take More Steps and Zigzag More Here",
+    "text": "Demo Batches of Five Take More Steps and Zigzag More Here\nEach panel repeats its own random grouping for three epochs. Both use the same data, starting point and learning rate.\n\nAdvance the two original contour paths by the same number of cases, or play the full three epochs."
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#budget",
+    "href": "slides/04b-sgd-slides.html#budget",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "\nDemo Equal Update Counts Can Hide Unequal Work",
+    "text": "Demo Equal Update Counts Can Hide Unequal Work\nShuffle again each epoch. Now give all methods the same row order. Score every fit on all 200 observations.\n\nCompare the losses at equal numbers of updates and at equal numbers of examples used for gradients."
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#decay",
+    "href": "slides/04b-sgd-slides.html#decay",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "\nDemo Smaller Steps Can Steady SGD but Slow Full GD",
+    "text": "Demo Smaller Steps Can Steady SGD but Slow Full GD\nHold the row order fixed. Compare \\(\\delta=0.20\\) with \\(\\delta_e=0.20/e\\), where \\(e\\) is the epoch number starting at 1.\n\nPlay the two learning-rate schedules. Change the batch size to see how early decay can slow progress."
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#overhead",
+    "href": "slides/04b-sgd-slides.html#overhead",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "\nDemo Larger Batches Reduce Update Overhead",
+    "text": "Demo Larger Batches Reduce Update Overhead\nAll three methods process 200 rows per epoch. Within a batch, rows can be processed in parallel. Each update adds overhead for starting the computation and changing the coefficients.\n\nAn illustrative cost model separates work per row from overhead per update."
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#speed",
+    "href": "slides/04b-sgd-slides.html#speed",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "Batches of 20 Reach the Target Faster Than Full GD Here",
+    "text": "Batches of 20 Reach the Target Faster Than Full GD Here\nUsing the shared row orders from slide 13, check \\(L\\leq 0.60\\) after each epoch. For the class order, full GD takes 10 passes and the batch of 20 takes one.\n\n\n\n\n\n\n\n\n\n\n\nMedian and middle 50% over 21 row orders · One CPU thread · NumPy · \\(\\delta=0.20\\) · Log scale\n\n\nWhat does this experiment tell us about batch size on a different computer?"
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#stream",
+    "href": "slides/04b-sgd-slides.html#stream",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "\nDemo Four Groups of 32 Can Give One Update from 128 Rows",
+    "text": "Demo Four Groups of 32 Can Give One Update from 128 Rows\nWe have 9,600 regression rows but can load only 32 at once. Hold \\(\\mathbf b\\) fixed and add the gradients from four groups before updating.\n\nAccumulate four groups of 32 at the same coefficients. Compare with updating after every group."
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#usage",
+    "href": "slides/04b-sgd-slides.html#usage",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "A Stricter Target Separates the Three Methods",
+    "text": "A Stricter Target Separates the Three Methods\nFor each method, try 21 row orders with \\(\\delta=0.20\\). Count runs reaching the target at any epoch end within 20 epochs.\n\n\nMethod\n\\(L\\le 0.60\\)\n\\(L\\le 0.55\\)\n\n\n\nFull GD (\\(m=200\\))\n21 of 21\n0 of 21\n\n\nMini-batch SGD (\\(m=20\\))\n21 of 21\n21 of 21\n\n\nSingle-example SGD (\\(m=1\\))\n21 of 21\n9 of 21\n\n\n\n\n\nWhy are the 21 full GD results identical?\nIf a method reaches the target once, will it stay there?\n\n\n\nThe full GD loss is still \\(0.5632\\) after 20 updates. A noisy step can cross a target in either direction. For prediction, check validation performance too."
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#explore",
+    "href": "slides/04b-sgd-slides.html#explore",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "\nLab Shuffling Can Change the Mini-batch Fit",
+    "text": "Lab Shuffling Can Change the Mini-batch Fit\nOpen the SGD Playground. In Compare methods, keep the starting point and learning rate fixed.\n\n\n\n\n\n\n\nApproach\nPotential advantage\nWhat to check\n\n\n\nFull GD\nExact training gradient\nTime spent before each update\n\n\nSingle-example SGD\nImmediate feedback\nNoisy steps and low hardware utilization\n\n\nMini-batch SGD\nFewer calls and less noise than single-row updates\nMemory use and updates per pass\n\n\n\n\nPredict which fit will have the lowest training loss after one epoch. Try a different row order. Which result must stay the same?"
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#exit",
+    "href": "slides/04b-sgd-slides.html#exit",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "Batch Size Should Fit the Time and Memory Budget",
+    "text": "Batch Size Should Fit the Time and Memory Budget\nBoth plans fit the same 9,600 regression rows and 64 predictors, loading 32 rows at a time. Suppose we record these times to a common validation target.\n\n\nPlan\nRows per update\nSeconds per epoch\nEpochs to target\n\n\n\nA\n32\n4\n3\n\n\nB\n128\n2\n8\n\n\n\n\n\nHow does plan B use 128 rows without holding all 128 in memory?\nHow many updates per epoch does each plan make?\nWhich plan costs less if we pay the same rate per second?\n\n\n\n\nA reaches the target in 12 seconds. B needs 16. Compare time to a shared target, peak memory and performance across repeated runs.\n\n\nEnd of lecture · Optional calculations on slides 21–23"
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#derivative",
+    "href": "slides/04b-sgd-slides.html#derivative",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "\nMath The Batch Gradient Is an Average of Row Gradients",
+    "text": "Math The Batch Gradient Is an Average of Row Gradients\nFor \\(\\mathbf x_i=(1,x_i)^\\top\\) and \\(\\mathbf b=(b_0,b_1)^\\top\\), the residual is \\(e_i=y_i-\\mathbf x_i^\\top\\mathbf b\\). The two derivatives come directly from the chain rule.\n\\[\\frac{\\partial(e_i^2/2)}{\\partial b_0}=-e_i,\\qquad\n\\frac{\\partial(e_i^2/2)}{\\partial b_1}=-x_i e_i.\\]\nUse the actual batch size \\(|B|\\) in both averages.\n\\[L_B(\\mathbf b)=\\frac{1}{2|B|}\\sum_{i\\in B} e_i^2,\\qquad\n\\mathbf g_B(\\mathbf b)=\\nabla L_B(\\mathbf b)\n=-\\frac{1}{|B|}\\sum_{i\\in B} e_i\\mathbf x_i.\\]\n\nSubtracting \\(\\delta\\,\\mathbf g_B\\) gives the two corrections from slide 4.\n\\[\\mathbf b^{\\rm new}\n=\\mathbf b^{\\rm old}+\\frac{\\delta}{|B|}\n\\sum_{i\\in B}(y_i-\\mathbf x_i^\\top\\mathbf b^{\\rm old})\\mathbf x_i.\\]"
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#variance",
+    "href": "slides/04b-sgd-slides.html#variance",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "\nMath Averaging More Rows Shrinks the Sampling Variance",
+    "text": "Math Averaging More Rows Shrinks the Sampling Variance\nFreeze \\(\\mathbf b\\). Write \\(z_i=-x_i e_i\\) for one slope derivative and \\(\\bar z\\) for the mean over all \\(n\\) rows. Draw \\(m\\) distinct rows uniformly at random.\n\\[\\bar z_B=\\frac{1}{m}\\sum_{i\\in B}z_i,\\qquad\n\\sigma_z^2=\\frac{1}{n}\\sum_{i=1}^n(z_i-\\bar z)^2.\\]\nFor this sampling rule, the batch mean is centered at the full gradient component.\n\\[\\mathbb E(\\bar z_B)=\\bar z,\\qquad\n\\mathrm{Var}(\\bar z_B)=\n\\frac{\\sigma_z^2}{m}\\,\\underbrace{\\frac{n-m}{n-1}}_{\\text{sampling without replacement}}.\\]\n\nFor the 12 rows at \\((0,0)\\) the mean is \\(-2.50\\). The SD falls from \\(2.752\\) at \\(m=1\\) to \\(1.437\\) at \\(m=3\\) and zero at \\(m=12\\).\n\nWhy does the formula require care after earlier batches in a shuffled epoch?"
+  },
+  {
+    "objectID": "slides/04b-sgd-slides.html#taylor",
+    "href": "slides/04b-sgd-slides.html#taylor",
+    "title": "Stochastic Gradient Descent One batch gives one update 📈",
+    "section": "\nMath At OLS, Curvature Explains the Entire Loss Increase",
+    "text": "Math At OLS, Curvature Explains the Entire Loss Increase\nReturn to slide 10. The full gradient is zero at OLS. For this quadratic loss, the Jan 26 Taylor expansion is exact.\n\\[L(\\mathbf b+\\mathbf p)-L(\\mathbf b)\n=\\underbrace{\\nabla L(\\mathbf b)^\\top \\mathbf p}_{0\\ \\text{at OLS}}\n+\\tfrac12\\mathbf p^\\top H\\mathbf p.\\]\nFor case 12 the proposed change and the full-data Hessian are\n\\[\\mathbf p=0.20\\begin{pmatrix}0.60\\\\1.50\\end{pmatrix}\n=\\begin{pmatrix}0.12\\\\0.30\\end{pmatrix},\\qquad\nH=\\frac{X^\\top X}{12}=\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}.\\]\n\n\\[\\Delta L=\\tfrac12\\big[(0.12+0.30)^2+0.30^2\\big]=0.1332.\\]\nSo \\(L\\) rises from \\(0.1225\\) to \\(0.2557\\). Halving the step cuts this increase to one quarter, \\(0.0333\\)."
   },
   {
     "objectID": "slides/16-clustering-slides.html#clustering-methods",
