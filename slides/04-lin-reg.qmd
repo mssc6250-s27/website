@@ -124,13 +124,13 @@ abline(lm(advertising_data$sales ~ advertising_data$instagram), col = "red", lwd
 ## Don't Fit a Separate Simple Linear Regression
 
 - `r emo::ji('point_right')` How to make a *single* prediction of sales given levels of the 3 advertising media budgets?
-  - [ How to predict the sales when the amount spent on YT is 50, 100 on FB and 30 on IG? ]{style="color:blue"}
+  - [How to predict the sales when the amount spent on YT is 50, 100 on FB and 30 on IG?]{style="color:blue"}
 
 . . .
 
 - `r emo::ji('point_right')` Each regression equation ignores the other 2 media in forming coefficient estimates.
-  - [ The effect of FB advertising on sales may be increased or decreased when YT and IG advertising are in the model. ]{style="color:blue"}
-  - [ IG advertising may have no impact on sales when YT and FB advertising are in the model. ]{style="color:blue"}
+  - [The effect of FB advertising on sales may be increased or decreased when YT and IG advertising are in the model.]{style="color:blue"}
+  - [IG advertising may have no impact on sales when YT and FB advertising are in the model.]{style="color:blue"}
 
 . . .
 
@@ -523,7 +523,7 @@ p-value is a dichotomous approach
 
 - **Test for significance**: Determine if there is a *linear* relationship between the response and *any* of the regressor variables.
 
-- [ $H_0: \beta_1 = \beta_2 = \cdots = \beta_k = 0 \quad H_1: \beta_j \ne 0 \text{ for at least one } j$ ]{style="color:blue"}
+- [$H_0: \beta_1 = \beta_2 = \cdots = \beta_k = 0 \quad H_1: \beta_j \ne 0 \text{ for at least one } j$]{style="color:blue"}
 
 ```{r}
 #| out-width: 100%
@@ -682,7 +682,7 @@ Let ${\bf t}$ and ${\bf a}$ be $n \times 1$ column vectors, and ${\bf A}_{n \tim
 
 . . .
 
-- LSE for $\boldsymbol{\beta}$: [ $\begin{align} \boxed{{\bf b} = \arg \min _{\boldsymbol{\beta}} ({\bf y} - {\bf X} \boldsymbol{\beta})'({\bf y} - {\bf X} \boldsymbol{\beta}) = ({\bf X}' {\bf X})^{-1} {\bf X}' \bf y} \end{align}$ ]{style="color:blue"} provided that ${\bf X}' {\bf X}$ is full rank.
+- LSE for $\boldsymbol{\beta}$: [$\begin{align} \boxed{{\bf b} = \arg \min _{\boldsymbol{\beta}} ({\bf y} - {\bf X} \boldsymbol{\beta})'({\bf y} - {\bf X} \boldsymbol{\beta}) = ({\bf X}' {\bf X})^{-1} {\bf X}' \bf y} \end{align}$]{style="color:blue"} provided that ${\bf X}' {\bf X}$ is full rank.
 
 ## Normal Equations
 
