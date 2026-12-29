@@ -81,12 +81,12 @@ website:
       #       text: Topics and Works
       - section: "Final Project"
         contents:
-          - href: project-description1.qmd
+          - href: project-description.qmd
             text: Guideline and Policy
           # - href: project-description-5780.qmd
           #   text: Guideline for MATH 5780
-          - href: project-work.qmd
-            text: Topics and Works
+          # - href: project-work.qmd
+          #   text: Topics and Works
 
       # - section: "Weekly Materials"
       #   contents:

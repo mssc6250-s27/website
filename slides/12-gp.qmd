@@ -5,13 +5,10 @@ title-slide-attributes:
 format:
   live-revealjs:
     output-file: 12-gp-slides.html
+editor: source
 ---
 
-
-# {visibility="hidden"}
-
-
-
+#  {visibility="hidden"}
 
 \def\cD{{\cal D}}
 \def\cL{{\cal L}}
@@ -60,8 +57,6 @@ format:
 \DeclareMathOperator*{\argmin}{arg\,min}
 \DeclareMathOperator*{\argmax}{arg\,max}
 
-
-
 ```{r}
 #| label: setup
 #| include: false
@@ -79,7 +74,7 @@ library(splines)
 library(fields)
 library(R.utils)
 library(plgp)
-sourceDirectory("~/Dropbox/Rice_Postdoc/Projects/ERP_project/GPderivative/DGP-code/R")
+sourceDirectory("~/Dropbox/academia/teaching/machine_learning/rscript/R")
 # library(ElemStatLearn)
 knitr::opts_chunk$set(
     fig.asp = 0.618,
@@ -120,11 +115,7 @@ knitr::knit_hooks$set(output = function(x, options) {
 })
 ```
 
-
-
-
 # Gaussian Variables
-
 
 ## Univariate Guassian
 
@@ -137,7 +128,6 @@ x <- seq(-4, 4, 0.01)
 plot(x, dnorm(x), type = "l", main = "N(0, 1) pdf", ylab = "density", las = 1, xlab = 'x')
 plot(x, pnorm(x), type = "l", main = "N(0, 1) cdf", ylab = "P(Y < y)", las = 1, xlab = "x")
 ```
-
 
 <!-- ## Why Normal? -->
 
@@ -153,22 +143,19 @@ plot(x, pnorm(x), type = "l", main = "N(0, 1) cdf", ylab = "P(Y < y)", las = 1, 
 
 <!-- -  -->
 
-
 ## Multivariate Guassian
 
 - "Multivariate" $=$ two or more random variables
 
-- $\bY \in \mathbb{R}^d \sim N_d\left(\bmu, \bSigma\right)$ 
+- $\mathbf{Y}\in \mathbb{R}^d \sim N_d\left(\boldsymbol \mu, \boldsymbol \Sigma\right)$
 
 . . .
 
-
 - Bivariate Gaussian ($d=2$):
 
-$$\bY = \begin{pmatrix} Y_1 \\ Y_2 \end{pmatrix}$$ $$\bmu = \begin{pmatrix} \mu_1 \\ \mu_2 \end{pmatrix}$$ $$\bSigma = \begin{pmatrix} \sigma_1^2  & \rho_{12}\sigma_1\sigma_2\\ \rho_{12}\sigma_1\sigma_2 & \sigma_2^2 \end{pmatrix}$$
+$$\mathbf{Y}= \begin{pmatrix} Y_1 \\ Y_2 \end{pmatrix}$$ $$\boldsymbol \mu= \begin{pmatrix} \mu_1 \\ \mu_2 \end{pmatrix}$$ $$\boldsymbol \Sigma= \begin{pmatrix} \sigma_1^2  & \rho_{12}\sigma_1\sigma_2\\ \rho_{12}\sigma_1\sigma_2 & \sigma_2^2 \end{pmatrix}$$
 
-
-:::notes
+::: notes
 <!-- has a multivariate Gaussian distribution with -->
 
 <!-- - mean vector $\bmu \in \mathbb{R}^d$ -->
@@ -176,14 +163,10 @@ $$\bY = \begin{pmatrix} Y_1 \\ Y_2 \end{pmatrix}$$ $$\bmu = \begin{pmatrix} \mu_
 <!-- - covariance matrix $\bSigma \in \mathbb{R}^{d\times d}$ -->
 :::
 
+## 
 
-
-##
-
-:::: {.columns}
-
+::::: columns
 ::: {.column width="60%"}
-
 ```{r}
 #| fig-asp: 1
 #| out-width: 90%
@@ -208,24 +191,17 @@ p <- ggplot(df, aes(y1, y2)) +
                  color = 2, linewidth = 2, bins = 3)
 ggExtra::ggMarginal(p, type = "histogram")
 ```
-
 :::
 
 ::: {.column width="40%"}
-
-$$\bmu = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$$ $$\bSigma = \begin{pmatrix}1 & 0\\ 0 & 1 \end{pmatrix}$$
+$$\boldsymbol \mu= \begin{pmatrix} 0 \\ 0 \end{pmatrix}$$ $$\boldsymbol \Sigma= \begin{pmatrix}1 & 0\\ 0 & 1 \end{pmatrix}$$
 :::
+:::::
 
-::::
+## 
 
-
-
-##
-
-:::: {.columns}
-
+::::: columns
 ::: {.column width="60%"}
-
 ```{r}
 #| fig-asp: 1
 #| out-width: 90%
@@ -250,24 +226,17 @@ p <- ggplot(df, aes(y1, y2)) +
                  color = 2, linewidth = 2, bins = 3)
 ggExtra::ggMarginal(p, type = "histogram")
 ```
-
 :::
 
 ::: {.column width="40%"}
-
-$$\bmu = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$$ $$\bSigma = \begin{pmatrix}1 & 0\\ 0 & 0.2 \end{pmatrix}$$
+$$\boldsymbol \mu= \begin{pmatrix} 0 \\ 1 \end{pmatrix}$$ $$\boldsymbol \Sigma= \begin{pmatrix}1 & 0\\ 0 & 0.2 \end{pmatrix}$$
 :::
+:::::
 
-::::
+## 
 
-
-
-##
-
-:::: {.columns}
-
+::::: columns
 ::: {.column width="60%"}
-
 ```{r}
 #| fig-asp: 1
 #| out-width: 90%
@@ -290,23 +259,16 @@ p <- ggplot(df, aes(y1, y2)) +
                  color = 2, linewidth = 2, bins = 3)
 ggExtra::ggMarginal(p, type = "histogram")
 ```
-
 :::
 
 ::: {.column width="40%"}
-
-$$\bmu = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$$ $$\bSigma = \begin{pmatrix}1 & 0.9\\ 0.9 & 1 \end{pmatrix}$$
+$$\boldsymbol \mu= \begin{pmatrix} 0 \\ 0 \end{pmatrix}$$ $$\boldsymbol \Sigma= \begin{pmatrix}1 & 0.9\\ 0.9 & 1 \end{pmatrix}$$
 :::
-
-::::
-
-
-
+:::::
 
 ## Three or More Variables
 
 - Hard to visualize in dimensions $> 2$, so stack points next to each other.
-
 
 ```{r}
 #| fig-asp: 0.5
@@ -325,24 +287,14 @@ points(x = rep(2, 20), y = df$y2, col = 1:20)
 segments(x0 = 1, y0 = df$y1, x1 = 2, y1 = df$y2, col = 1:20, lwd = 2)
 ```
 
-
-
 ::: notes
-
 y1 and y2 are highly correlated, y1 and y2 have similar values, and so when we put them next to each other, the lines do not go up or down that much. Instead, the lines are quite horizontal.
-
 :::
 
+## 
 
-
-
-##
-
-
-:::: {.columns}
-
+:::::: columns
 ::: {.column width="60%"}
-
 ```{r}
 #| fig-asp: 1
 #| out-width: 90%
@@ -370,36 +322,24 @@ segments(x0 = 2, y0 = df$y2, x1 = 3, y1 = df$y3, col = 1:20, lwd = 2)
 segments(x0 = 3, y0 = df$y3, x1 = 4, y1 = df$y4, col = 1:20, lwd = 2)
 segments(x0 = 4, y0 = df$y4, x1 = 5, y1 = df$y5, col = 1:20, lwd = 2)
 ```
-
 :::
 
-::: {.column width="40%"}
+:::: {.column width="40%"}
+$d = 5$
 
-$d = 5$ 
-
-::: {.small}
-
-$$\bmu = \begin{pmatrix} 0 \\ 0 \\ 0\\0\\0\end{pmatrix} \quad \quad \bSigma = \begin{pmatrix}1 & 0.99 & 0.98 & 0.97 & 0.96\\ 0.99 & 1 & 0.99 & 0.98 & 0.97 \\ 0.98 & 0.99 & 1 & 0.99 & 0.98 \\ 0.97 & 0.98 & 0.97 & 1 & 0.99\\0.96 & 0.97 & 0.98 & 0.99 & 1
+::: small
+$$\boldsymbol \mu= \begin{pmatrix} 0 \\ 0 \\ 0\\0\\0\end{pmatrix} \quad \quad \boldsymbol \Sigma= \begin{pmatrix}1 & 0.99 & 0.98 & 0.97 & 0.96\\ 0.99 & 1 & 0.99 & 0.98 & 0.97 \\ 0.98 & 0.99 & 1 & 0.99 & 0.98 \\ 0.97 & 0.98 & 0.97 & 1 & 0.99\\0.96 & 0.97 & 0.98 & 0.99 & 1
 \end{pmatrix}$$
-
 :::
 
 - Each line is one sample (path).
-
-
-:::
-
 ::::
+::::::
 
+## 
 
-
-
-##
-
-:::: {.columns}
-
+:::::: columns
 ::: {.column width="60%"}
-
 ```{r}
 #| fig-asp: 1
 #| out-width: 90%
@@ -434,18 +374,13 @@ for (j in 1:20) {
     lines(1:d, df[j, ], col = j+1)
 }
 ```
-
 :::
 
+:::: {.column width="40%"}
+$d = 50$
 
-
-::: {.column width="40%"}
-
-$d = 50$ 
-
-::: {.small}
-
-$$\bmu = \begin{pmatrix} 0 \\ 0 \\ \vdots \\0\\0\end{pmatrix} \quad \quad \bSigma = \begin{pmatrix}
+::: small
+$$\boldsymbol \mu= \begin{pmatrix} 0 \\ 0 \\ \vdots \\0\\0\end{pmatrix} \quad \quad \boldsymbol \Sigma= \begin{pmatrix}
 1 & 0.99 & 0.98 & 0.97 & 0.96 & \cdots \\ 
 0.99 & 1 & 0.99 & 0.98 & 0.97 & \cdots\\ 
 0.98 & 0.99 & 1 & 0.99 & 0.98 & \cdots\\ 
@@ -453,43 +388,33 @@ $$\bmu = \begin{pmatrix} 0 \\ 0 \\ \vdots \\0\\0\end{pmatrix} \quad \quad \bSigm
 0.96 & 0.97 & 0.98 & 0.99 & 1 & \cdots \\
 \vdots & \vdots & \vdots & \vdots & \vdots &  \vdots &
 \end{pmatrix}$$
-
 :::
 
 - Each line is one sample (path).
 
-- Think of **Gaussian processes** as an *infinite dimensional* distribution
-over functions
-  + all we need to do is change notation
-  
-:::
+- Think of **Gaussian processes** as an *infinite dimensional* distribution over functions
 
+  - all we need to do is change notation
 ::::
-
-
+::::::
 
 # Gaussian Processes
 
+## Gaussian Processes
 
-## Gaussian Processes 
+- A **stochastic process** $f(x), x \in \mathcal{X} \subset \mathbb{R}^D$, is a function whose values are random variables, for any value of $x$.
 
-- A **stochastic process** $f(x), x \in \mathcal{X} \subset \mathbb{R}^D$, is a
-function whose values are random variables, for any value of $x$.
-
-- Usually for $D = 1$, the process is a *temporal* process, and for $D > 1$,
-it is referred to as a *spatial* process.
+- Usually for $D = 1$, the process is a *temporal* process, and for $D > 1$, it is referred to as a *spatial* process.
 
 . . .
 
 - A **Gaussian process** (GP) is a process where all finite-dimensional distributions are multivariate Gaussian, for any choice of $n$ and $x_1\dots, x_n \in \mathbb{R}^D$:
 
-$$f(x_1), \dots, f(x_n) \sim N_n\left(\bmu, \bSigma \right)$$
+$$f(x_1), \dots, f(x_n) \sim N_n\left(\boldsymbol \mu, \boldsymbol \Sigma\right)$$
 
 - Write $f(\cdot) \sim GP$ to denote that the *function* $f()$ is a GP.
 
-
-##
-
+## 
 
 ```{r}
 #| fig-asp: 0.5
@@ -534,10 +459,7 @@ plot(x, z_chol_exp, type = "l", main = "Gaussian process", lwd = 2, col = 2,
 #            xaxt='n', yaxt = 'n', main = "Gaussian field")
 ```
 
-
-
-
-##
+## 
 
 ```{r}
 #| fig-asp: 0.5
@@ -575,21 +497,15 @@ image(x, x, matrix(Z_chol_exp, len, len), col = tim.colors(),
            xaxt='n', yaxt = 'n', main = "2D Gaussian field")
 ```
 
-
-
-
 ## Mean and Covariance Function
 
 - To fully specify a Gaussian distribution we need the mean and covariance, $Y \sim N(\mu, \Sigma)$
 
 . . .
 
-- To fully specify a Gaussian process we need the [**mean and covariance function**]{.green}, 
-$$f(\cdot) \sim GP\left(m(\cdot), k(\cdot, \cdot)\right)$$ where
+- To fully specify a Gaussian process we need the [**mean and covariance function**]{.green}, $$f(\cdot) \sim GP\left(m(\cdot), k(\cdot, \cdot)\right)$$ where
 
-$$m(x) = \E(f(x))$$
-$$k(x, x') = \Cov(f(x), f(x'))$$
-
+$$m(x) = \text{E}(f(x))$$ $$k(x, x') = \text{Cov}(f(x), f(x'))$$
 
 . . .
 
@@ -597,43 +513,31 @@ $$k(x, x') = \Cov(f(x), f(x'))$$
 
 - Care more about the covariance function or **kernel function** as it governs the how the process looks like by defining the *similarity* between data points.
 
-
-
-
 ## Covariance Function Kernel
 
-$$\Cov(f(x), f(x')) = k(x, x')$$
+$$\text{Cov}(f(x), f(x')) = k(x, x')$$
 
 - $k(x, x')$ must be a positive semi-definite function, leading to valid covariance matrices
-  + Given locations $x_1, \dots, x_n$, the $n \times n$ Gram matrix $K$ with $K_{ij} = k(x_i, x_j)$ must be a positive semi-definite matrix.
+  - Given locations $x_1, \dots, x_n$, the $n \times n$ Gram matrix $K$ with $K_{ij} = k(x_i, x_j)$ must be a positive semi-definite matrix.
 
 . . .
 
-:::: {.columns}
-
+::::: columns
 ::: {.column width="80%"}
-
-- Often assume $k(x, x')$ is a function of only the *distance between locations*: $$\Cov(f(x), f(x')) = k(\|x-x'\|) = k(r)$$ 
-  + the GP is a **stationary process**.
-  + the covariance function is **isotropic**.
-
+- Often assume $k(x, x')$ is a function of only the *distance between locations*: $$\text{Cov}(f(x), f(x')) = k(\|x-x'\|) = k(r)$$
+  - the GP is a **stationary process**.
+  - the covariance function is **isotropic**.
 :::
 
-
 ::: {.column width="20%"}
-
 ```{r}
 #| out-width: 100%
 knitr::include_graphics("./images/12-gp/circle.png")
 ```
-
 :::
 
 - The covariance function determines the nature of the GP, hypothesis space of functions.
-
-::::
-
-
+:::::
 
 ## Squared Exponential (SE) Kernel
 
@@ -641,11 +545,8 @@ $$k(x, x' \mid \tau, h) = \tau^2 \exp\left(-\frac{(x - x')^2}{2h^2} \right)$$
 
 . . .
 
-
-:::: {.columns}
-
+::::: columns
 ::: {.column width="65%"}
-
 ```{r}
 len <- 200
 n_path <- 5
@@ -656,27 +557,17 @@ y_obs <- mvnfast::rmvn(n_path, rep(0, len), Matrix::nearPD(K)$mat)
 matplot(x, t(y_obs), type = "l", main = "SE kernel: tau = 1, h = 1", lwd = 2,
         ylim = c(-3, 3), las = 1, lty = 1, xlab = "x", ylab = "f(x)", cex.main = 2, cex.lab = 2)
 ```
-
 :::
-
-
 
 ::: {.column width="35%"}
-
 $$k(x, x') = \exp\left(-\frac{1}{2}(x - x')^2 \right)$$
-
 :::
-
-::::
-
+:::::
 
 ## Squared Exponential (SE) Kernel
 
-
-:::: {.columns}
-
+::::: columns
 ::: {.column width="65%"}
-
 ```{r}
 # len <- 200
 # n_path <- 5
@@ -687,28 +578,19 @@ y_obs <- mvnfast::rmvn(n_path, rep(0, len), Matrix::nearPD(K)$mat)
 matplot(x, t(y_obs), type = "l", main = "SE kernel: tau = 1, h = 0.25", lwd = 2,
         ylim = c(-3, 3), las = 1, lty = 1, xlab = "x", ylab = "f(x)", cex.main = 2, cex.lab = 2)
 ```
-
 :::
-
 
 ::: {.column width="35%"}
-
 $$k(x, x') = \exp\left(-\frac{1}{2}\frac{(x - x')^2}{ {\color{red}{0.25}}^2} \right)$$
 
-
 - The parameter $h$ is the **characteristic length-scale** that controls the number of level-zero upcrossings.
-
 :::
-
-::::
-
+:::::
 
 ## Squared Exponential (SE) Kernel
 
-:::: {.columns}
-
+::::: columns
 ::: {.column width="65%"}
-
 ```{r}
 par(mar = c(3, 3, 2, 0), mgp = c(1.5, 0.5, 0))
 K <- compute_cov_1d(idx1 = x, tau = 1, h = 4)
@@ -716,26 +598,17 @@ y_obs <- mvnfast::rmvn(n_path, rep(0, len), Matrix::nearPD(K)$mat)
 matplot(x, t(y_obs), type = "l", main = "SE kernel: tau = 1, h = 4", lwd = 2,
         ylim = c(-3, 3), las = 1, lty = 1, xlab = "x", ylab = "f(x)", cex.main = 2, cex.lab = 2)
 ```
-
 :::
-
 
 ::: {.column width="35%"}
-
 $$k(x, x') = \exp\left(-\frac{1}{2}\frac{(x - x')^2}{ {\color{red}{4}}^2} \right)$$
-
 :::
-
-::::
-
-
+:::::
 
 ## Squared Exponential (SE) Kernel
 
-:::: {.columns}
-
+::::: columns
 ::: {.column width="65%"}
-
 ```{r}
 # len <- 200
 # n_path <- 5
@@ -746,20 +619,14 @@ y_obs <- mvnfast::rmvn(n_path, rep(0, len), Matrix::nearPD(K)$mat)
 matplot(x, t(y_obs), type = "l", main = "SE kernel: tau = 10, h = 1", lwd = 2,
         ylim = c(-30, 30), las = 1, lty = 1, xlab = "x", ylab = "f(x)", cex.main = 2, cex.lab = 2)
 ```
-
 :::
 
-
 ::: {.column width="35%"}
-
 $$k(x, x') = {\color{red}{10^2}}\exp\left(-\frac{1}{2}(x - x')^2 \right)$$
 
 - The parameter $\tau$ is the variance of $f(x)$ that controls the vertical variation of the process.
-
 :::
-
-::::
-
+:::::
 
 ## Exponential Kernel
 
@@ -773,12 +640,9 @@ matplot(x, t(y_obs), type = "l", main = "Exponential kernel: tau = 1, h = 1", lw
         ylim = c(-3, 3), las = 1, lty = 1, xlab = "x", ylab = "f(x)", cex.main = 2, cex.lab = 2)
 ```
 
-
-
 ## Brownian Motion
 
 $$k(x, x') = \min(x, x')$$
-
 
 ```{r}
 len <- 200
@@ -793,13 +657,11 @@ matplot(x, t(y_obs), type = "l", main = "Brownian Motion", lwd = 2,
         ylim = c(-5, 5), las = 1, lty = 1, xlab = "x", ylab = "f(x)", cex.main = 2, cex.lab = 2)
 ```
 
-
 ## White Noise
 
 $$k(x, x') = \begin{cases} 1 & \quad \text{if } x = x' \\
 0 & \quad \text{otherwise}
 \end{cases}$$
-
 
 ```{r}
 par(mar = c(3, 3, 2, 0), mgp = c(1.5, 0.5, 0))
@@ -809,13 +671,12 @@ matplot(x, t(y_obs), type = "l", main = "White noise", lwd = 2,
         ylim = c(-3, 3), las = 1, lty = 1, xlab = "x", ylab = "f(x)", cex.main = 2, cex.lab = 2)
 ```
 
-
 ## Why GP?
 
 - The GP inherits its properties primarily from the covariance function $k$:
-  + Smoothness
-  + Differentiability
-  + Variance
+  - Smoothness
+  - Differentiability
+  - Variance
 
 . . .
 
@@ -833,44 +694,35 @@ matplot(x, t(y_obs), type = "l", main = "White noise", lwd = 2,
 
 - Conditional distributions are still Gaussian.
 
-::: {.midi}
-
-$$\bY = \begin{pmatrix} \bY_1 \\ \bY_2 \end{pmatrix} \sim N\left(\bmu,  \bSigma \right), \quad \bmu = \begin{pmatrix} \bmu_1 \\ \bmu_2 \end{pmatrix},  \quad \bSigma = \begin{pmatrix} \Sigma_{11}  & \Sigma_{12}\\ \Sigma_{21} & \Sigma_{22} \end{pmatrix}$$
-$$(\bY_2 \mid \by_1 = \by_1) \sim N\left(\bmu_2 + \Sigma_{21} \Sigma_{11}^{-1} (\by_1 - \bmu_1), \Sigma_{22} - \Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}\right)$$
-
+::: midi
+$$\mathbf{Y}= \begin{pmatrix} \mathbf{Y}_1 \\ \mathbf{Y}_2 \end{pmatrix} \sim N\left(\boldsymbol \mu,  \boldsymbol \Sigma\right), \quad \boldsymbol \mu= \begin{pmatrix} \boldsymbol \mu_1 \\ \boldsymbol \mu_2 \end{pmatrix},  \quad \boldsymbol \Sigma= \begin{pmatrix} \Sigma_{11}  & \Sigma_{12}\\ \Sigma_{21} & \Sigma_{22} \end{pmatrix}$$ $$(\mathbf{Y}_2 \mid \mathbf{y}_1 = \mathbf{y}_1) \sim N\left(\boldsymbol \mu_2 + \Sigma_{21} \Sigma_{11}^{-1} (\mathbf{y}_1 - \boldsymbol \mu_1), \Sigma_{22} - \Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}\right)$$
 :::
-
-
 
 ## Conditional Updates of Gaussian Processes
 
-- If $f(\cdot) \sim GP$, 
+- If $f(\cdot) \sim GP$,
 
-$$f(x_1), \dots, f(x_n), f(x^*) \sim N(\bmu, \bSigma)$$
+$$f(x_1), \dots, f(x_n), f(x^*) \sim N(\boldsymbol \mu, \boldsymbol \Sigma)$$
 
 - If we observe its value at $x_1, \dots, x_n$, then
 
-$$f(x^*) \mid f(x_1), \dots, f(x_n) \sim N(\bmu^*, \bSigma^*)$$ where $\bmu^*$ and $\bSigma^*$ are as on the previous slide.
+$$f(x^*) \mid f(x_1), \dots, f(x_n) \sim N(\boldsymbol \mu^*, \boldsymbol \Sigma^*)$$ where $\boldsymbol \mu^*$ and $\boldsymbol \Sigma^*$ are as on the previous slide.
 
-- We still believe $f$ is a GP even we've observed its value
-at a number of locations.
-
-
+- We still believe $f$ is a GP even we've observed its value at a number of locations.
 
 # Gaussian Process Regression
 
-
 ## Bayesian Conditioning Updates of GP: Prior
 
-- Instead of assigning priors to parameters in the regression function, we assign a function prior to the regression function: 
+- Instead of assigning priors to parameters in the regression function, we assign a function prior to the regression function:
 
 $$f(\cdot) \sim GP(0, k(\cdot, \cdot))$$
 
 - For any points $x_1, \dots, x_n, x^*$,
 
-$$f(x_1), \dots, f(x_n), f(x^*) \sim N\left(0, \bSigma \right)$$
+$$f(x_1), \dots, f(x_n), f(x^*) \sim N\left(0, \boldsymbol \Sigma\right)$$
 
-$$\bSigma = \left(\begin{array}{ccc|c}
+$$\boldsymbol \Sigma= \left(\begin{array}{ccc|c}
 k(x_1, x_1) & \cdots & k(x_1, x_n) & k(x_1, x^*) \\
 \vdots &  & \vdots & \vdots \\
 k(x_n, x_1) & \cdots & k(x_n, x_n) & k(x_n, x^*) \\
@@ -885,20 +737,15 @@ k(x^*, x_1) & \cdots & k(x^*, x_n) & k(x^*, x^*)
  & K_*^T &  & K_{**}
 \end{array} \right) $$
 
-
-
 ## Bayesian Conditioning Updates of GP: Posterior
 
 - Given observed information $f(x_1), \dots, f(x_n)$
 
-$$f(x^*) \mid f(x_1), \dots, f(x_n) \sim N\left( \bmu^*, \bSigma^*\right)$$ where
+$$f(x^*) \mid f(x_1), \dots, f(x_n) \sim N\left( \boldsymbol \mu^*, \boldsymbol \Sigma^*\right)$$ where
 
-$$\bmu^* = K_{*}^TK^{-1}{\bf f}$$ with ${\bf f} = \left(f(x_1), \dots, f(x_n)\right)^T$
+$$\boldsymbol \mu^* = K_{*}^TK^{-1}{\bf f}$$ with ${\bf f} = \left(f(x_1), \dots, f(x_n)\right)^T$
 
-
-$$\bSigma^* = K_{**} - K_{*}^TK^{-1}K_{*}$$
-
-
+$$\boldsymbol \Sigma^* = K_{**} - K_{*}^TK^{-1}K_{*}$$
 
 ## No Noise/Nugget - Interpolation
 
@@ -947,16 +794,13 @@ lines(XX, q1, lwd=2, lty=2, col=2)
 lines(XX, q2, lwd=2, lty=2, col=2)
 ```
 
-- [-----]{.blue}: posterior mean $\bmu^*$
+- [-----]{.blue}: posterior mean $\boldsymbol \mu^*$
 
-- [-----]{.red}: 95% posterior predictive interval $\bmu^* \pm 1.96 \bSigma^*$
+- [-----]{.red}: 95% posterior predictive interval $\boldsymbol \mu^* \pm 1.96 \boldsymbol \Sigma^*$
 
 - So far we treat $f(x)$, the function values as data points.
 
 - There is no noise, and every posterior curve interpolates data points.
-
-
-
 
 ## Noisy Observations/with Nugget - GP Regression (GPR)
 
@@ -967,7 +811,7 @@ f(\cdot) &\sim GP(0, k(\cdot, \cdot; \theta))\end{align}$$
 
 . . .
 
-$$y_1, \dots, y_n, f(x^*) \sim N\left(0, \bSigma \right), \quad \bSigma = 
+$$y_1, \dots, y_n, f(x^*) \sim N\left(0, \boldsymbol \Sigma\right), \quad \boldsymbol \Sigma= 
 \left(\begin{array}{ccc|c}
  &  &  &  \\
  & K + \sigma^2I &  & K_* \\
@@ -978,8 +822,7 @@ $$y_1, \dots, y_n, f(x^*) \sim N\left(0, \bSigma \right), \quad \bSigma =
 
 . . .
 
-$$f(x^*) \mid y_1, \dots, y_n \sim N\left( \bmu^*, \bSigma^*\right), \quad \bmu^* = K_{*}^T{\color{red}{(K + \sigma^2I)^{-1}}}{\bf y}, \quad \bSigma^* = K_{**} - K_{*}^T{\color{red}{(K + \sigma^2I)^{-1}}}K_{*}$$ with ${\bf y} = \left(y_1, \dots, y_n\right)^T$
-
+$$f(x^*) \mid y_1, \dots, y_n \sim N\left( \boldsymbol \mu^*, \boldsymbol \Sigma^*\right), \quad \boldsymbol \mu^* = K_{*}^T{\color{red}{(K + \sigma^2I)^{-1}}}{\bf y}, \quad \boldsymbol \Sigma^* = K_{**} - K_{*}^T{\color{red}{(K + \sigma^2I)^{-1}}}K_{*}$$ with ${\bf y} = \left(y_1, \dots, y_n\right)^T$
 
 ## Noisy Observations/with Nugget - GP Regression (GPR)
 
@@ -1040,50 +883,36 @@ lines(XX, q1, lwd=2, lty=2, col=2)
 lines(XX, q2, lwd=2, lty=2, col=2)
 ```
 
-
-
 ## Hyperparameter Tuning
 
 ```{r}
 knitr::include_graphics("./images/12-gp/hyperparameter.png")
 ```
 
-
-
-
-## Empirical Bayes 
+## Empirical Bayes
 
 - Uses the observed data to estimate parameters $\theta = (\sigma^2, \tau^2, h)$
 
-- Find an empirical Bayes estimate for $\theta$ from the **marginal likelihood** 
+- Find an empirical Bayes estimate for $\theta$ from the **marginal likelihood**
 
-$$ p\left( \by \mid \theta \right) = \int p\left( \by \mid {\bf f} \right) p\left( {\bf f} \mid \theta \right) \, d {\bf f} = N\left(\mathbf{0}, K(\tau, h)+\sigma^2I \right)$$
+$$ p\left( \mathbf{y}\mid \theta \right) = \int p\left( \mathbf{y}\mid {\bf f} \right) p\left( {\bf f} \mid \theta \right) \, d {\bf f} = N\left(\mathbf{0}, K(\tau, h)+\sigma^2I \right)$$
 
-- $\hat{\theta}_{EB} = \argmax_{\theta}\log p\left( \by \mid \theta \right)$.
-
-
+- $\hat{\theta}_{EB} = \mathop{\mathrm{arg\,max}}_{\theta}\log p\left( \mathbf{y}\mid \theta \right)$.
 
 ## Full Bayesian Inference
 
 $$\begin{align}
 y_i &= f(x_i) + \epsilon_i, \, \, \epsilon_i \stackrel{\rm iid}{\sim} N(0, \sigma^2), \quad i = 1, \dots, n,\\
-f(\cdot) &\sim GP\left(\mu, k(\cdot, \cdot)\right),\,\, \Cov(f(x_i), f(x_j)) = k(x_i, x_j)\\
+f(\cdot) &\sim GP\left(\mu, k(\cdot, \cdot)\right),\,\, \text{Cov}(f(x_i), f(x_j)) = k(x_i, x_j)\\
 \sigma^2 &\sim IG(a_{\sigma}, b_{\sigma})\\
 \tau^2 &\sim IG(a_{\tau}, b_{\tau})\\
 h &\sim Ga(a_{h}, b_{h})\\
 \mu & \sim N(0, b_{\mu})
 \end{align}$$
 
-- The model is Gibbsable, or the Metropolis-Hastings algorithm can be
-used when ${\bf f}$ is integrated out.
-
-
-
+- The model is Gibbsable, or the Metropolis-Hastings algorithm can be used when ${\bf f}$ is integrated out.
 
 # Gaussian Process Classification
-
-
-
 
 ::: notes
 - PML Ch 17

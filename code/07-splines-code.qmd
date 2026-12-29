@@ -364,34 +364,55 @@ print(res.summary())
 ```
 
 
-One option is to use [`pygam`](https://pygam.readthedocs.io/en/latest/index.html) package.
+Another option is [pyGAM](https://pygam.readthedocs.io/en/latest/index.html).
 
 ```{python}
 from pygam import LinearGAM, s, f
 ```
 
+```{python}
+#| code-fold: true
+#| code-summary: "Compatibility setup for older versions of pyGAM"
+from contextlib import contextmanager, ExitStack
+from importlib.metadata import version
+from unittest.mock import patch
+from packaging.version import Version
+from scipy.sparse import spmatrix
+
+@contextmanager
+def pygam_compat():
+    """Restore missing aliases only while an older pyGAM uses them."""
+    release = Version(version("pygam"))
+    with ExitStack() as stack:
+        if release < Version("0.9") and not hasattr(np, "int"):
+            stack.enter_context(patch.object(np, "int", int, create=True))
+        if release < Version("0.10") and not hasattr(spmatrix, "A"):
+            dense = property(lambda matrix: matrix.toarray())
+            stack.enter_context(patch.object(spmatrix, "A", dense, create=True))
+        yield
+```
 
 ```{python}
 X = np.column_stack((Wage['year'], Wage['age'], Wage['education'].cat.codes)).astype(float)
 y = Wage['wage'].to_numpy(dtype=float)
 
-## model
-gam = LinearGAM(s(0) + s(1) + f(2)).fit(X, y)
+with pygam_compat():
+    gam = LinearGAM(s(0) + s(1) + f(2)).fit(X, y)
 
-for i, term in enumerate(gam.terms):
-    if term.isintercept:
-        continue
+    for i, term in enumerate(gam.terms):
+        if term.isintercept:
+            continue
 
-    XX = gam.generate_X_grid(term=i)
-    pdep, confi = gam.partial_dependence(term=i, X=XX, width=0.95)
+        XX = gam.generate_X_grid(term=i)
+        pdep, confi = gam.partial_dependence(term=i, X=XX, width=0.95)
 
-    plt.figure()
-    plt.plot(XX[:, term.feature], pdep)
-    plt.plot(XX[:, term.feature], confi, c='r', ls='--')
-    plt.title(repr(term))
-    plt.show()
-
-
-gam.summary()
+        plt.figure()
+        plt.plot(XX[:, term.feature], pdep)
+        plt.plot(XX[:, term.feature], confi, c='r', ls='--')
+        plt.title(repr(term))
+        plt.show()
 ```
 
+```{python}
+gam.summary()
+```
