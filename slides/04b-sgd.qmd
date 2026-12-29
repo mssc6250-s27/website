@@ -1,0 +1,398 @@
+---
+title: "Stochastic Gradient Descent [One batch gives one update]{.sgd-claim} `r emo::ji('chart_with_upwards_trend')`"
+title-slide-attributes:
+  data-background-image: ../images/bg.png
+format:
+  live-revealjs:
+    output-file: 04b-sgd-slides.html
+---
+
+#  {visibility="hidden"}
+
+\def\bx{\mathbf{x}}
+\def\bg{\mathbf{g}}
+\def\bw{\mathbf{w}}
+\def\bbeta{\boldsymbol \beta}
+\def\bX{\mathbf{X}}
+\def\by{\mathbf{y}}
+\def\bH{\mathbf{H}}
+\def\bI{\mathbf{I}}
+\def\bS{\mathbf{S}}
+\def\bW{\mathbf{W}}
+\def\T{\text{T}}
+\def\cov{\mathrm{Cov}}
+\def\cor{\mathrm{Corr}}
+\def\var{\mathrm{Var}}
+\def\E{\mathrm{E}}
+\def\bmu{\boldsymbol \mu}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\def\Trace{\text{Trace}}
+
+```{r}
+#| label: setup
+#| include: false
+library(knitr)
+library(ggplot2)
+theme_set(theme_classic(base_size = 16))
+knitr::opts_chunk$set(fig.align = "center", fig.path = "images/04b-sgd/", message = FALSE)
+```
+
+## GD and SGD Aim to Minimize the Same Training Loss {#recall}
+
+:::::: columns
+:::: {.column width="48%"}
+::: opt-art
+```{r}
+#| label: plot-recall
+#| out-width: "99%"
+#| fig-alt: "Twelve training points. The initial prediction is zero. One full GD update gives the blue line with intercept 0.30 and slope 0.50."
+knitr::include_graphics("./images/04b-sgd/recall.png")
+```
+:::
+::::
+
+::: {.column width="52%"}
+Fit $\hat y_i=b_0+b_1x_i$ with $\mathbf b=(b_0,b_1)^\top$. Each residual is $e_i=y_i-\hat y_i$. Use the Jan 26 loss
+
+$$L(\mathbf b)=\frac{1}{2n}\sum_{i=1}^n e_i^2
+=\tfrac12\mathrm{MSE}_{\mathrm{Tr}}.$$
+
+From $(0,0)$, full GD uses all 12 rows. Its gradient is $\mathbf g=(-1.5,-2.5)^\top$. With $\delta=0.20$ we reach $(0.30,0.50)$.
+:::
+::::::
+
+::: question
+Could three rows give us a useful first step? We will still score the line on all twelve.
+:::
+
+## Each Residual Tells Us How to Adjust the Line {#batch}
+
+Take case 12. At $x_i=2.5$, the line predicts $0$ and the response is $3.6$. Its residual is $e_i=3.6-0=3.6$.
+
+| Coefficient | What raises this prediction? | Direction and size before scaling |
+|:-----------------------|:-----------------------|:-----------------------|
+| Intercept $b_0$ | Raise the whole line. | $e_i=3.6$ |
+| Slope $b_1$ | Tilt the line up at this positive $x_i$. | $x_i e_i=9.0$ |
+
+. . .
+
+The gradient of **half squared error** is $(-e_i,-x_i e_i)^\top$. For one row, subtracting this gradient times $\delta$ gives
+
+$$b_0^{\rm new}=b_0^{\rm old}+\delta e_i,\qquad
+b_1^{\rm new}=b_1^{\rm old}+\delta x_i e_i.$$
+
+::: question
+If the prediction is too low at a negative $x_i$, which way should the slope move?
+:::
+
+## A Batch Averages the Corrections, Then Updates Once {#hand}
+
+Hold the line at $(0,0)$ for all $m$ rows in batch $B$. Here $e_i=y_i$. Use the same learning rate $\delta=0.20$.
+
+| Case | $x_i$ | Intercept correction $e_i$ | Slope correction $x_ie_i$ |
+|:----:|------:|---------------------------:|--------------------------:|
+|  12  |   2.5 |                        3.6 |                       9.0 |
+|  2   |  −0.5 |                       −0.4 |                       0.2 |
+|  6   |   1.0 |                        0.8 |                       0.8 |
+
+::: your-turn
+Use case 12 alone. Then restart at zero and average each correction column over all three rows. Where does each update land?
+:::
+
+. . .
+
+$$\Delta b_0=\delta\times\mathrm{mean}_B(e_i),\qquad
+\Delta b_1=\delta\times\mathrm{mean}_B(x_i e_i).$$
+
+$$\begin{aligned}
+m=1:\qquad &(0,0)+0.20\,(3.6,9)=(0.72,1.80),\\
+m=3:\qquad &(0,0)+0.20\, (4/3,10/3)\approx(0.267,0.667).
+\end{aligned}$$
+
+## [Demo]{.pink} Batch Choice Changes the First Fitted Line {#line-demo}
+
+Keep the starting line and $\delta=0.20$ fixed. Fit with the highlighted rows, then evaluate the new line on **all 12**.
+
+::: {#line-lab .ml-demo}
+Choose one, three or all twelve rows. Each setting starts from the same horizontal line.
+:::
+
+## Smaller Batches Give More Updates per Epoch {#epoch}
+
+An **epoch** visits all $n$ training rows once. Split the shuffled rows into batches of up to $m$ rows. Each completed batch gives **one update**.
+
+| Method | Batch size $m$ | Batches in one epoch with $n=12$ | Updates |
+|:---|:--:|:---|:--:|
+| [Full-batch GD]{.blue} | $n$ | One group of 12 | 1 |
+| [Mini-batch SGD]{.green} | 3 | Four groups of 3 | 4 |
+| [Single-example SGD]{.sgd-orange} | 1 | Twelve groups of 1 | 12 |
+
+. . .
+
+Keep the last batch even if it is short. Divide its sum by the number of rows it actually contains.
+
+$$K=\left\lceil n/m\right\rceil \text{ updates per epoch},\qquad
+E\text{ epochs}\ \Longrightarrow\ EK\text{ updates and }En\text{ row visits}.$$
+
+::: question
+With $n=12$ and $m=5$, how many rows go into the last update?
+:::
+
+## [Demo]{.pink} Each Pass Reuses the Same Training Rows {#counts}
+
+Choose the sample size $n$, batch size $m$ and number of epochs $E$. One **Step** finishes one batch. Try $12$ rows in batches of $5$, then repeat for three epochs.
+
+::: {#count-lab .ml-demo}
+Batch sizes 5, 5 and 2 cover all 12 cases. Each group triggers one update.
+:::
+
+## [Demo]{.pink} The Same 12 Rows Give 1, 4 or 12 Updates {#movie}
+
+::: movie-holder
+![All three models see the same twelve examples in the same order. At each batch boundary, the corresponding line moves.](images/04b-sgd/one-epoch.mp4){width="67%" controls="true" preload="metadata"}
+:::
+
+::: question
+After the third case, how many times has each line moved? Why do three single steps differ from one batch of three?
+:::
+
+## [Demo]{.pink} Larger Batches Reduce Gradient Variability {#noise}
+
+Freeze the line at $(0,0)$. For each equally likely batch, the slope derivative is the **average of** $-x_i e_i$. The full-data value is $-2.50$.
+
+::: {#noise-lab .ml-demo}
+Change the sample size, inspect the distribution of the estimated derivative and draw a new batch.
+:::
+
+## A Better Fit to One Row Can Raise the Full Loss {#ols}
+
+At OLS, $(b_0,b_1)=(0.50,1.00)$. Case 12 has $e_{12}=0.60$. Its step adds $0.20\,(0.60,1.50)=(0.12,0.30)$ to the coefficients.
+
+::: opt-art
+```{r}
+#| label: plot-ols
+#| out-width: "81%"
+#| fig-alt: "At the OLS fit, case 12 has a positive residual of 0.60. Moving toward that point improves its residual magnitude but increases full loss."
+knitr::include_graphics("./images/04b-sgd/ols.png")
+```
+:::
+
+::: question
+The selected case fits better after one step. What happened to the other eleven cases as a group?
+:::
+
+. . .
+
+The full loss rose from $0.1225$ to $0.2557$. At OLS the individual gradients cancel, even though many are nonzero.
+
+## Every Point on a Contour Has the Same Training Loss {#contour}
+
+:::::: columns
+:::: {.column width="49%"}
+::: opt-art
+```{r}
+#| label: plot-contour
+#| out-width: "97%"
+#| fig-alt: "The regression example with two correlated predictors. The start at zero and one lies away from the least-squares solution near 1.82 and 1.17."
+knitr::include_graphics("./images/04b-sgd/contour.png")
+```
+:::
+::::
+
+::: {.column width="51%"}
+Now use **200 observations** and two correlated predictors. This model has two slopes and no intercept.
+
+$$\hat y_i=b_1x_{i1}+b_2x_{i2}.$$
+
+- Start at $(0,1)$ with $\delta=0.20$.
+- Each contour joins fits with equal RSS.
+- The blue point minimizes both RSS and $L=\mathrm{RSS}/400$.
+:::
+::::::
+
+::: question
+After three epochs, which path will contain more updates, $m=20$ or $m=5$?
+:::
+
+## [Demo]{.pink} Batches of Five Take More Steps and Zigzag More Here {#legacy}
+
+Each panel repeats its own random grouping for three epochs. Both use the same data, starting point and learning rate.
+
+::: {#legacy-lab .ml-demo}
+Advance the two original contour paths by the same number of cases, or play the full three epochs.
+:::
+
+## [Demo]{.pink} Equal Update Counts Can Hide Unequal Work {#budget}
+
+Shuffle again each epoch. Now give all methods the **same row order**. Score every fit on all 200 observations.
+
+::: {#budget-lab .ml-demo}
+Compare the losses at equal numbers of updates and at equal numbers of examples used for gradients.
+:::
+
+## [Demo]{.pink} Smaller Steps Can Steady SGD but Slow Full GD {#decay}
+
+Hold the row order fixed. Compare $\delta=0.20$ with $\delta_e=0.20/e$, where $e$ is the epoch number starting at 1.
+
+::: {#decay-lab .ml-demo}
+Play the two learning-rate schedules. Change the batch size to see how early decay can slow progress.
+:::
+
+## [Demo]{.pink} Larger Batches Reduce Update Overhead {#overhead}
+
+All three methods process 200 rows per epoch. Within a batch, rows can be processed in parallel. Each update adds overhead for starting the computation and changing the coefficients.
+
+::: {#overhead-lab .ml-demo}
+An illustrative cost model separates work per row from overhead per update.
+:::
+
+## Batches of 20 Reach the Target Faster Than Full GD Here {#speed}
+
+Using the shared row orders from slide 13, check $L\leq 0.60$ after each epoch. For the class order, full GD takes 10 passes and the batch of 20 takes one.
+
+::: opt-art
+```{r}
+#| label: plot-timing
+#| out-width: "88%"
+#| fig-alt: "Median CPU microseconds for a pass and to first reach the target. Full GD has the cheapest epoch. The batch of 20 reaches the target fastest of the three settings shown."
+knitr::include_graphics("./images/04b-sgd/timing.png")
+```
+:::
+
+::: source-line
+Median and middle 50% over 21 row orders · One CPU thread · NumPy · $\delta=0.20$ · Log scale
+:::
+
+::: question
+What does this experiment tell us about batch size on a different computer?
+:::
+
+## [Demo]{.pink} Four Groups of 32 Can Give One Update from 128 Rows {#stream}
+
+We have 9,600 regression rows but can load only 32 at once. Hold $\mathbf b$ fixed and add the gradients from four groups before updating.
+
+::: {#stream-lab .ml-demo}
+Accumulate four groups of 32 at the same coefficients. Compare with updating after every group.
+:::
+
+## A Stricter Target Separates the Three Methods {#usage}
+
+For each method, try 21 row orders with $\delta=0.20$. Count runs reaching the target at **any epoch end** within 20 epochs.
+
+| Method                     | $L\le 0.60$ | $L\le 0.55$ |
+|:---------------------------|:-----------:|:-----------:|
+| Full GD ($m=200$)          |  21 of 21   |   0 of 21   |
+| Mini-batch SGD ($m=20$)    |  21 of 21   |  21 of 21   |
+| Single-example SGD ($m=1$) |  21 of 21   |   9 of 21   |
+
+::: your-turn
+- Why are the 21 full GD results identical?
+- If a method reaches the target once, will it stay there?
+:::
+
+. . .
+
+The full GD loss is still $0.5632$ after 20 updates. A noisy step can cross a target in either direction. For prediction, check **validation performance** too.
+
+## [Lab]{.pink} Shuffling Can Change the Mini-batch Fit {#explore}
+
+Open the [SGD Playground](interactives/sgd-playground.html){target="_blank"}. In **Compare methods**, keep the starting point and learning rate fixed.
+
+| Approach | Potential advantage | What to check |
+|:-----------------------|:-----------------------|:-----------------------|
+| Full GD | Exact training gradient | Time spent before each update |
+| Single-example SGD | Immediate feedback | Noisy steps and low hardware utilization |
+| Mini-batch SGD | Fewer calls and less noise than single-row updates | Memory use and updates per pass |
+
+::: lab
+Predict which fit will have the lowest training loss after one epoch. Try a different row order. Which result must stay the same?
+:::
+
+## Batch Size Should Fit the Time and Memory Budget {#exit}
+
+Both plans fit the same 9,600 regression rows and 64 predictors, loading 32 rows at a time. Suppose we record these times to a common **validation target**.
+
+| Plan | Rows per update | Seconds per epoch | Epochs to target |
+|:-----|:---------------:|------------------:|-----------------:|
+| A    |       32        |                 4 |                3 |
+| B    |       128       |                 2 |                8 |
+
+::: your-turn
+1.  How does plan B use 128 rows without holding all 128 in memory?
+2.  How many updates per epoch does each plan make?
+3.  Which plan costs less if we pay the same rate per second?
+:::
+
+. . .
+
+::: takeaway
+A reaches the target in 12 seconds. B needs 16. Compare time to a shared target, peak memory and performance across repeated runs.
+:::
+
+::: source-line
+End of lecture · Optional calculations on slides 21–23
+:::
+
+## [Math]{.pink} The Batch Gradient Is an Average of Row Gradients {#derivative}
+
+For $\mathbf x_i=(1,x_i)^\top$ and $\mathbf b=(b_0,b_1)^\top$, the residual is $e_i=y_i-\mathbf x_i^\top\mathbf b$. The two derivatives come directly from the chain rule.
+
+$$\frac{\partial(e_i^2/2)}{\partial b_0}=-e_i,\qquad
+\frac{\partial(e_i^2/2)}{\partial b_1}=-x_i e_i.$$
+
+Use the **actual batch size** $|B|$ in both averages.
+
+$$L_B(\mathbf b)=\frac{1}{2|B|}\sum_{i\in B} e_i^2,\qquad
+\mathbf g_B(\mathbf b)=\nabla L_B(\mathbf b)
+=-\frac{1}{|B|}\sum_{i\in B} e_i\mathbf x_i.$$
+
+. . .
+
+Subtracting $\delta\,\mathbf g_B$ gives the two corrections from slide 4.
+
+$$\mathbf b^{\rm new}
+=\mathbf b^{\rm old}+\frac{\delta}{|B|}
+\sum_{i\in B}(y_i-\mathbf x_i^\top\mathbf b^{\rm old})\mathbf x_i.$$
+
+## [Math]{.pink} Averaging More Rows Shrinks the Sampling Variance {#variance}
+
+Freeze $\mathbf b$. Write $z_i=-x_i e_i$ for one slope derivative and $\bar z$ for the mean over all $n$ rows. Draw $m$ distinct rows uniformly at random.
+
+$$\bar z_B=\frac{1}{m}\sum_{i\in B}z_i,\qquad
+\sigma_z^2=\frac{1}{n}\sum_{i=1}^n(z_i-\bar z)^2.$$
+
+For this sampling rule, the batch mean is centered at the full gradient component.
+
+$$\mathbb E(\bar z_B)=\bar z,\qquad
+\mathrm{Var}(\bar z_B)=
+\frac{\sigma_z^2}{m}\,\underbrace{\frac{n-m}{n-1}}_{\text{sampling without replacement}}.$$
+
+. . .
+
+For the 12 rows at $(0,0)$ the mean is $-2.50$. The SD falls from $2.752$ at $m=1$ to $1.437$ at $m=3$ and zero at $m=12$.
+
+::: question
+Why does the formula require care after earlier batches in a shuffled epoch?
+:::
+
+## [Math]{.pink} At OLS, Curvature Explains the Entire Loss Increase {#taylor}
+
+Return to slide 10. The full gradient is zero at OLS. For this quadratic loss, the Jan 26 Taylor expansion is exact.
+
+$$L(\mathbf b+\mathbf p)-L(\mathbf b)
+=\underbrace{\nabla L(\mathbf b)^\top \mathbf p}_{0\ \text{at OLS}}
++\tfrac12\mathbf p^\top H\mathbf p.$$
+
+For case 12 the proposed change and the full-data Hessian are
+
+$$\mathbf p=0.20\begin{pmatrix}0.60\\1.50\end{pmatrix}
+=\begin{pmatrix}0.12\\0.30\end{pmatrix},\qquad
+H=\frac{X^\top X}{12}=\begin{pmatrix}1&1\\1&2\end{pmatrix}.$$
+
+. . .
+
+$$\Delta L=\tfrac12\big[(0.12+0.30)^2+0.30^2\big]=0.1332.$$
+
+So $L$ rises from $0.1225$ to $0.2557$. Halving the step cuts this increase to one quarter, $0.0333$.
+
+{{< include interactives/_04b-sgd.md >}}

@@ -1,0 +1,855 @@
+---
+title: "Numerical Optimization in Regression [The loss defines the best fit]{.opt-claim} `r emo::ji('chart_with_upwards_trend')`"
+title-slide-attributes:
+  data-background-image: ../images/bg.png
+format:
+  live-revealjs:
+    output-file: 04-opt-slides.html
+---
+
+#  {visibility="hidden"}
+
+\def\bx{\mathbf{x}}
+\def\bg{\mathbf{g}}
+\def\bw{\mathbf{w}}
+\def\bbeta{\boldsymbol \beta}
+\def\bX{\mathbf{X}}
+\def\by{\mathbf{y}}
+\def\bH{\mathbf{H}}
+\def\bI{\mathbf{I}}
+\def\bS{\mathbf{S}}
+\def\bW{\mathbf{W}}
+\def\T{\text{T}}
+\def\cov{\mathrm{Cov}}
+\def\cor{\mathrm{Corr}}
+\def\var{\mathrm{Var}}
+\def\E{\mathrm{E}}
+\def\bmu{\boldsymbol \mu}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\def\Trace{\text{Trace}}
+
+```{r}
+#| label: setup
+#| include: false
+library(knitr)
+library(ggplot2)
+theme_set(theme_classic(base_size = 16))
+knitr::opts_chunk$set(
+  fig.align = "center", fig.path = "images/04-opt/", message = FALSE
+)
+```
+
+## Lower Training Error Can Mean Higher Test Error {#choice}
+
+Recall the quadratic example from last class. We fit each polynomial by least squares.
+
+| Polynomial degree | Expected training MSE | Expected test MSE |
+|:-----------------:|----------------------:|------------------:|
+|         2         |                 0.880 |             1.120 |
+|         9         |                 0.600 |             1.400 |
+
+::: question
+If both fits minimize their training loss, why does one predict better?
+:::
+
+. . .
+
+[Today we fix the model and ask **how to find its coefficients**.]{.green}
+
+## Joint Regression Can Adjust for Radio Spending {#advertising}
+
+A company predicts **sales** in each market using its TV and radio budgets.
+
+::: opt-art
+```{r}
+#| label: advertising
+#| fig-width: 12
+#| fig-asp: 0.30
+#| fig-retina: 2
+#| out-width: "94%"
+#| fig-alt: "Sales tend to rise with TV and radio budgets. Both plots show the same 200 markets."
+#| fig-cap: "Source: ISL, Advertising data. Sales in thousands of units, budgets in thousands of dollars."
+ad <- read.csv("./data/Advertising.csv")
+budgets <- rbind(
+  data.frame(channel = "TV budget", budget = ad$TV, sales = ad$sales),
+  data.frame(channel = "Radio budget", budget = ad$radio, sales = ad$sales)
+)
+budgets$channel <- factor(budgets$channel, levels = c("TV budget", "Radio budget"))
+ggplot(budgets, aes(budget, sales)) +
+  geom_point(colour = "#315DEE", alpha = .68, size = 2.1) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "#003366") +
+  facet_wrap(~ channel, scales = "free_x", strip.position = "bottom") +
+  labs(x = NULL, y = "Sales") +
+  theme(strip.background = element_blank(), strip.placement = "outside",
+        panel.spacing.x = grid::unit(2, "lines"))
+```
+:::
+
+::: question
+Which plot compares TV budgets while holding the radio budget fixed?
+:::
+
+## [Demo]{.pink} Least Squares Minimizes Squared Vertical Gaps {#hyperplane}
+
+$\hat y=b_0+b_1\,\mathrm{TV}+b_2\,\mathrm{Radio}$. In this plot, residuals are **vertical** gaps.
+
+::: {#plane-lab .ml-demo}
+Adjust the intercept and slopes. Compare the residual sum of squares with the least-squares fit.
+:::
+
+## A Curved Surface Can Be Linear in Its Coefficients {#features}
+
+::: opt-art
+```{r}
+#| label: plot-features
+#| out-width: "82%"
+#| fig-alt: "Identical x1, x2 and predicted response scales. The plane on the left becomes a saddle on the right when a product term is added."
+knitr::include_graphics("./images/04-opt/features.svg")
+```
+:::
+
+::: question
+Which of these models can we fit by linear least squares?
+:::
+
+. . .
+
+::: takeaway
+Both are linear in the **coefficients**. The product $x_1x_2$ lets the slope in $x_1$ change with $x_2$.
+:::
+
+## Squaring Residuals Keeps Opposite Errors from Canceling {#ols}
+
+For our 12 cases, try a line $\hat y_i=b_0+b_1x_i$. We can score it one observation at a time.
+
+::: opt-art
+```{r}
+#| label: plot-residuals
+#| out-width: "82%"
+#| fig-alt: "Vertical residuals for two candidate lines on the same 12 observations. The sums of squares are 26.94 and 2.94."
+knitr::include_graphics("./images/04-opt/residuals.svg")
+```
+:::
+
+$$\underbrace{e_i=y_i-\hat y_i}_{\text{residual}}\qquad
+\underbrace{\ell_i(\mathbf b)=e_i^2}_{\text{squared loss for case }i}\qquad
+\underbrace{\mathrm{RSS}(\mathbf b)=\sum_{i=1}^n e_i^2}_{\text{residual sum of squares}}$$
+
+::: question
+Two observations have residuals $+2$ and $-2$. How much do they contribute to RSS?
+:::
+
+## Least Squares Minimizes the Training MSE {#mse}
+
+Use $\mathbf b=(b_0,b_1)^\top$ for trial values of $(\beta_0,\beta_1)$. Score this line by dividing RSS by the **training sample size** $n$.
+
+$$\underbrace{\ell(\mathbf b)}_{\text{training loss}}=\mathrm{MSE}_{\mathrm{Tr}}(\mathbf b)
+=\frac{1}{n}\sum_{i=1}^n\underbrace{(y_i-b_0-b_1x_i)^2}_{\text{squared loss for case }i}.$$
+
+::: question
+For the line $\hat y=0.5+x$, we found $\mathrm{RSS}=2.94$ on 12 cases. What is the training MSE?
+:::
+
+. . .
+
+**Ordinary least squares** chooses the line with the lowest score.
+
+$$\underbrace{\hat{\mathbf b}=\underset{\mathbf b}{\arg\min}\;\ell(\mathbf b)}_{\text{Which line?}}
+=\begin{pmatrix}0.5\\1\end{pmatrix}
+\qquad
+\underbrace{\min_{\mathbf b}\ell(\mathbf b)}_{\text{How small?}}=\frac{2.94}{12}=0.245.$$
+
+## Halving the MSE Preserves the Best Fit {#scale}
+
+For the algorithms, we use $L(\mathbf b)=\tfrac12\ell(\mathbf b)$. The factor of two cancels when we differentiate a square.
+
+| Candidate line |   RSS | Training MSE $\ell$ | Objective $L$ |
+|:---------------|------:|--------------------:|--------------:|
+| $\hat y=0.5$   | 26.94 |               2.245 |        1.1225 |
+| $\hat y=0.5+x$ |  2.94 |               0.245 |        0.1225 |
+
+$$L(\mathbf b)=\frac{1}{n}\sum_{i=1}^n\frac{e_i^2}{2}
+\qquad\text{with}\qquad e_i=y_i-b_0-b_1x_i.$$
+
+::: question
+Does halving the loss change the best line? What happens to the gradient?
+:::
+
+. . .
+
+::: takeaway
+Both scores pick the same line. Halving the loss halves the gradient and the gradient descent step at the same learning rate.
+:::
+
+## [Demo]{.pink} Each Line Is a Point on the Loss Surface {#linked}
+
+Use the same 12 observations throughout this experiment. A point $(b_0,b_1)$ specifies a line.
+
+::: {#fit-lab .ml-demo}
+Change the intercept and slope. Compare the fitted line with its point on a loss surface or contour map.
+:::
+
+## Least Squares Projects the Response onto a Plane {#projection}
+
+::: movie-holder
+![A regression line and its vector of fitted values move together. The residual becomes orthogonal to the column space at the minimum.](images/04-opt/ols-projection.mp4){width="67%" controls="true" preload="metadata"}
+:::
+
+::: question
+What does the right angle tell us about the residual vector at the best fit?
+:::
+
+## OLS Makes the Residuals Orthogonal to Both Columns {#normal}
+
+:::::: columns
+::: {.column width="49%"}
+**In the data plot**
+
+Each case has a vertical residual $e_i$.
+
+**In response space**
+
+One point represents the fitted values $X\mathbf b$. Each row of $X$ is $(1,x_i)$. The residual vector at OLS is perpendicular to both columns of $X$.
+:::
+
+:::: {.column width="51%"}
+::: opt-art
+```{r}
+#| label: plot-orthogonal
+#| out-width: "98%"
+#| fig-alt: "The residual vector at the least-squares fit is perpendicular to every column of X."
+knitr::include_graphics("./images/04-opt/orthogonal.svg")
+```
+:::
+::::
+::::::
+
+. . .
+
+$$\sum_i e_i=0,\qquad \sum_i x_i e_i=0
+\quad\Longleftrightarrow\quad
+\underbrace{X^\top(\mathbf y-X\hat{\mathbf b})=\mathbf 0}_{\text{normal equations}}.$$
+
+::: takeaway
+For our 12 cases, a direct least-squares solver gives $\hat{\mathbf b}=(0.5,1)^\top$. We can use this answer to check an iterative algorithm.
+:::
+
+## Many Models Can Be Fit by Minimizing a Loss {#why}
+
+In regression we can check the answer with a direct solver. For other losses we often need to improve the fit one step at a time.
+
+| Model | What do we minimize? | What changes? |
+|:-----------------------|:-----------------------|:-----------------------|
+| Linear regression | Squared error | The coefficients |
+| Ridge regression | Squared error plus a penalty | The coefficients, with shrinkage |
+| Logistic regression | Negative log-likelihood | The log-odds coefficients |
+
+::: question
+If a direct least-squares solver already works, what do we gain by studying iterative methods?
+:::
+
+## Bayesian Prediction Averages over Uncertainty {#bayes}
+
+Bayesian updating combines prior information and data. Suppose two parameter values remain possible.
+
+::: opt-art
+```{r}
+#| label: plot-bayes
+#| out-width: "87%"
+#| fig-alt: "Two possible parameter values have posterior probabilities 0.75 and 0.25. Their conditional event probabilities are 0.10 and 0.90."
+knitr::include_graphics("./images/04-opt/bayes.svg")
+```
+:::
+
+::: question
+What probability would you report using only the posterior mode? What if you use both possibilities?
+:::
+
+. . .
+
+::: takeaway
+The posterior predictive probability is $0.75(0.10)+0.25(0.90)=0.30$. For a continuous parameter, this weighted average becomes an integral.
+:::
+
+## With One Slope, Squared Loss Is a Parabola {#five}
+
+Fix the intercept at zero. For five new observations, try $\hat y_i=bx_i$. Only the slope $b$ can change.
+
+$$\begin{array}{c|rrrrr}
+x_i & -2 & -1 & 0 & 1 & 2\\
+y_i & -2.5 & -2 & 0 & 1 & 3.5
+\end{array}$$
+
+Expand each square and add the five contributions. Here $2n=10$.
+
+$$L(b)=\frac{\overbrace{\sum_i y_i^2}^{23.5}-2b\overbrace{\sum_i x_i y_i}^{15}
++b^2\overbrace{\sum_i x_i^2}^{10}}{10}
+=b^2-3b+2.35=0.10+(b-1.50)^2.$$
+
+::: question
+Which $b$ makes the final square zero? What is the slope of the loss curve there?
+:::
+
+. . .
+
+The fitted line rises with slope $1.50$. The loss curve is flat there, since $L'(b)=2(b-1.50)=0$.
+
+## [Demo]{.pink} A Rising Line Can Have Falling Loss {#slopes}
+
+Move the slope $b$ in $\hat y=bx$. Compare the direction of the line with the sign of $L'(b)$.
+
+::: {#one-lab .ml-demo}
+Move b to change the line and the tangent to the loss curve. Can a rising line have a negative loss derivative?
+:::
+
+## A Zero Gradient Can Occur Away from a Minimum {#stationary}
+
+At an interior minimum of a smooth function, every first derivative is zero.
+
+::: opt-art
+```{r}
+#| label: plot-stationary
+#| out-width: "83%"
+#| fig-alt: "Three stationary points at zero. The surfaces curve upward, downward or in opposite directions."
+knitr::include_graphics("./images/04-opt/stationary.svg")
+```
+:::
+
+::: question
+At the origin, all three gradients vanish. Which point is a minimum?
+:::
+
+. . .
+
+::: takeaway
+A zero gradient and positive curvature in every direction give a **strict local minimum**. For convex loss, a zero gradient alone guarantees a **global minimum**.
+:::
+
+## The Tangent Predicts the Effect of a Small Step {#taylor}
+
+At $b=-0.50$, the loss is $4.10$ and its derivative is $-4$. Let $s$ be the change in $b$.
+
+::: opt-art
+```{r}
+#| label: plot-tangent
+#| out-width: "84%"
+#| fig-alt: "At b equal to minus one half, the tangent to the loss curve has slope minus four. The minimum is to the right."
+knitr::include_graphics("./images/04-opt/tangent.svg")
+```
+:::
+
+The **first-order Taylor approximation** replaces the curve nearby with its tangent.
+
+$$\underbrace{L(b+s)}_{\text{new loss}}\approx
+\underbrace{L(b)}_{\text{current loss}}+
+\underbrace{L'(b)s}_{\text{predicted change}}=4.10-4s.$$
+
+::: question
+Should we try $s=+0.10$ or $s=-0.10$ to reduce the loss? By how much does the tangent predict it will fall?
+:::
+
+## Gradient Descent Steps Against the Derivative {#negative}
+
+The tangent predicts a change of $L'(b)s$. We want this product to be negative.
+
+| If the derivative is… | Move the coefficient… | Choose… |
+|:----------------------|:----------------------|:--------|
+| Negative              | Right                 | $s>0$   |
+| Positive              | Left                  | $s<0$   |
+
+With a **learning rate** $\delta>0$, one rule covers both cases.
+
+$$\underbrace{s=-\delta L'(b)}_{\text{signed step}}\qquad
+\underbrace{b_{\rm new}=b+s}_{\text{updated slope}}\qquad
+\underbrace{L'(b)s=-\delta [L'(b)]^2}_{\text{predicted change in loss}}.$$
+
+::: your-turn
+Start at $b=-0.50$, where $L'(b)=-4$. If $\delta=0.20$, what are $s$ and the new $b$?
+:::
+
+. . .
+
+$s=-0.20(-4)=+0.80$, so $b_{\rm new}=-0.50+0.80=0.30$. How accurate is the tangent now?
+
+## [Demo]{.pink} Longer Steps Widen the Gap Here {#predict}
+
+From $b=-0.50$, compare $4.10-4s$ with $L(-0.50+s)$ for the same step $s=4\delta$.
+
+::: {#taylor-lab .ml-demo}
+Vary the learning rate and compare the tangent prediction with the actual loss after one update. Add the second-order term to explain the difference.
+:::
+
+## [Demo]{.pink} Crossing the Minimum Can Still Lower Loss {#crossing}
+
+Start at $b=-0.50$. Compare the slope $b^{(k)}(\delta)$ and loss $L^{(k)}(\delta)$ after $k$ updates.
+
+::: {#cross-lab .ml-demo}
+Choose learning rates. Trace the slope and loss against the number of updates for each rate.
+:::
+
+## Changing Units Can Destabilize Gradient Descent {#units}
+
+A colleague replaces $x$ by $2x$ and keeps the learning rate at $0.30$. Both fits start with the same horizontal line.
+
+::: opt-art
+```{r}
+#| label: plot-units
+#| out-width: "84%"
+#| fig-alt: "The minimum moves from 1.5 to 0.75 and the loss has four times the curvature when x doubles."
+knitr::include_graphics("./images/04-opt/units.svg")
+```
+:::
+
+::: your-turn
+The data contain the same information. Will the algorithm behave the same way? Suggest a learning rate that restores the original behavior.
+:::
+
+## The Gradient Averages Each Case’s Contribution {#partials}
+
+Return to the 12 cases. One row contributes $\tfrac12 e_i^2$ to the average, where $e_i=y_i-b_0-b_1x_i$.
+
+| Move one coefficient | Change in $e_i$ per unit | Derivative of $\tfrac12 e_i^2$ |
+|:--------------------|:------------------------:|:------------------------:|
+| Intercept $b_0$ | $-1$ | $-e_i$ |
+| Slope $b_1$ | $-x_i$ | $-x_i e_i$ |
+
+Average each derivative over all $n$ rows. Stack the answers to get the **gradient**.
+
+$$\mathbf g=\nabla L(\mathbf b)=
+\begin{pmatrix}\partial L/\partial b_0\\ \partial L/\partial b_1\end{pmatrix}
+=\frac1n\sum_{i=1}^n\begin{pmatrix}-e_i\\-x_i e_i\end{pmatrix}.$$
+
+::: question
+At $(0,0)$, each $e_i=y_i$. Given $\sum_i y_i=18$ and $\sum_i x_i y_i=30$, what is $\mathbf g$?
+:::
+
+. . .
+
+$\mathbf g=(-18/12,-30/12)^\top=(-1.50,-2.50)^\top$. Both partial derivatives are negative.
+
+## Downhill May Not Point Straight to the Minimum {#gradient}
+
+:::::: columns
+:::: {.column width="54%"}
+::: opt-art
+```{r}
+#| label: plot-gradient
+#| out-width: "98%"
+#| fig-alt: "At the origin the negative gradient points across the contours. The straight direction to the exact optimum is different."
+knitr::include_graphics("./images/04-opt/gradient.svg")
+```
+:::
+::::
+
+::: {.column width="46%"}
+For the **12 cases**, both coefficients can move.
+
+$$\nabla L(\mathbf b)=-X^\top\mathbf e/n$$
+
+- Each contour joins points of equal loss.
+- The gradient points uphill, perpendicular to the contour.
+- The negative gradient gives the steepest local descent in Euclidean distance.
+:::
+::::::
+
+::: question
+Must the steepest downhill direction point directly at the minimum?
+:::
+
+## The Tangent Plane Adds Two Predicted Changes {#vector}
+
+At $(0,0)$, the gradient is $\mathbf g=(-1.5,-2.5)^\top$. Try increasing the intercept by $p_0=0.30$ and the slope by $p_1=0.50$.
+
+$$\underbrace{\Delta L}_{\text{loss change}}\approx
+\underbrace{(-1.5)(0.30)}_{\text{intercept contribution}}+
+\underbrace{(-2.5)(0.50)}_{\text{slope contribution}}
+=-0.45-1.25=-1.70.$$
+
+The same first-order Taylor calculation works for any proposed step $\mathbf p=(p_0,p_1)^\top$.
+
+$$L(\mathbf b+\mathbf p)-L(\mathbf b)\approx
+\frac{\partial L}{\partial b_0}p_0+\frac{\partial L}{\partial b_1}p_1
+=\mathbf g^\top\mathbf p.$$
+
+::: question
+For a fixed step length and nonzero gradient, which direction gives the largest predicted decrease?
+:::
+
+. . .
+
+Choose $\mathbf p=-\delta\mathbf g$. Its dot product with $\mathbf g$ is $-\delta\|\mathbf g\|^2<0$ for $\delta>0$.
+
+## Each GD Update Uses the Current Gradient {#algorithm}
+
+In gradient descent (GD), use the same line for both partial derivatives. Set $\delta=0.20$.
+
+| Operation at step $k$ | Rule | First update |
+|:-----------------------|:-----------------------|:-----------------------|
+| Start with the current line | $\mathbf b^{(k)}$ | $(0,0)$ |
+| Average the derivatives | $\mathbf g_k=\nabla L(\mathbf b^{(k)})$ | $(-1.5,-2.5)$ |
+| Choose the change | $\mathbf p_k=-\delta\mathbf g_k$ | $(0.30,0.50)$ |
+| Add it to the current line | $\mathbf b^{(k+1)}=\mathbf b^{(k)}+\mathbf p_k$ | $(0.30,0.50)$ |
+
+Recompute the gradient at the new line. Repeat until the gradient is small enough or the step budget runs out.
+
+::: question
+We start at $L=1.7475$. If the tangent plane predicts a change of $-1.70$, what loss should we expect?
+:::
+
+. . .
+
+The prediction is $1.7475-1.70=0.0475$. Watch the actual loss after one step.
+
+## [Demo]{.pink} Moving the Line Changes Its Gradient {#descent}
+
+::: movie-holder
+![Gradient descent on the two-coefficient regression objective, starting at the origin with learning rate 0.20.](images/04-opt/descent.mp4){width="67%" controls="true" preload="metadata"}
+:::
+
+::: question
+Why does the algorithm recompute the gradient after each step?
+:::
+
+## Reusing the Old Gradient Gives a Different Step {#hand}
+
+Start each update with the gradient **at the current point**.
+
+$$\mathbf b^{(k+1)}=\mathbf b^{(k)}-\delta\,\nabla L(\mathbf b^{(k)})$$
+
+| Step $k$ |  $(b_0,b_1)$  |    Gradient     |   Loss |
+|:--------:|:-------------:|:---------------:|-------:|
+|    0     |    $(0,0)$    |  $(-1.5,-2.5)$  | 1.7475 |
+|    1     | $(0.30,0.50)$ | $(-0.70,-1.20)$ | 0.4925 |
+
+::: your-turn
+Keep $\delta=0.20$. Compute both coefficients at step 2. What would go wrong if you reused the gradient from step 0?
+:::
+
+. . .
+
+Adding $(0.14,0.24)$ gives $(0.44,0.74)$. After step 1, the actual $L$ was $0.4925$. Our tangent plane predicted $0.0475$.
+
+## [Lab]{.pink} The Last Steps Shrink Near the Minimum {#steps}
+
+Watch the scale change as the steps shrink. Turn off **Auto zoom** to see the full path.
+
+::: {#walk-lab .ml-demo}
+Step through the gradient calculation, scale the downhill direction and update the two coefficients.
+:::
+
+## Centering Can Speed Up Gradient Descent {#center}
+
+The same lines can be written using $x$ or $z=x-\bar x$. Start each fit at zero and use $\delta=0.60$.
+
+::: opt-art
+```{r}
+#| label: plot-center
+#| out-width: "89%"
+#| fig-alt: "The uncentered coordinates give tilted elliptical contours and a zigzag path. Centering makes this example circular."
+knitr::include_graphics("./images/04-opt/center.svg")
+```
+:::
+
+::: question
+If both models can draw exactly the same lines, why can one converge faster?
+:::
+
+## Tiny Steps Can Hide a Large Gradient {#stop}
+
+At $\delta=0.20$, the following values come from the same run on the 12 cases.
+
+| Step |     Loss | Gradient length |
+|-----:|---------:|----------------:|
+|    5 | 0.124347 |         0.07603 |
+|   10 | 0.122893 |         0.01741 |
+|   20 | 0.122580 |         0.00783 |
+|   40 | 0.122503 |         0.00160 |
+
+::: question
+With a gradient tolerance of 0.01, which displayed step first passes? Could a tiny learning rate make updates look deceptively small?
+:::
+
+. . .
+
+::: takeaway
+Check the gradient and the change in loss. Set an iteration limit and report why the algorithm stopped.
+:::
+
+## [Lab]{.pink} Centering Can Stabilize the Same Learning Rate {#explore}
+
+Open the [Optimization Playground](interactives/optimization-playground.html){target="_blank"} and select **Learning rates**. Use the same starting line in every run.
+
+| Experiment         | Learning rates   | What to record at step 5       |
+|:-------------------|:-----------------|:-------------------------------|
+| Original predictor | 0.05, 0.60, 0.85 | Which has the smallest loss?   |
+| Centered predictor | 0.85             | Does the same rate still fail? |
+
+::: lab
+Predict the result before changing the coordinates. Explain any reversal using the shapes of the contours.
+:::
+
+## More Iterations Cannot Fix Every Poor Prediction {#exit}
+
+A colleague suggests running more iterations on each fit.
+
+| Evidence         |     Run A      |           Run B           |
+|:-----------------|:--------------:|:-------------------------:|
+| Training loss    | Rising rapidly | Flat near the OLS minimum |
+| Gradient length  |    Growing     |        Almost zero        |
+| Validation error |     Rising     |   Higher than you need    |
+
+::: your-turn
+1.  What would you check first in each run?
+2.  Would more iterations at the same learning rate help?
+:::
+
+. . .
+
+::: takeaway
+A better optimizer can help reach a training objective. New data tell us how well the fitted model predicts.
+:::
+
+## Curvature Explains the Gap in the Tangent Prediction {#gap}
+
+Return to the five cases. At $b=-0.50$, a GD step with $\delta=0.20$ moved us to $0.30$.
+
+:::::: columns
+:::: {.column width="51%"}
+::: opt-art
+```{r}
+#| label: plot-gap
+#| out-width: "98%"
+#| fig-alt: "At the new coefficient 0.30 the tangent predicts 0.90 while the actual loss is 1.54. The gap is 0.64."
+knitr::include_graphics("./images/04-opt/gap.svg")
+```
+:::
+::::
+
+::: {.column width="49%"}
+Here $L(b)=0.10+(b-1.50)^2$. Expand $L(b+s)$ about $b=-0.50$.
+
+$$\begin{aligned}
+L(b+s)&=0.10+(b-1.50+s)^2\\
+&=L(b)+2(b-1.50)s+s^2\\
+&=L(b)+L'(b)s+\tfrac12 L''(b)s^2.
+\end{aligned}$$
+
+Since $L''(b)=2$, the correction is $s^2$. With $s=0.80$, the loss is $0.90+0.64=1.54$.
+:::
+::::::
+
+::: question
+Why does the second-order approximation give the exact loss for every step in this example?
+:::
+
+## Newton Uses Curvature to Choose the Step {#scalar}
+
+At $b=-0.50$, the derivative is $g=-4$ and the curvature is $h=2$. Which step $s$ takes the loss to the bottom of the parabola?
+
+$$q(s)=4.10-4s+s^2\qquad\Longrightarrow\qquad q'(s)=-4+2s.$$
+
+In general, use the **second-order Taylor model** at the current $b$. Treat $g=L'(b)$ and $h=L''(b)>0$ as fixed.
+
+$$q(s)=L(b)+gs+\tfrac12 hs^2\quad\Longrightarrow\quad
+q'(s)=g+hs=0\quad\Longrightarrow\quad s_{\rm N}=-\frac{g}{h}.$$
+
+::: your-turn
+Find the step that makes $q'(s)=0$. What is the new slope $b_{\rm new}=b+s_{\rm N}$?
+:::
+
+. . .
+
+Here $s_{\rm N}=-(-4)/2=2$ and $b_{\rm new}=-0.50+2=1.50$. GD also gets there with $\delta=0.50$.
+
+## More Curvature Shortens Newton’s Step at a Fixed Slope {#curvature}
+
+Both curves have derivative $g=-2$ at zero. Their second derivatives $h$ are different.
+
+::: opt-art
+```{r}
+#| label: plot-newton
+#| out-width: "83%"
+#| fig-alt: "From zero, the same first derivative leads to a Newton step of two for curvature one and a step of one half for curvature four."
+knitr::include_graphics("./images/04-opt/newton.svg")
+```
+:::
+
+::: question
+Use $\delta=0.20$ for GD. As curvature increases, how do the GD and Newton steps change?
+:::
+
+. . .
+
+::: takeaway
+GD proposes $s=-\delta g=0.40$ on both. Newton uses $s=-g/h$, giving $2$ on the left and $0.50$ on the right.
+:::
+
+## The Hessian Measures How the Gradient Changes {#hess}
+
+For the 12 cases, $\bar x=1$, $\overline{x^2}=2$, $\bar y=1.5$ and $\overline{xy}=2.5$. Average the derivatives from slide 22.
+
+$$g_0=-\frac1n\sum_i e_i=b_0+b_1-1.5,\quad g_1=-\frac1n\sum_i x_i e_i=b_0+2b_1-2.5.$$
+
+The **Hessian** records how each derivative responds to a change in each coefficient.
+
+$$H=\begin{pmatrix}
+\partial g_0/\partial b_0&\partial g_0/\partial b_1\\
+\partial g_1/\partial b_0&\partial g_1/\partial b_1
+\end{pmatrix}
+=\begin{pmatrix}1&\bar x\\\bar x&\frac1n\sum_i x_i^2\end{pmatrix}
+=\begin{pmatrix}1&1\\1&2\end{pmatrix}.$$
+
+::: question
+If the slope alone increases by $0.10$, what happens to the two gradient components?
+:::
+
+. . .
+
+Read the second column of $H$. The intercept derivative rises by $0.10$, and the slope derivative rises by $0.20$.
+
+## Newton Minimizes a Local Quadratic Model {#newton}
+
+For the 12 cases, a step $\mathbf p=(p_0,p_1)^\top$ changes the gradient by
+
+$$\begin{pmatrix}p_0+p_1\\p_0+2p_1\end{pmatrix}
+=\underbrace{\begin{pmatrix}1&1\\1&2\end{pmatrix}}_{H}
+\begin{pmatrix}p_0\\p_1\end{pmatrix}
+=H\mathbf p.$$
+
+To reach the bottom, the new gradient must be zero. This gives the same rule as minimizing the **second-order Taylor model**.
+
+. . .
+
+$$q(\mathbf p)=L(\mathbf b)+\mathbf g^\top\mathbf p+\tfrac12\mathbf p^\top H\mathbf p
+\quad\Longrightarrow\quad
+\nabla_{\mathbf p}q=\underbrace{\mathbf g}_{\text{current gradient}}+
+\underbrace{H\mathbf p}_{\text{change}}=\mathbf 0.$$
+
+::: takeaway
+For positive definite $H$, solve $H\mathbf p=-\mathbf g$ for the **step**. Add it to the current coefficients to obtain $\mathbf b_{\rm new}=\mathbf b+\mathbf p$.
+:::
+
+## Newton Can Move Both Coefficients Together {#newton-hand}
+
+At $(b_0,b_1)=(2,-0.5)$, the two derivatives are $2-0.5-1.5=0$ and $2-1-2.5=-1.5$.
+
+$$\mathbf g=\begin{pmatrix}0\\-1.5\end{pmatrix},
+\qquad H=\frac{X^\top X}{n}=\begin{pmatrix}1&1\\1&2\end{pmatrix}.$$
+
+::: your-turn
+Solve $H\mathbf p=-\mathbf g$. Will the intercept change even though its partial derivative is zero?
+:::
+
+. . .
+
+$$\begin{aligned}
+ p_0+p_1&=0\\
+ p_0+2p_1&=1.5
+\end{aligned}
+\quad\Longrightarrow\quad
+\begin{pmatrix}2\\-0.5\end{pmatrix}+
+\begin{pmatrix}-1.5\\1.5\end{pmatrix}=
+\begin{pmatrix}0.5\\1\end{pmatrix}.$$
+
+::: takeaway
+The off-diagonal terms couple the coefficients. We reached the OLS fit in **one step**. Did we just pick a lucky starting point?
+:::
+
+## One Newton Step Solves Full-Rank Least Squares {#exact-ols}
+
+:::::: columns
+:::: {.column width="48%"}
+::: opt-art
+```{r}
+#| label: plot-exact-ols
+#| out-width: "100%"
+#| fig-alt: "In the five-case example, the green second-order predictions lie on the blue loss curve. One Newton step moves the slope from minus 0.50 to 1.50."
+knitr::include_graphics("./images/04-opt/exact-ols.svg")
+```
+:::
+::::
+
+::: {.column width="52%"}
+Recall the five cases. Every green circle lies on the blue curve, even far from the starting point.
+
+With two coefficients, squaring $e_i=y_i-b_0-b_1x_i$ gives terms of degree at most two. The **quadratic loss** has a constant Hessian $H=X^\top X/n$.
+:::
+::::::
+
+For **every** step $\mathbf p$, the second-order Taylor model is exact.
+
+$$L(\mathbf b+\mathbf p)
+= L(\mathbf b)+\mathbf g^\top\mathbf p+\tfrac12\mathbf p^\top H\mathbf p
+= q(\mathbf p).$$
+
+. . .
+
+::: takeaway
+Newton minimizes $q$. Since $q$ gives the true loss and $X$ has full column rank, one **full Newton step** reaches the unique OLS fit from any starting point.
+:::
+
+## Curvature Can Change the Direction of a Step {#both}
+
+Use the same 12 observations, $\mathbf b^{(0)}=(2,-0.5)^\top$ and $\mathbf g_0=(0,-1.5)^\top$.
+
+| Method | How we choose $\mathbf p$       | Step         | New coefficients | New $L$ |
+|:--------------|:--------------|:--------------|:--------------|--------------:|
+| GD     | $-0.60\,\mathbf g_0$            | $(0,0.9)$    | $(2,0.4)$        |  0.7075 |
+| Newton | Solve $H\mathbf p=-\mathbf g_0$ | $(-1.5,1.5)$ | $(0.5,1)$        |  0.1225 |
+
+::: question
+Could any positive learning rate make this GD step equal the Newton step?
+:::
+
+. . .
+
+::: takeaway
+No. The first component of $-\delta\mathbf g_0$ is always zero. Curvature can change the **direction** as well as the length of a step.
+:::
+
+## BFGS Learns Curvature from Past Steps {#bfgs}
+
+::: opt-art
+```{r}
+#| label: plot-secant
+#| out-width: "89%"
+#| fig-alt: "The first move from a common start changes the gradient. BFGS uses the step and gradient difference to choose the next direction."
+knitr::include_graphics("./images/04-opt/secant.svg")
+```
+:::
+
+1.  Record the **step** $\Delta\mathbf b$ and the **change in gradient** $\Delta\mathbf g$.
+2.  Update an approximation to the inverse Hessian.
+3.  Choose a new direction and use a line search to set its length.
+
+::: question
+For OLS, $\Delta\mathbf g=H\,\Delta\mathbf b$. What does one step reveal about $H$?
+:::
+
+## [Demo]{.pink} Three Different Paths Reach the Same OLS Fit {#race}
+
+All three methods minimize $L=\mathrm{RSS}/(2n)$. GD uses $\delta=0.60$. BFGS uses exact line searches.
+
+::: {#race-lab .ml-demo}
+Choose a common start. Advance the three methods together. Try a different start and check whether Newton still reaches the OLS fit in one full step.
+:::
+
+## Fewer Steps Can Cost More {#decision}
+
+| Method | Advantage | Cost or limitation |
+|:-----------------------|:-----------------------|:-----------------------|
+| Gradient descent | Simple updates, little memory | Sensitive to rate and scaling |
+| Newton | Uses local curvature | Hessian and linear solve can be expensive |
+| BFGS | Approximates curvature with gradients | Dense matrix storage and line searches |
+
+::: question
+With millions of parameters, would you pick the method that took the fewest steps on our two-parameter example?
+:::
+
+. . .
+
+::: takeaway
+So far every gradient used all the observations. What if we could take a useful step after looking at only a small batch?
+:::
+
+{{< include interactives/_04-opt.md >}}
