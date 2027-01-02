@@ -1,0 +1,12 @@
+<script>
+/* Read the percentages from the Markdown table. The last row is the total. */
+(() => {
+  const rows = document.querySelectorAll("#weights tbody tr:not(:last-child)");
+  const values = Array.from(rows, row => parseFloat(row.cells[1].textContent.trim()));
+  const largest = Math.max(...values);
+  if (!Number.isFinite(largest) || largest <= 0) return;
+  rows.forEach((row, i) => {
+    row.style.setProperty("--share", values[i] / largest);
+  });
+})();
+</script>

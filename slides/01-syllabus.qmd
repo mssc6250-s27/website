@@ -1,220 +1,140 @@
 ---
-title: "Welcome Aboard `r emo::ji('raised_hands')`"
+title: "Welcome Aboard 🙌"
+# date: "2027-01-19"
 title-slide-attributes:
   data-background-image: ../images/bg.png
 format:
   live-revealjs:
     output-file: 01-syllabus-slides.html
-# kableExtra's kePrint script needs jQuery before it initializes the grading table.
-filters:
-  - _table-dependency.lua
+    code-link: false
+    css: [slides.scss; /styles/01-syllabus.css]
+    include-after-body: interactives/_grade-bars.html
 ---
 
+#  {visibility="hidden"}
 
-# {visibility="hidden"}
+# Taipei, Taiwan {#taipei background-image="images/01-syllabus/taiwan.jpeg" background-size="cover" background-position="50% 50%" background-color="#203247"}
 
-
-\def\bx{\mathbf{x}}
-\def\bg{\mathbf{g}}
-\def\bw{\mathbf{w}}
-\def\bbeta{\boldsymbol \beta}
-\def\bX{\mathbf{X}}
-\def\by{\mathbf{y}}
-\def\bH{\mathbf{H}}
-\def\bI{\mathbf{I}}
-\def\bS{\mathbf{S}}
-\def\bW{\mathbf{W}}
-\def\T{\text{T}}
-\def\cov{\mathrm{Cov}}
-\def\cor{\mathrm{Corr}}
-\def\var{\mathrm{Var}}
-\def\E{\mathrm{E}}
-\def\bmu{\boldsymbol \mu}
-\DeclareMathOperator*{\argmin}{arg\,min}
-\def\Trace{\text{Trace}}
-
-
-```{r}
-#| label: setup
-#| include: false
-#| eval: true
-# library(countdown)
-library(emo)
-library(knitr)
-library(kableExtra)
-# library(gt)
-# library(gtExtras)
-# library(ggplot2)
-# library(tidyverse)
-# library(tidymodels)
-# library(ISLR2)
-# library(genridge)
-# library(glmnet)
-# library(gam)
-# library(splines)
-# library(MASS)
-
-# library(ElemStatLearn)
-knitr::opts_chunk$set(
-    fig.asp = 0.618,
-    fig.align = "center",
-    out.width = "100%",
-    fig.retina = 10,
-    fig.path = "images/01-syllabus/",
-    message = FALSE,
-    global.par = TRUE
-)
-options(
-  htmltools.dir.version = FALSE,
-  dplyr.print_min = 6, 
-  dplyr.print_max = 6,
-  tibble.width = 80,
-  width = 80,
-  digits = 3
-  )
-hook_output <- knitr::knit_hooks$get("output")
-knitr::knit_hooks$set(output = function(x, options) {
-  lines <- options$output.lines
-  if (is.null(lines)) {
-    return(hook_output(x, options))  # pass to default hook
-  }
-  x <- unlist(strsplit(x, "\n"))
-  more <- "..."
-  if (length(lines)==1) {        # first n lines
-    if (length(x) > lines) {
-      # truncate the output, but add ....
-      x <- c(head(x, lines), more)
-    }
-  } else {
-    x <- c(more, x[lines], more)
-  }
-  # paste these lines together
-  x <- paste(c(x, ""), collapse = "\n")
-  hook_output(x, options)
-})
-```
-
-
-
-# Taipei, Taiwan {background-image="images/01-syllabus/taiwan.jpeg" background-size="cover" background-position="50% 50%" background-color="#447099"}
-
-::: {.absolute bottom="50" right="10"}
-![](images/01-syllabus/taiwan.svg){width="500" fig-alt="Taiwan location"}
+::: {.absolute bottom="55" right="25"}
+![](images/01-syllabus/taiwan.svg){width="440" fig-alt="Taiwan in East Asia"}
 :::
 
-::: notes
-- Hello everyone, how are you? I hope you have a great winter break. Welcome to 6250 Statistical Machine Learning course. I am your instructor Cheng-Han Yu.  
+## My Journey {#journey background-image="images/01-syllabus/sample_gate.png" background-size="cover" background-position="50% 50%" background-opacity="0.24"}
 
-- First thing first. Get to know each other. Let me first introduce my self. I was born and grew up in Taipei, Taiwan, my home country, which is a island right next to China. Taipei is a big city in terms of population. It is about the same population size as Chicago. This building is called Taipei 101, which is the tallest building in Taiwan.
+::::: columns
+::: {.column width="30%"}
+```{r}
+#| out-width: 90%
+#| fig-alt: "Indiana University Bloomington"
+knitr::include_graphics("images/01-syllabus/iub.png")
+```
 :::
 
+::: {.column width="70%"}
+**Indiana University Bloomington**\
+MA in Economics and PhD program in Statistics.
+:::
+:::::
 
-
-## My Journey {background-image="images/01-syllabus/sample_gate.png" background-size="cover" background-position="50% 50%" background-opacity="0.3"}
-
--   Assistant Professor (2020/08 - )
-
+::::: columns
+::: {.column width="30%"}
 ```{r}
-#| out.width: 20%
-#| fig.align: center
-knitr::include_graphics("./images/01-syllabus/mu.svg")
+#| out-width: 90%
+#| fig-alt: "University of California, Santa Cruz"
+knitr::include_graphics("images/01-syllabus/ucsc.png")
 ```
-
--   Postdoctoral Fellow
-
-```{r}
-#| out.width: 20%
-#| fig.align: center
-knitr::include_graphics("./images/01-syllabus/rice.png")
-```
-
--   PhD in Statistics and Applied Mathematics
-
-```{r}
-#| out.width: 20%
-#| fig.align: center
-knitr::include_graphics("./images/01-syllabus/ucsc.png")
-```
-
--   MA in Economics/PhD program in Statistics
-
-```{r}
-#| out.width: 20%
-#| fig.align: center
-knitr::include_graphics("./images/01-syllabus/iub.png")
-```
-
-
-::: notes
-After college, working and doing military service for several years, I came to the US for my PhD degree. Originally I would like to study economics, but then I switched my major to statistics. 
-
-- I got my master degree in economics from Indiana University Bloomington, then I transferred to UC Santa Cruz to finish my PhD studies. 
-- Then I spent two years doing my postdoctoral research at Rice University in Houston, Texas.
-- Finally, in fall 2020, I came to Marquette as an assistant professor.
-- Midwest/Indiana-West/California-South/Texas-Midwest/Wisconsin
-- Been to any one of these universities/cities? 
-- The most beautiful campus.
-- Who are international students? I can totally understand how hard studying and living in another country. Feel free to share your stories or difficulties, and I am more than happy to help you if you have any questions.
-- Poor listening and speaking skills. I was shy. 
-- OK so, this is my background. How about you introducing yourself as well. You can share anything, your major, hobbies, your favorite food, what do you want to do after graduation, anything, 
-- I have the class list. I'd like to learn your face and remember your name. You know, you all wear a mask. It's hard to recognize you and connect your name and your face. 
-- When I call your name, you can say something about yourself. No need to be long, couple of seconds are good.
 :::
 
+::: {.column width="70%"}
+**University of California, Santa Cruz**\
+PhD in Statistics and Applied Mathematics.
+:::
+:::::
 
+::::: columns
+::: {.column width="30%"}
+```{r}
+#| out-width: 90%
+#| fig-alt: "Rice University"
+knitr::include_graphics("images/01-syllabus/rice.png")
+```
+:::
 
-## My Research
+::: {.column width="70%"}
+**Rice University**\
+Postdoctoral Fellow doing Bayesian Machine Learning
+:::
+:::::
 
--   Bayesian spatio-temporal modeling and computation in neuroimaging/epidemiology
--   Bayesian deep learning for image classification
--   Efficient MCMC for high dimensional regression
--   Data science education
+::::: columns
+::: {.column width="30%"}
+```{r}
+#| fig-alt: "Marquette University"
+knitr::include_graphics("images/01-syllabus/mu.svg")
+```
+:::
 
-::: columns
-::: column
-**fMRI**
+::: {.column width="70%"}
+**Marquette University**\
+I joined the faculty in Milwaukee in 2020.
+:::
+:::::
+
+## My Research {#research} {visibility="hidden"}
+
+- I use Bayesian models to study patterns over space and time in brain imaging and epidemiology.
+- I also study Bayesian image classification, efficient MCMC for high-dimensional regression and data science education.
+
+::::: columns
+::: {.column width="49%"}
+**fMRI** maps changes in brain activity.
 
 ```{r}
-#| echo: false
 #| out-width: 90%
 #| fig-align: center
-knitr::include_graphics("./images/01-syllabus/activate.png")
+#| fig-alt: "An fMRI image showing areas of high and low activation."
+knitr::include_graphics("images/01-syllabus/activate.png")
 ```
 :::
 
-::: column
-**EEG**
+::: {.column width="49%"}
+**EEG** records electrical activity over time.
 
 ```{r}
-#| echo: false
 #| out-width: 90%
 #| fig-align: center
-knitr::include_graphics("./images/01-syllabus/eeg.png")
+#| fig-alt: "Electrodes record electrical activity at the scalp."
+knitr::include_graphics("images/01-syllabus/eeg.png")
 ```
 :::
-:::
+:::::
 
+## How to Reach Me {#contact}
 
-## How to Reach Me
+| Meeting      | Days                 | Milwaukee time | Cudahy Hall |
+|:-------------|:---------------------|:---------------|:------------|
+| Office hours | Tuesday and Thursday | 4:50–5:50 PM   | 353         |
+| Office hours | Wednesday            | 12–1 PM   | 353         |
 
-- Office hours **TuTh 4:50 - 5:50 PM** and **Wed 12 - 1 PM** in **Cudahy Hall 353**.
-- `r emo::ji('e-mail')`  <cheng-han.yu@marquette.edu> 
-  + Answer your question *within 24 hours*. 
-  + Expect a reply on **Monday** if shoot me a message **on weekends**.
-  + Start your subject line with **[mssc6250]** followed by a **clear description of your question**. 
-  
+- **Email** `r emo::ji('e-mail')` [cheng-han.yu\@marquette.edu](mailto:cheng-han.yu@marquette.edu){.email}
+  - Answer your question *within 24 hours*.
+  - Expect a reply on **Monday** if shoot me a message **on weekends**.
+  - Start your subject line with **\[mssc6250\]** followed by a **clear description of your question**.
 
-<!-- out-width: 5% doesnot work -->
 ```{r}
 #| echo: false
 #| out-width: 5%
 #| fig-align: center
 knitr::include_graphics("./images/01-syllabus/email6250.png")
 ```
-  + I will **NOT** reply your e-mail if ... **Check the email policy in the [syllabus](https://mssc6250-s25.github.io/website/course-syllabus.html)**!
-  
+<!-- **Subject**   \[mssc6250\] Question about the data for HW 1 -->
+
+<!-- I aim to reply within 24 hours. For weekend email, expect a reply on Monday. If you have not heard back in two days, please resend your message. -->
+
+
 
 ## Prerequisites
+
 - On bulletin: MATH 4720 (Intro to Statistics), MATH 3100 (Linear Algebra) and/or MSSC 5780 (Regression Analysis)
 
 - Programming experience (Who does machine learning without coding?)
@@ -223,15 +143,45 @@ knitr::include_graphics("./images/01-syllabus/email6250.png")
 
 - Having taken MSSC 5700 (Probability) and MSSC 5710 (Stats Inference) or other math and statistics courses (Stats Computing, etc) is recommended.
 
-## Textbook
-::: columns
+
+
+## Our Textbook {#textbook}
+
+<!-- :::::: columns -->
+<!-- ::: {.column width="31%"} -->
+<!-- ```{r} -->
+<!-- #| fig-alt: "Cover of An Introduction to Statistical Learning." -->
+<!-- knitr::include_graphics("images/01-syllabus/isl.png") -->
+<!-- ``` -->
+<!-- ::: -->
+
+<!-- :::: {.column width="66%"} -->
+<!-- [**An Introduction to Statistical Learning**](https://www.statlearning.com/) (ISL)\ -->
+<!-- James and coauthors, Springer -->
+
+<!-- ISL has editions with **R** and **Python** examples. You can use any programming language for homework and the project. -->
+
+<!-- ::: question -->
+<!-- Three questions to ask about each method -->
+
+<!-- - What pattern can it learn? -->
+<!-- - When might it fail? -->
+<!-- - How would I test it on new data? -->
+<!-- ::: -->
+<!-- :::: -->
+<!-- :::::: -->
+
+::::: columns
+
 ::: column
-- [(**ISL**) *An Introduction to Statistical Learning*](https://www.statlearning.com/), by James et al. Publisher: Springer. 
-<!-- - The 5th edition is sufficient. -->
+
+- [(**ISL**) *An Introduction to Statistical Learning*](https://www.statlearning.com/), by James et al. Publisher: Springer.
+
 - Discuss all chapters except Chapter 11 (survival analysis) and 13 (multiple testing).
+
 - R and Python code
 
-In the Preface, 
+In the Preface,
 
 > *... for advanced undergraduates or master's students in Statistics or related quantitative fields,*
 
@@ -239,171 +189,213 @@ In the Preface,
 
 :::
 
-
 ::: column
+
 ```{r}
 #| echo: false
 #| out-width: 65%
 knitr::include_graphics("./images/01-syllabus/isl.png")
 ```
-:::
 
 :::
 
+:::::
 
-## Optional References {visibility="hidden"}
+## Optional References {#references}
 
-::: columns
+::: midi
 
-::: column
-- [(**HML**) *Hands-On Machine Learning with R*](https://bradleyboehmke.github.io/HOML/), by Bradley Boehmke and Brandon Greenwell. Publisher: CRC Press.
-- Focus on R implementation
-:::
+::::::: columns
 
-::: column
+::: {.column width="25%"}
+
 ```{r}
-knitr::include_graphics("./images/01-syllabus/hmlr.png")
+#| fig-alt: "Mathematics for Machine Learning"
+#| out-width: 90%
+knitr::include_graphics("images/01-syllabus/mml.png")
 ```
-:::
-:::
 
+[**Mathematics for Machine Learning**](https://mml-book.github.io/)
 
-## Optional References
+Deisenroth et al.
 
-::: columns
-
-::: column
--   [(**MML**) *Mathematics for Machine Learning*](https://mml-book.github.io/), by Marc Peter Deisenroth, A. Aldo Faisal, and Cheng Soon Ong. Publisher: Cambridge University Press.
-
-- College level mathematics for machine learning
-
-- Mathematical concepts behind models and algorithms
-
+College level linear algebra, calculus and probability
 :::
 
-::: column
+::: {.column width="25%"}
 ```{r}
-#| out-width: 67%
-knitr::include_graphics("./images/01-syllabus/mml.png")
+#| fig-alt: "Probabilistic Machine Learning, An Introduction"
+#| out-width: 90%
+knitr::include_graphics("images/01-syllabus/pmli.png")
 ```
-:::
-:::
 
+[**Probabilistic Machine Learning**\
+*An Introduction*](https://probml.github.io/pml-book/book1.html)
 
+Kevin Murphy
 
-## Optional References
-
-::: columns
-::: column
-- [(**PMLI**) *Probabilistic Machine Learning: An Introduction*](https://probml.github.io/pml-book/book1.html), by Kevin Murphy. Publisher: MIT Press. 
-
-- Self-contained with lots of mathematics foundations
-- Python code
+Graduate level probabilistic-based models and Python examples
 :::
 
-::: column
+::: {.column width="25%"}
 ```{r}
+#| fig-alt: "Probabilistic Machine Learning, Advanced Topics"
+#| out-width: 90%
+knitr::include_graphics("images/01-syllabus/pmla.png")
+```
+
+[**Probabilistic Machine Learning**\
+*Advanced Topics*](https://probml.github.io/pml-book/book2.html)
+
+Kevin Murphy
+
+PhD level advanced Bayesian methods
+:::
+
+::: {.column width="25%"}
+```{r}
+#| fig-alt: "The Elements of Statistical Learning"
 #| out-width: 85%
-knitr::include_graphics("./images/01-syllabus/pmli.png")
+knitr::include_graphics("images/01-syllabus/esl.png")
 ```
-:::
-:::
 
+[**The Elements of Statistical Learning**](https://hastie.su.domains/ElemStatLearn/)
 
+Hastie et al.
 
-## Optional References
-::: columns
-::: column
-- [(**PMLA**) *Probabilistic Machine Learning: Advanced Topics*](https://probml.github.io/pml-book/book2.html), by Kevin Murphy. Publisher: MIT Press.
-
-- PhD level
-- Probabilistic or distributional-based
-<!-- - Bayesian 🤟 -->
+PhD level theory and frequentist-based
 
 :::
 
-::: column
-```{r}
-#| out-width: 85%
-knitr::include_graphics("./images/01-syllabus/pmla.png")
-```
-:::
+:::::::
+
 :::
 
+## Course Website - <https://mssc6250-s27.github.io/website/> {#website}
 
-## Optional References
-::: columns
-::: column
-- [(**ESL**) *The Elements of Statistical Learning, 2nd edition*](https://hastie.su.domains/ElemStatLearn/), by Hastie et. al. Publisher: Springer.
+::::: columns
 
-- For PhD students or researchers in mathematical sciences
-- Frequentist-based
-:::
-
-
-::: column
-```{r}
-#| out-width: 60%
-knitr::include_graphics("./images/01-syllabus/esl.png")
-```
-:::
-:::
-
-
-
-
-
-## Course Website - <https://mssc6250-s25.github.io/website/>
+::: {.column width="94%"}
 
 ```{r}
-knitr::include_graphics("./images/01-syllabus/website_s25.png")
+#| out-width: 100%
+#| fig-link: https://mssc6250-s27.github.io/website/
+knitr::include_graphics("./images/01-syllabus/website_s27.png")
 ```
 
+- Find the schedule, slides and homework, basically everything~
+
+- Read the [syllabus](https://mssc6250-s27.github.io/website/course-syllabus.html) for grading rules, deadlines and course policies.
+
+
+:::
+
+::: {.column width="6%"}
+```{r}
+#| fig-alt: "QR code for the Spring 2027 MSSC 6250 course website."
+#| out-width: 100%
+#| fig-align: right
+knitr::include_graphics("images/01-syllabus/course-s27.png")
+```
+
+<!-- [mssc6250-s27.github.io/website/](https://mssc6250-s27.github.io/website/) -->
+
+:::
+
+:::::
 
 
 
 ## Learning Management System ([D2L](https://d2l.mu.edu/d2l/home/589421))
 
 ```{r}
-knitr::include_graphics("./images/01-syllabus/d2l_s25.png")
+knitr::include_graphics("./images/01-syllabus/d2l_s27.png")
 ```
 
-<!-- - Any new announcement will be posted in **News** in **Course Home**. -->
-<!-- - **Content > Start Here: Course Information** includes syllabus and other useful information. -->
-<!-- - Week modules (**Content > Week 1 to Week 15**) include course materials. -->
+- Submit your homework **Assessments \> Dropbox**.
+
+- Check your grade **Assessments \> Grades**.
+
+<!-- Before emailing a question, check the syllabus, the course website and D2L.  -->
 
 
-<!-- - **News** -->
 
-- Submit your homework **Assessments > Dropbox**.
+## How Your Grade Is Calculated {#weights}
 
-- Check your grade **Assessments > Grades**.
+| Assessment                 |   Weight |
+|:---------------------------|---------:|
+| Homework (4 × 2.5%)        |  **10%** |
+| Quizzes (6 × 5%)           |  **30%** |
+| Mini presentations         |  **30%** |
+| Final project presentation |  **15%** |
+| Final project report       |  **15%** |
+| **Total**                  | **100%** |
 
-<!-- - Go to <https://www.marquette.edu/remote-learning/d2l.php> to learn more about D2L. -->
+`r emo::ji("x")` There is no curve or extra credit project/homework/exam.
+
+<!-- ## Letter Grades {#grades} -->
+
+<!-- | Grade  | Course percentage | Grade  | Course percentage | -->
+<!-- |:-------|:------------------|:-------|:------------------| -->
+<!-- | **A**  | 94% to 100%       | **B−** | 80% to below 83%  | -->
+<!-- | **A−** | 90% to below 94%  | **C+** | 77% to below 80%  | -->
+<!-- | **B+** | 87% to below 90%  | **C**  | 70% to below 77%  | -->
+<!-- | **B**  | 83% to below 87%  | **F**  | Below 70%         | -->
+
+<!-- ::: question -->
+<!-- What letter grades do 92.8% and 94.0% earn? -->
+<!-- ::: -->
+
+<!-- . . . -->
+
+<!-- **92.8% earns an A−.** An A starts at **94.0%**. -->
+. . .
 
 
-## Grading Policy &#x2728;
-- The grade is earned out of **1000 total points** distributed as follows:
-  - **Homework: 500 pts**
-  - **Midterm mini-project presentations: 300 pts**
-  - **Final project: 200 pts**
-  
-  <!-- - Midterm or Final Exam? -->
-  <!-- - Attendance and class participation? -->
+::::::: columns
 
-- `r emo::ji("x")` No extra credit projects/homework/exam to compensate for a poor grade. 
+Use any language you like
 
-<!-- - Individual grade will **NOT** be curved. -->
+::: {.column width="25%"}
+```{r}
+#| out-width: 45%
+knitr::include_graphics("https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg")
+```
+:::
 
-<!-- - This is not a course that gives most of students grade A. Want to obtain a good grade? Study hard. No pain, no gain! &#x270D; &#x270D; -->
+::: {.column width="25%"}
+```{r}
+#| out-width: 60%
+knitr::include_graphics("https://www.r-project.org/logo/Rlogo.png")
+```
+:::
+
+::: {.column width="25%"}
+```{r}
+#| out-width: 55%
+knitr::include_graphics("https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png")
+```
+:::
+
+::: {.column width="25%"}
+```{r}
+#| out-width: 60%
+knitr::include_graphics("https://upload.wikimedia.org/wikipedia/commons/1/1f/Julia_Programming_Language_Logo.svg")
+```
+:::
+:::::::
 
 
-## Grade-Percentage Conversion
+
+## Grade-Percentage Conversion &#x2728; {#grades}
 
 - Your final grade is based on your percentage of pts earned out of 1000 pts.
 - $[x, y)$ means greater than or equal to $x$ and less than $y$.
 
+
 ```{r}
+#| out-width: 50%
+library(kableExtra)
 letter <- c("A", "A-", "B+", "B", "B-", "C+", "C", "F")
 percentage <- c("[94, 100]", "[90, 94)", "[87, 90)", "[83, 87)", "[80, 83)",
                 "[77, 80)", "[70, 77)", "[0, 70)")
@@ -411,119 +403,204 @@ grade_dist <- data.frame(Grade = letter, Percentage = percentage)
 knitr::kable(grade_dist, longtable = TRUE, caption = "") |> kable_styling(position = "center", font_size = 40)
 ```
 
-## Homework (500 pts)
-
-<!-- - There are 4 homework sets. -->
-- **Assessments > Dropbox** and upload your homework in **PDF** format.
-
-- `r emo::ji("x")` **No make-up homework**.
-
-- Due **Friday 11:59 PM ** (**Hard deadline and no late submission**).
-
-- You have **at least one week** to finish your homework.
-
-<!-- - Your homework grade is based on (1) the completeness and correctness of your PDF document and (2) your in-class presentation of homework questions. -->
 
 
-## Mini-Project Presentation (300 pts)
+## Homework {#homework}
 
-- There will be 2 in-class mini-project presentations (150 pts each).
+<!-- Each of the **four individual assignments** counts for **2.5%** of your grade. -->
 
-- Learn from each other by presenting and discussing the assigned topics.
+<!-- - Write your own answers and address every part. A complete submission earns full credit. An incomplete submission earns zero. -->
 
-- More details about the activity will be released later.
+- Grade as **Complete** or **Incomplete** only.
 
+- Quizzes or presentation topics may be from your homework.
 
+- **Assessments \> Dropbox** and upload your homework in **PDF** format.
 
-## Final Project (200 pts)
+- Due **11:59 PM on the designated Friday** (Milwaukee time).
 
+- Late or make-up work is possible only under the [attendance policy](https://mssc6250-s27.github.io/website/course-syllabus.html#sec-attendance) or an approved accommodation.
 
-- The final project is submitted as a paper (and some relevant work?)
-
-- The project submission deadline is [**Thursday, 5/8, 10 AM**]{.red}.
-
-- More details about the project will be released later.
-
-
-
-## Which Programming Language?
-
-::: columns
-::: {.column width="25%"}
-```{r}
-knitr::include_graphics("https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg")
-```
-
-:::
-
-::: {.column width="25%"}
-```{r}
-knitr::include_graphics("https://www.r-project.org/logo/Rlogo.png")
-```
-:::
-
-::: {.column width="25%"}
-```{r}
-knitr::include_graphics("https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png")
-```
-:::
-
-::: {.column width="25%"}
-```{r}
-knitr::include_graphics("https://upload.wikimedia.org/wikipedia/commons/1/1f/Julia_Programming_Language_Logo.svg")
-```
-:::
-
-:::
-
-[Use any language you prefer!]{.r-fit-text .fragment style="color: #EE6331;"}
+<!-- ::: question -->
+<!-- Open the PDF before you submit. Does it include every answer, plot and explanation? -->
+<!-- ::: -->
 
 
+## Quizzes {#quizzes}
 
-## Generative AI and Sharing/Reusing Code Policy
+- You take each quiz **individually in class on a Thursday**.
 
+- [**Tentative quiz dates**](https://mssc6250-s27.github.io/website/): Feb 11, Feb 25, Mar 11, Apr 1, Apr 15, Apr 29
 
-::: columns
-::: {.column width="75%"}
+- A **calculator** is the only electronic device you may use.
 
-- You are responsible for the content of all work submitted for this course. 
-
-- You may use generative AI tools such as ChatGPT or DALL-E to generate a first draft of text for your assignments, provided that this use is [appropriately documented and cited]{.underline}.
-
--  Learn how to cite the use of AI in [MLA](https://style.mla.org/citing-generative-ai/) and [APA](https://apastyle.apa.org/blog/how-to-cite-chatgpt) format, and [more](https://libguides.marquette.edu/generative_technologies/citing)
-
-:::
-
-::: {.column width="25%"}
-```{r}
-knitr::include_graphics("./images/01-syllabus/genai.png")
-```
-:::
-:::
+- Quizzes are closed-book. You may not use notes, cheat sheets, online resources or generative AI.
 
 . . .
 
-### Sharing/Reusing Code
+-  If you expect to miss a quiz, let me know in advance ASAP.
 
--   Unless explicitly stated otherwise, you may make use of any online resources, but you must **explicitly cite** where you obtained any code you directly use or use as inspiration in your solutions.
+| Situation | How the quiz counts |
+|:-----------------------------------|:-----------------------------------|
+| You take an authorized make-up. | The make-up score replaces the missed score. |
+| I approve your absence **and** excuse you from the make-up. | The other five quizzes count for **6% each**. This adjustment applies once. |
+| You have another approved absence. | I will review it individually under university policy. |
+| Your absence is unapproved. | You earn **zero** for that quiz. |
 
--   Any recycled code that is discovered and is not explicitly cited will be treated as plagiarism, regardless of source.
+Make-ups follow the [Graduate School Attendance Policy](https://bulletin.marquette.edu/policies/attendance/graduate/) or an approved accommodation.
+
+<!-- ## If You Expect to Miss a Quiz, Email Me in Advance {#missed-quiz} -->
+
+<!-- In an emergency, contact me as soon as possible. -->
+
+<!-- | Situation | How the quiz counts | -->
+<!-- |:-----------------------------------|:-----------------------------------| -->
+<!-- | You take an authorized make-up. | The make-up score replaces the missed score. | -->
+<!-- | I approve your absence **and** excuse you from the make-up. | The other five quizzes count for **6% each**. This adjustment applies once. | -->
+<!-- | You have another approved absence. | I will review it individually under university policy. | -->
+<!-- | Your absence is unapproved. | You earn **zero** for that quiz. | -->
+
+<!-- Make-ups follow the [Graduate School Attendance Policy](https://bulletin.marquette.edu/policies/attendance/graduate/) or an approved accommodation. -->
+
+## Mini Presentations and the Final Project {#project}
+
+**Mini presentations (30% combined)**
+
+- You will present assigned topics and discuss your classmates’ presentations. 
+
+- I will announce the number, dates, individual weights and grading criteria later.
+
+. . .
+
+**Final project (30% combined)**
+
+| Component | Weight | Deadline |
+|:---------------------|:---------------------------:|:---------------------|
+| Oral presentation | 15% | I will announce the date and time. |
+| Written report and required files | 15% | **Thursday, May 13, 10 AM** (Milwaukee time) |
+
+- Both parts are required. I will share the instructions, grading criteria and submission details in April.
+
+<!-- ## Document How You Use Generative AI {#ai} -->
+
+<!-- You may use GenAI to draft homework and other take-home work. **GenAI is prohibited during quizzes.** Check the accuracy of all text, code, results and sources you submit. -->
+
+<!-- For each assignment where you use AI, **cite the tool or attach screenshots of that assignment’s full exchange**. Omit private information and unrelated conversations. -->
+
+<!-- | Include all three items | Example for a homework assignment | -->
+<!-- |:-----------------------------------|:-----------------------------------| -->
+<!-- | **Tool and prompt** | I asked ChatGPT, “How should I plot the distribution of wages?” | -->
+<!-- | **Output excerpt or screenshot** | “Start with a histogram using 30 bins.” | -->
+<!-- | **How you used and checked it** | I plotted the data with 30 and 50 bins. Both showed a long right tail. I chose 30 bins because the counts were easier to read. | -->
+
+<!-- ## Cite Code You Use, Adapt or Learn From {#code} -->
+
+<!-- Unless an assignment says otherwise, you may consult online resources for take-home work. Individual submissions must remain your own. -->
+
+<!-- ::: question -->
+<!-- You find a Python example online and rewrite it in R for your homework. You keep the same approach but change every line. Do you still need to cite the example? -->
+<!-- ::: -->
+
+<!-- ::: fragment -->
+<!-- **Yes.** Cite the source and explain what you adapted. The idea came from the example, even though you wrote the R code yourself. -->
+
+<!-- Reusing code without attribution is plagiarism. Follow Marquette’s [Academic Integrity Policy and Honor Code](https://bulletin.marquette.edu/policies/academic-integrity/). -->
+<!-- ::: -->
 
 
-<!-- ## Academic Integrity -->
-
-<!-- This course expects all students to follow University and College statements on [academic integrity](https://bulletin.marquette.edu/undergrad/academicregulations/). -->
-
-<!-- - **Honor Pledge and Honor Code**: *I recognize the importance of personal integrity in all aspects of life and work. I commit myself to truthfulness, honor, and responsibility, by which I earn the respect of others. I support the development of good character, and commit myself to uphold the highest standards of academic integrity as an important aspect of personal integrity. My commitment obliges me to conduct myself according to the Marquette University Honor Code*. -->
-
-<!-- - `r emo::ji("x")` `r emo::ji("x")` `r emo::ji("x")` You know what I am talking about. Yes, **DO NOT CHEAT**. `r emo::ji("x")` `r emo::ji("x")` `r emo::ji("x")` -->
+## Document Generative AI Use
 
 
-<!-- ## Attendance and COVID-19 -->
-<!-- - It is **your** responsibility as a Marquette University student to protect the health and safety of our community in this course. -->
-<!-- - Visit [What to do if you are exposed to COVID-19 or test positive](https://www.marquette.edu/coronavirus/what-to-do-if-you-are-exposed-or-test-positive.php) website for university guidelines on the best course of action.  -->
-<!-- - Visit guidance on Spring 2024 [Class attendance, withdrawal, and grading](https://www.marquette.edu/central/registrar/faculty-staff/guidance-on-spring-2024-class-attendance-withdrawal-grading.php) -->
-<!--   + Students are responsible for contacting instructors prior to the missed class session to indicate absence and the need to make up classwork/assignments.   -->
-<!--   + Students requesting make up classwork/assignments are required to provide the COVID Cheq "stop sign" to confirm inability to attend class. -->
-  
+:::: {.columns}
+::: {.column width="80%"}
 
+<!-- ### Generative AI -->
+- You may use GenAI to draft homework and other take-home work. 
+
+- For each assignment where you use AI, **cite the tool or attach screenshots of that assignment’s full exchange**.
+
+<!-- [Example] Data science is an interdisciplinary field that ... [^1] -->
+
+<!-- [^1]: ChatGPT, response to *“Tell me what data science is,”* Jan 14, 2025, https://chat.openai.com. -->
+
+<!-- - Unless explicitly stated otherwise, you may make use of any online resources, but you must **explicitly cite/document** where you obtained any code you directly use or use as inspiration in your solutions. -->
+:::
+
+::: {.column width="20%"}
+
+```{r}
+#| out-width: 80%
+#| fig-align: center
+knitr::include_graphics("images/01-syllabus/genai.png")
+```
+
+:::
+
+::::
+
+- If you use GenAI, please include the followings in your submitted work:
+
+  + **Why/How I used AI (prompts or questions)**
+  + **Generated output (screenshot or copy-paste excerpt)**
+  + **How I used the output**
+ 
+ 
+## Document Generative AI Use
+
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+- **Why/How I used AI (prompts and questions)**
+  + *I asked ChatGPT to generate a histogram using R.*
+ 
+- **Generated output (screenshot or copy-paste excerpt)**
+
+::: tiny
+```{r}
+#| out-width: 100%
+#| fig-align: center
+knitr::include_graphics("images/01-syllabus/genai_screenshot.png")
+```
+:::
+
+:::
+
+::: {.column width="50%"}
+
+- **How I used the output**
+  + *I reviewed the suggestions, but I did not use the exact code. Instead, I change the code format and breaks value to 50.*
+
+:::
+
+::::
+
+
+<!-- ## Attendance, Accommodations and Emergencies {#support} -->
+
+<!-- **Attendance**\ -->
+<!-- Attend every class. Email me in advance if you expect to miss a class or graded activity. You are responsible for the material you miss. -->
+
+<!-- **Accommodations**\ -->
+<!-- Contact the [Office of Disability Services](https://www.marquette.edu/disability-services/) to request or change accommodations. Notify me through [AccessODS](https://www.marquette.edu/disability-services/student-resources.php) early so we can plan how to use approved accommodations. -->
+
+<!-- **Weather and emergencies**\ -->
+<!-- Check university email and [Marquette’s website](https://www.marquette.edu/) for closures. If travel is unsafe, contact me when it is safe. Locate the exits, evacuation routes and shelter areas on the posted Cudahy Hall plans. -->
+
+<!-- ## Important Dates {#dates} -->
+
+<!-- | Spring 2027 | Event | Spring 2027 | Event | -->
+<!-- |:-----------------|:-----------------|:-----------------|:-----------------| -->
+<!-- | Jan 19 | First class | Apr 16 | Withdrawal deadline | -->
+<!-- | Jan 27 | Last day to add, swap or drop | May 6 | Last class | -->
+<!-- | Mar 16 | Midterm grades due | **May 13** | **Report and files due at 10 AM** | -->
+<!-- | Mar 18–28 | Spring and Easter break | May 18 | Final grades due | -->
+
+<!-- [Full syllabus](https://mssc6250-s27.github.io/website/course-syllabus.html)   ·   [Course schedule](https://mssc6250-s27.github.io/website/)   ·   All times are Milwaukee time. -->
+
+<!-- ::: question -->
+<!-- What could go wrong if a model mislabels a photo in your album? What if it mislabels a pedestrian in the street? -->
+<!-- ::: -->
+
+{{< include interactives/_r400.md >}}

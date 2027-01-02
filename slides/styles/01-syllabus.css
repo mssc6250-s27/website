@@ -1,0 +1,147 @@
+/* Syllabus only. Edit the slide text, images and percentages in 01-syllabus.qmd.
+   Each #name below matches the ID on the corresponding ## heading. */
+
+/* Typography and spacing */
+.reveal .slides section.slide.level2 {
+  font-weight: 400;
+  text-align: left;
+  line-height: 1.4;
+}
+.reveal .slides .slide.level2 h2 {
+  font-size: 1.48em;
+  letter-spacing: -.01em;
+  line-height: 1.15;
+  color: #003366;
+  margin: 0 0 .68em;
+  font-weight: 700;
+}
+/*
+.reveal .slides .slide.level2 strong { font-weight: 700; color: #003366; }
+*/
+.reveal .slides .slide.level2 strong { font-weight: 700; }
+.reveal .slides .slide.level2 a strong { color: inherit; }
+.reveal .slides .slide.level2 p { margin: .7em 0; }
+.reveal .slides .slide.level2 li { margin-bottom: .53em; }
+.reveal .slides .slide.level2 li p { margin: 0; }
+.reveal .slides #title-slide .date { font-size: .94em; }
+
+/* Keep the shared .question colors and border from slides.scss. */
+.reveal .slides .slide.level2 .question {
+  font-size: 1em;
+  padding: 3px 25px;
+  margin: 32px 0 18px;
+}
+.reveal .slides .slide.level2 .question p { margin: .48em 0; }
+
+/* Quarto columns and centered knitr figures */
+.reveal .slides .slide.level2 .columns { justify-content: space-between; }
+.reveal .slides .slide.level2 :is(.cell,.cell-output-display,figure,.quarto-figure,figure p) {
+  margin: 0;
+  padding: 0;
+}
+.reveal .slides .slide.level2 .cell :is(figure,figure p,.quarto-figure:not(img),.cell-output-display) {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+.reveal .slides .slide.level2 img {
+  display: block;
+  object-fit: contain;
+  margin: 0 auto !important;
+  max-width: 100%;
+  max-height: none;
+}
+
+/* Markdown tables */
+.reveal .slides .slide.level2 table {
+  margin: 34px auto;
+  width: 100%;
+  font-size: .99em;
+  line-height: 1.31;
+  font-variant-numeric: tabular-nums;
+}
+.reveal .slides .slide.level2 table :is(td,th) {
+  vertical-align: middle;
+  padding: 14px 23px;
+  border-color: #b3bfca;
+}
+.reveal .slides .slide.level2 table th { background: #e6edf4; color: #003366; }
+.reveal .slides .slide.level2 table :is(td,th) p { margin: 0; }
+.reveal .slides .slide.level2 col { width: auto !important; }
+
+/* Taipei */
+.reveal .slides #taipei h2 {
+  color: white !important;
+  font-size: 2.15em;
+  text-shadow: 0 3px 12px #091523;
+}
+.reveal .slides #taipei img { width: 440px; height: 440px; }
+.reveal:has(#taipei.present) .footer a,
+.reveal:has(#taipei.present) .slide-number a {
+  color: white !important;
+  text-shadow: 0 2px 3px black;
+}
+.reveal:has(#taipei.present) .slide-number { color: white !important; }
+
+/* My Journey. The QMD sets the two column widths. */
+.reveal .slides #journey .columns { display: flex; align-items: center; min-height: 178px; margin: 0; }
+.reveal .slides #journey .column + .column { box-sizing: border-box; padding-left: 64px; }
+.reveal .slides #journey img { width: 400px; height: 95px; }
+.reveal .slides #journey p { margin: 0; }
+
+/* Research, course information and books */
+.reveal .slides #research .columns { text-align: center; margin: 10px auto; }
+.reveal .slides #research img { height: 407px; }
+.reveal .slides #research .column > p { margin: 10px 0 24px; }
+.reveal .slides #contact a { white-space: nowrap; }
+.reveal .slides #textbook img { height: 710px; }
+.reveal .slides #textbook .column > p:first-child { margin-top: 0; }
+.reveal .slides #textbook .question { margin-top: 45px; }
+.reveal .slides #references .column { text-align: center; font-size: .88em; line-height: 1.25; }
+.reveal .slides #references img { height: 330px; max-width: 96%; }
+.reveal .slides #references .column > p { margin: 18px 0; }
+.reveal .slides #references .column > p:has(a) {
+  display: flex;
+  min-height: 137px;
+  align-items: center;
+  justify-content: center;
+}
+.reveal .slides #references .column > p:has(a) + p { font-weight: 600; }
+.reveal .slides #website .column:last-child { text-align: center; font-size: .9em; }
+.reveal .slides #website .column:last-child a { font-size: .95em; }
+.reveal .slides #website img { width: 525px; }
+.reveal .slides #website .column:last-child > p { margin-top: 0; }
+.reveal .slides #website .column:first-child > p:first-child { margin-top: 6px; }
+
+/* Assessment weights. The longest bar fills 72% of its cell.
+   interactives/_grade-bars.html reads the relative lengths from the table. */
+.reveal .slides #weights table { width: 93%; margin: 45px auto 36px; }
+.reveal .slides #weights table td { padding-top: 19px; padding-bottom: 19px; }
+.reveal .slides #weights table td:last-child { width: 48%; position: relative; }
+.reveal .slides #weights tbody tr:not(:last-child) td:last-child::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(50% - 13px);
+  height: 27px;
+  width: calc(72% * var(--share, 0));
+  background: #176796;
+}
+.reveal .slides #weights > p { text-align: center; }
+
+/* Grades, assignments and calendar
+.reveal .slides #grades table { margin: 48px auto; }
+.reveal .slides #grades table :is(td,th):nth-child(3),*/
+.reveal .slides #dates table :is(td,th):nth-child(3) { border-left: 8px solid white; }
+.reveal .slides #homework li, .reveal .slides #quizzes p { margin-top: 1.08em; }
+.reveal .slides #missed-quiz table td:first-child { width: 45%; }
+.reveal .slides #project table td:first-child { width: 32%; }
+.reveal .slides #project table td:nth-child(2) { width: 12%; }
+.reveal .slides #ai table { font-size: .91em; }
+.reveal .slides #ai table td:first-child { width: 34%; }
+.reveal .slides #code .question { margin: 48px 0 40px; }
+.reveal .slides #support p { margin: 1em 0; }
+.reveal .slides #dates table { font-size: .94em; }
+.reveal .slides #dates table :is(th,td):nth-child(odd) { white-space: nowrap; }
+.reveal .slides #dates .question { margin-top: 45px; }
+

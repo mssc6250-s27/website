@@ -137,7 +137,7 @@ h2 {
 .huge { font-size: 280% }
 .xlarge { font-size: 180% }
 .large { font-size: 130% }
-.midi { font-size: 88% }
+.midi { font-size: 80% }
 .small { font-size: 70% }
 .xsmall { font-size: 60% }
 .tiny { font-size: 50% }
@@ -533,9 +533,9 @@ width: 200px;
 /* Make webR code chunk font size larger */
 /* Make live input/output code font larger */
 /*.reveal .cell-output, */
-.reveal .cell-code, 
-.reveal .code-output, 
-.reveal .cm-editor, 
+.reveal .cell-code,
+.reveal .code-output,
+.reveal .cm-editor,
 .reveal .cm-content {
   font-size: 1.1em !important; /* adjust as needed */
   /*line-height: 1.4;*/
